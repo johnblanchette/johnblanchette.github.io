@@ -1,0 +1,384 @@
+<title>Homepage Mockup v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: an editorial publication from an independent studio of information design
+   IDEA   The Annotated Page: figure numbers, captions and sparing margin notes, as in a well-made chart
+   PICTURE Fig. 1, 150 dots moving from scattered and neutral to coloured, grouped and structured
+   COLOUR warm paper, charcoal ink, warm grey, one accent used only to mark what matters
+   TYPE   three switchable pairings: serif display + sans text + mono labels
+   LAYOUT headline across the top, figure as a full-width band, then featured work dominating */
+:root{color-scheme:light;--paper:#F4EFE6;--paper-2:#E9E2D5;--paper-3:#EFE9DE;--ink:#1E1D1B;--ink-2:#5F594F;--rule:#D3CABA;--accent:#B5402A;--d1:#2A2825;--d2:#8E8474;--d3:#CDBFA6}
+:root[data-accent=cobalt]{--accent:#2F4F9E}
+:root[data-accent=pine]{--accent:#2E6A52}
+:root,:root[data-type=a]{--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--hw:500;--hs:1}
+:root[data-type=b]{--serif:'Instrument Serif',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hw:400;--hs:1.1}
+:root[data-type=c]{--serif:'Fraunces',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--hw:400;--hs:.96}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;margin:0;padding-bottom:84px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.serif{font-family:var(--serif);font-weight:var(--hw)}
+.mono{font:500 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--ink-2)}
+.fn{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:var(--hw);letter-spacing:-.02em;margin:0;line-height:1.04}
+h2{font-size:calc(var(--hs)*clamp(30px,3.6vw,44px))}
+p{margin:0 0 .9em;max-width:62ch}
+.rule{border-top:1px solid var(--ink);padding-top:14px}
+.mast{padding-block:22px;border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.name{font-family:var(--serif);font-weight:var(--hw);font-size:calc(var(--hs)*22px);letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;gap:clamp(16px,3vw,36px);font-size:15px;flex-wrap:wrap}
+nav a{text-decoration:none}
+.hero h1{font-size:calc(var(--hs)*clamp(46px,8.2vw,116px));grid-column:span 8}
+.hero .lede{grid-column:span 4;align-self:end}
+.lede .big{font-family:var(--serif);font-size:calc(var(--hs)*clamp(21px,1.9vw,26px));line-height:1.3;margin-bottom:.7em;font-style:italic}
+.lede p{font-size:16px;color:var(--ink-2)}
+.figwrap{margin-top:clamp(28px,4vw,56px)}
+.figtop{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ink);padding-top:12px}
+.axis{display:flex;align-items:center;gap:10px;flex:1;max-width:520px;margin-left:auto}
+.axis b{font:500 13px var(--mono);letter-spacing:.14em;color:var(--ink-2);transition:color .4s}
+.axis b.on{color:var(--ink)}
+.axis i{flex:1;height:1px;background:var(--rule);position:relative}
+.axis i::after{content:"";position:absolute;right:0;top:-3px;border:3.5px solid transparent;border-left:6px solid var(--rule);border-right:0}
+.fig{position:relative;height:clamp(260px,25vw,330px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:10px}
+.figcap .mono:last-child{max-width:52ch}
+#scrub{width:100%;margin:6px 0 14px;accent-color:var(--accent);height:28px}
+.scrubrow{display:flex;align-items:center;gap:14px}
+.scrubrow .mono{white-space:nowrap}
+.sechead{align-items:end;margin-bottom:clamp(24px,3.4vw,44px)}
+.sechead p{color:var(--ink-2);font-size:16px;margin:0}
+.ph{position:relative;background:repeating-linear-gradient(135deg,var(--paper-2) 0 1px,transparent 1px 10px),var(--paper-3);border:1px solid var(--rule);display:flex;align-items:flex-end;padding:12px}
+.ph span{font:500 13px/1.4 var(--mono);color:var(--ink-2);background:var(--paper);padding:5px 9px;border:1px solid var(--rule)}
+.ph span::before{content:"Placeholder · ";color:var(--accent)}
+.proj h3{font-size:calc(var(--hs)*clamp(32px,3.6vw,48px));margin:10px 0 16px}
+.proj .what{font-size:15px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+.stats{display:flex;gap:28px;margin:20px 0 18px;flex-wrap:wrap}
+.stats div{font:var(--hw) calc(var(--hs)*clamp(32px,3.4vw,44px))/1 var(--serif);letter-spacing:-.02em}
+.stats small{display:block;font:500 13px/1.4 var(--mono);color:var(--ink-2);margin-top:6px;letter-spacing:0}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px;margin-top:18px}
+.feat+.feat{margin-top:clamp(56px,7vw,104px)}
+.feat .media{position:relative}
+.note{position:absolute;font:500 13px/1.35 var(--mono);color:var(--accent);max-width:17ch}
+.note::before{content:"";position:absolute;background:var(--accent)}
+.n-beach{position:static;display:block;margin-top:10px;padding-left:22px;max-width:none}
+.n-beach::before{position:relative;display:inline-block;width:14px;height:1px;margin:0 8px 4px -22px;vertical-align:middle}
+.cook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cook .ph{aspect-ratio:1}
+.cook .wide{grid-column:span 3;aspect-ratio:3/1.15}
+.rd{background:var(--paper-3);border-block:1px solid var(--rule)}
+.rd h3{font-size:calc(var(--hs)*clamp(24px,2.3vw,30px));margin:10px 0 10px}
+.rd p{font-size:16px;color:var(--ink-2)}
+.tag{display:inline-block;font:500 13px/1 var(--mono);border:1px solid var(--ink-2);color:var(--ink);padding:5px 8px;border-radius:2px}
+.slim{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--rule);padding-top:22px;margin-top:clamp(28px,3.5vw,48px)}
+.slim h3{margin:6px 0 4px}
+.slim p{margin:0}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.ex{display:flex;flex-direction:column;gap:10px}
+.ex .ph{flex:1;min-height:180px}
+.ex h3{font-size:calc(var(--hs)*21px);letter-spacing:-.01em;margin:0}
+.ex .mono{margin-top:-4px}
+.vv{grid-column:span 6;grid-row:span 2}
+.vvgrid{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px;background:var(--paper-3);border:1px solid var(--rule);min-height:300px}
+.vvgrid div{border:1px dashed var(--rule);display:flex;align-items:flex-end;justify-content:flex-end;padding:4px;font:500 13px/1 var(--mono);color:var(--d2);aspect-ratio:1/0.9}
+.vvgrid div:nth-child(7n+3){border-color:var(--accent);color:var(--accent)}
+.e3{grid-column:span 3}
+.vvwrap{position:relative;flex:1;display:flex}
+.n-vv{right:14px;top:-34px;max-width:none}
+.approach .grid>div{border-top:1px solid var(--ink);padding-top:14px}
+.approach h3{font-size:calc(var(--hs)*clamp(22px,2.1vw,28px));margin:8px 0 8px}
+.approach p{font-size:16px;color:var(--ink-2)}
+footer{border-top:1px solid var(--ink)}
+footer h2{font-size:calc(var(--hs)*clamp(30px,3.6vw,46px));margin-bottom:16px}
+.contact{display:flex;flex-direction:column;gap:12px;font-size:17px}
+.contact a{font-weight:500}
+.sheet{border-top:2px dashed var(--d2);background:#FBF8F3}
+.sheet h2{font-size:28px;margin-bottom:6px}
+.pair{border:1px solid var(--rule);background:var(--paper);padding:22px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:12px;border-radius:2px}
+.pair[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.pair .hd{font-size:40px;line-height:1.02;letter-spacing:-.02em}
+.pair p{font-size:15px;margin:0;color:var(--ink-2)}
+.pa{--serif:'Newsreader',serif;--sans:'Libre Franklin',sans-serif;--mono:'IBM Plex Mono',monospace;--hw:500}
+.pb{--serif:'Instrument Serif',serif;--sans:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace;--hw:400}
+.pc{--serif:'Fraunces',serif;--sans:'Figtree',sans-serif;--mono:'DM Mono',monospace;--hw:400}
+.pair .hd{font-family:var(--serif);font-weight:var(--hw)}.pair p{font-family:var(--sans)}.pair .mono{font-family:var(--mono)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.sw div{border:1px solid var(--rule);background:var(--paper)}
+.sw i{display:block;height:64px;background:var(--c)}
+.sw p{margin:0;padding:10px 12px;font-size:14px;line-height:1.4}
+.review{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1E1D1B;color:#F4EFE6;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));font:500 13px var(--mono);white-space:nowrap;scrollbar-width:none}
+.review>*,.review button{flex-shrink:0}
+.review .g{display:flex;gap:6px;align-items:center}
+.review .g>span{color:#A79E90;margin-right:4px}
+.review button{font:inherit;color:#F4EFE6;background:transparent;border:1px solid #57514A;padding:8px 11px;border-radius:2px;cursor:pointer;min-height:36px}
+.review button[aria-pressed=true]{background:#F4EFE6;color:#1E1D1B;border-color:#F4EFE6}
+.review .dot{width:36px;padding:0;display:grid;place-items:center}
+.review .dot::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.review .ttl{color:#F4EFE6;border-right:1px solid #57514A;padding-right:18px}
+:root[data-notes=off] .note{display:none}
+@media(max-width:860px){.hero h1,.hero .lede,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.vv{grid-column:span 12;grid-row:auto}.e3{grid-column:span 6}.cook-text{order:-1}}
+@media(max-width:600px){body{font-size:16px}.e3{grid-column:span 12}.slim{grid-template-columns:1fr}.slim .ph{aspect-ratio:16/7}.vvgrid{grid-template-columns:repeat(5,minmax(0,1fr))}:root[data-intro=static] .fig{height:440px}.axis{max-width:none}.figtop{flex-wrap:wrap}.n-vv{position:static;display:block;margin-bottom:6px}.n-vv::before{display:none}}
+</style>
+
+<header class="mast band"><div class="wrap">
+  <a class="name" href="#top">John Blanchette</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#explorations">Visual Explorations</a><a href="#about">About</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero band" aria-labelledby="h1"><div class="wrap">
+  <div class="grid">
+    <h1 id="h1">Making complexity clear.</h1>
+    <div class="lede">
+      <p class="big">Turning data into insights, and insights into stories.</p>
+      <p>I'm a strategic analytics and data visualization professional with nearly 18 years in consumer intelligence, voice of customer, research and product analytics.</p>
+    </div>
+  </div>
+  <figure class="figwrap" style="margin-inline:0;margin-bottom:0">
+    <div class="figtop">
+      <span class="mono"><span class="fn">Fig. 1</span></span>
+      <div class="axis" aria-hidden="true"><b id="lc">COMPLEXITY</b><i></i><b id="lr">CLARITY</b></div>
+    </div>
+    <div class="fig" id="dots" role="img" aria-label="150 neutral dots, scattered at random, take on four colours, gather into groups and settle into four tidy columns."></div>
+    <div class="scrubrow" id="scrubrow" hidden><span class="mono">Complexity</span><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Move from complexity to clarity"><span class="mono">Clarity</span></div>
+    <figcaption class="figcap"><span class="mono">The same 150 dots, from scattered to structured.</span><span class="mono note" style="position:static;max-width:52ch">How I approach a messy information landscape: give it meaning, group it, then give it a shape people can read.</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="work" aria-labelledby="fw"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s7" id="fw">Featured work</h2>
+    <p class="s5">Two independent projects I conceived, researched, built and published.</p>
+  </div>
+
+  <article class="grid feat proj">
+    <div class="s8 media">
+      <div class="ph" style="aspect-ratio:16/10"><span>Beachscape map view, screenshot of the published StoryMaps site</span></div>
+      <span class="note n-beach">It began as about 150 dots, much like Fig.&nbsp;1.</span>
+    </div>
+    <div class="s4">
+      <span class="mono"><span class="fn">Fig. 2</span> · Flagship project</span>
+      <h3>Cape Cod Beachscape</h3>
+      <p>A data-driven guide to the public saltwater beaches of Cape Cod. It brings research, geography, reviews and practical visitor information into one place, so people can understand and discover beaches rather than scroll another list of recommendations.</p>
+      <div class="stats"><div>~150<small>public saltwater beaches</small></div><div>1,100+<small>Google reviews analyzed</small></div></div>
+      <p class="what">GIS and mapping · research and data collection · text analytics and topic modeling · interactive filters · community insight</p>
+      <div class="links"><a href="#">Read the case study →</a><a href="https://capecodbeachscape.com">CapeCodBeachscape.com ↗</a></div>
+    </div>
+  </article>
+
+  <article class="grid feat proj">
+    <div class="s4 cook-text">
+      <span class="mono"><span class="fn">Fig. 3</span> · Community project</span>
+      <h3>Worcester Cookoff</h3>
+      <p>A community food-discovery project built around an Instagram presence, food guides, photography and maps. It's about curation: finding what's worth knowing and presenting it in a way that's easy and enjoyable to use.</p>
+      <p class="what">Photography · curation · food guides · maps · community engagement</p>
+      <div class="links"><a href="#">Read the story →</a><a href="#">Instagram ↗ <span class="mono">(link to add)</span></a></div>
+    </div>
+    <div class="s8 cook">
+      <div class="ph"><span>Photo 1</span></div>
+      <div class="ph"><span>Photo 2</span></div>
+      <div class="ph"><span>Photo 3</span></div>
+      <div class="ph wide"><span>Cookoff food map or guide spread</span></div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band rd" aria-labelledby="rdh"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s5" id="rdh">Research &amp; design</h2>
+    <p class="s7">Three projects from the final courses of my master's program. Each started with secondary research and a dataset I collected, moved through analysis and visualization, and ended in a different kind of design.</p>
+  </div>
+  <div class="grid">
+    <article class="s7">
+      <div class="ph" style="aspect-ratio:16/9"><span>Composite: six billboards in front of a beach photo</span></div>
+      <p class="mono" style="margin-top:12px"><span class="fn">Fig. 4</span> · <span class="tag">Six billboard designs</span></p>
+      <h3>Shark Attack Billboards</h3>
+      <p>A billboard campaign concept that turns shark attack data into six designs for the roadside. A finished design concept, not a real campaign.</p>
+    </article>
+    <article class="s5">
+      <div class="ph" style="aspect-ratio:4/3.3"><span>Prototype screens</span></div>
+      <p class="mono" style="margin-top:12px"><span class="fn">Fig. 5</span> · <span class="tag">Figma prototype</span></p>
+      <h3>Heart-Healthy Food Swaps</h3>
+      <p>An interactive prototype that makes healthier food alternatives easy to compare at a glance.</p>
+    </article>
+  </div>
+  <article class="slim">
+    <div class="ph" style="aspect-ratio:4/3;padding:6px"><span style="font-size:13px">Thumb</span></div>
+    <div><p class="mono"><span class="fn">Fig. 6</span> · <span class="tag">Tableau Public dashboard</span></p><h3>Meet Your Local Power Plants</h3><p>Researching local power generation and making an unfamiliar subject readable.</p></div>
+    <a href="#" style="font-weight:500;font-size:15px">View on Tableau Public ↗</a>
+  </article>
+</div></section>
+
+<section class="band" id="explorations" aria-labelledby="exh"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s6" id="exh">Visual Explorations</h2>
+    <p class="s6">Single charts, sketches and experiments: different ways of showing information, made out of curiosity.</p>
+  </div>
+  <div class="mosaic">
+    <div class="ex vv">
+      <div class="vvwrap"><span class="note n-vv">Same data. Every chart.</span><div class="vvgrid" id="vv" style="width:100%"></div></div>
+      <h3>The Visual Vocabulary of Data</h3>
+      <p class="mono"><span class="fn">Fig. 7</span> · One dataset, about thirty hand-drawn charts · placeholder grid</p>
+    </div>
+    <div class="ex e3"><div class="ph"><span>Photo: dominoes, LEGO, Bananagrams</span></div><h3>Data Beyond the Screen</h3><p class="mono"><span class="fn">Fig. 8</span> · Physical visualizations</p></div>
+    <div class="ex e3"><div class="ph"><span>Country outlier box plot</span></div><h3>The Global Language of Strengths</h3><p class="mono"><span class="fn">Fig. 9</span> · CliftonStrengths charts</p></div>
+    <div class="ex e3"><div class="ph"><span>Interactive design</span></div><h3>Waterfalls: interactive</h3><p class="mono"><span class="fn">Fig. 10</span> · Design experiment</p></div>
+    <div class="ex e3"><div class="ph"><span>Report charts</span></div><h3>Waterfalls: report charts</h3><p class="mono"><span class="fn">Fig. 11</span> · Static charts</p></div>
+  </div>
+  <p class="links" style="margin-top:28px"><a href="#">See all Visual Explorations →</a></p>
+</div></section>
+
+<section class="band approach" aria-labelledby="aph" style="padding-top:0"><div class="wrap">
+  <h2 id="aph" class="mono" style="font:500 13px var(--mono);letter-spacing:.01em;color:var(--ink-2);margin-bottom:18px">How I work</h2>
+  <div class="grid">
+    <div class="s4"><h3>Ask the right questions.</h3><p>Knowing what to ask matters more than knowing every tool.</p></div>
+    <div class="s4"><h3>Find what matters.</h3><p>Connect disparate sources and look for the pattern underneath.</p></div>
+    <div class="s4"><h3>Make it understandable.</h3><p>Shape the finding into a story and a picture that people can use.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="about"><div class="wrap grid">
+  <div class="s7">
+    <h2>I find the story behind the numbers.</h2>
+    <p>Senior Product Data Scientist in GM's Vehicle Analytics &amp; Insights organization, studying how customers engage with in-vehicle products. Previously Bose and Hasbro.</p>
+    <p class="links"><a href="#">More about me →</a></p>
+  </div>
+  <div class="s5 contact" style="align-self:end">
+    <span class="mono">Get in touch</span>
+    <a href="#">Email <span class="mono">(address to add)</span></a>
+    <a href="#">LinkedIn ↗ <span class="mono">(link to add)</span></a>
+    <span class="mono" style="margin-top:18px">© 2026 John Blanchette · johnblanchette.co</span>
+  </div>
+</div></footer>
+
+<section class="band sheet" aria-labelledby="dsh"><div class="wrap">
+  <h2 id="dsh">Design sheet</h2>
+  <p class="mono" style="margin-bottom:22px">For review only, not part of the homepage. Click a pairing to apply it to the page above.</p>
+  <div class="grid">
+    <button class="pair pa s4" data-k="type" data-v="a"><span class="mono">A · Literary</span><span class="hd">Making complexity clear.</span><p>Newsreader, Libre Franklin and IBM Plex Mono. A newspaper serif with a sober, highly readable sans. Feels most like a serious publication.</p></button>
+    <button class="pair pb s4" data-k="type" data-v="b"><span class="mono">B · Studio</span><span class="hd">Making complexity clear.</span><p>Instrument Serif, Instrument Sans and JetBrains Mono. Lighter, more fashionable headlines with a contemporary sans. Feels most like a design studio.</p></button>
+    <button class="pair pc s4" data-k="type" data-v="c"><span class="mono">C · Warm</span><span class="hd">Making complexity clear.</span><p>Fraunces, Figtree and DM Mono. Softer, rounder letterforms with more personality. Feels most approachable.</p></button>
+  </div>
+  <div class="sw">
+    <div><i style="--c:#F4EFE6"></i><p><b>Paper</b><br><span class="mono">#F4EFE6 · background</span></p></div>
+    <div><i style="--c:#1E1D1B"></i><p><b>Ink</b><br><span class="mono">#1E1D1B · text, rules</span></p></div>
+    <div><i style="--c:#5F594F"></i><p><b>Warm grey</b><br><span class="mono">#5F594F · secondary text</span></p></div>
+    <div><i style="--c:#B5402A"></i><p><b>Editor's red</b><br><span class="mono">#B5402A · accent option 1</span></p></div>
+    <div><i style="--c:#2F4F9E"></i><p><b>Cobalt pencil</b><br><span class="mono">#2F4F9E · accent option 2</span></p></div>
+    <div><i style="--c:#2E6A52"></i><p><b>Pine</b><br><span class="mono">#2E6A52 · accent option 3</span></p></div>
+  </div>
+</div></section>
+
+<div class="review" role="toolbar" aria-label="Mockup review controls">
+  <span class="ttl">Mockup v1</span>
+  <div class="g"><span>Type</span><button data-k="type" data-v="a">A</button><button data-k="type" data-v="b">B</button><button data-k="type" data-v="c">C</button></div>
+  <div class="g"><span>Accent</span><button class="dot" data-k="accent" data-v="red" style="--c:#B5402A" aria-label="Editor's red"></button><button class="dot" data-k="accent" data-v="cobalt" style="--c:#2F4F9E" aria-label="Cobalt"></button><button class="dot" data-k="accent" data-v="pine" style="--c:#2E6A52" aria-label="Pine"></button></div>
+  <div class="g"><span>Fig. 1</span><button data-k="intro" data-v="animated">Animated</button><button data-k="intro" data-v="static">Static</button><button data-k="intro" data-v="interactive">Interactive</button><button id="replay">Replay ↻</button></div>
+  <div class="g"><span>Notes</span><button data-k="notes" data-v="on">On</button><button data-k="notes" data-v="off">Off</button></div>
+</div>
+
+<script>
+{
+const root=document.documentElement;
+const state={type:'a',accent:'red',intro:'animated',notes:'on'};
+const fig=document.getElementById('dots');
+const scrub=document.getElementById('scrub');
+const lc=document.getElementById('lc'),lr=document.getElementById('lr');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.getElementById('vv').innerHTML=Array.from({length:30},(_,i)=>`<div>${String(i+1).padStart(2,'0')}</div>`).join('');
+
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const counts=[46,40,36,28];
+const dots=[];
+counts.forEach((n,c)=>{for(let i=0;i<n;i++)dots.push({c,i,u:rnd(),v:rnd(),j:rnd()})});
+const hex=h=>{h=h.trim().replace('#','');return[0,2,4].map(k=>parseInt(h.slice(k,k+2),16))};
+const NEUTRAL=hex('#BCB4A7');
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+
+function layout(b){
+  const r=Math.max(2.2,Math.min(4.8,b.w/200));
+  const sp=r*2+Math.max(1.8,r*.75), pad=r*2, cols=6;
+  const cx=[.17,.39,.61,.83],cy=[.46,.56,.42,.54];
+  const rows=Math.ceil(counts[0]/cols);
+  const base=b.y+b.h/2+rows*sp/2;
+  return dots.map(d=>{
+    const A=[b.x+pad+d.u*(b.w-2*pad),b.y+pad+d.v*(b.h-2*pad)];
+    const s=sp*.6,rr=s*Math.sqrt(d.i+.5),a=d.i*2.39996+d.c;
+    const B=[b.x+cx[d.c]*b.w+rr*Math.cos(a),b.y+cy[d.c]*b.h+rr*Math.sin(a)];
+    const C=[b.x+cx[d.c]*b.w-(cols-1)*sp/2+(d.i%cols)*sp,base-sp/2-Math.floor(d.i/cols)*sp];
+    return{A,B,C,r,base,sp};
+  });
+}
+function scene(b,t,cols,P){
+  let s='';
+  dots.forEach((d,k)=>{
+    const p=P[k];
+    const kc=clamp((t-.06-d.j*.14)/.2);
+    const m1=ease(clamp((t-.3-d.j*.06)/.3)),m2=ease(clamp((t-.63-d.j*.06)/.3));
+    const x1=p.A[0]+(p.B[0]-p.A[0])*m1,y1=p.A[1]+(p.B[1]-p.A[1])*m1;
+    const x=x1+(p.C[0]-x1)*m2,y=y1+(p.C[1]-y1)*m2;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r}" fill="${mix(NEUTRAL,cols[d.c],kc)}"/>`;
+  });
+  const o=ease(clamp((t-.88)/.12));
+  if(o>0){const p=P[0];s+=`<line x1="${b.x+b.w*.08}" x2="${b.x+b.w*.92}" y1="${p.base+p.sp*.15}" y2="${p.base+p.sp*.15}" stroke="var(--ink)" stroke-width="1" opacity="${o}"/>`;}
+  return s;
+}
+let t=1,raf=0;
+function colors(){const cs=getComputedStyle(root);return['--accent','--d1','--d2','--d3'].map(v=>hex(cs.getPropertyValue(v)))}
+function render(){
+  const W=fig.clientWidth,H=fig.clientHeight,cols=colors();
+  let s='';
+  if(state.intro==='static'){
+    const two=W<600,pw=two?W/2:W/4,ph=two?H/2:H;
+    const caps=['Complexity','Meaning','Structure','Clarity'];
+    [0,.42,.7,1].forEach((tt,k)=>{
+      const bx=(two?k%2:k)*pw,by=(two?Math.floor(k/2):0)*ph;
+      const b={x:bx+10,y:by+6,w:pw-20,h:ph-40};
+      s+=scene(b,tt,cols,layout(b));
+      s+=`<text x="${bx+10}" y="${by+ph-12}" font-family="var(--mono)" font-size="13" fill="${k==3?'var(--ink)':'var(--ink-2)'}">${k+1} · ${caps[k]}</text>`;
+      if(!two&&k<3)s+=`<text x="${bx+pw}" y="${by+ph/2}" text-anchor="middle" font-size="14" fill="var(--d2)">→</text>`;
+    });
+    lc.classList.remove('on');lr.classList.add('on');
+  }else{
+    const b={x:0,y:8,w:W,h:H-16};
+    s=scene(b,t,cols,layout(b));
+    lc.classList.toggle('on',t<.6);lr.classList.toggle('on',t>=.6);
+  }
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+function play(){
+  cancelAnimationFrame(raf);
+  if(state.intro==='static'||reduced){t=1;scrub.value=1000;render();return;}
+  const dur=2800,start=performance.now()+450;
+  t=0;render();
+  const step=now=>{t=clamp((now-start)/dur);scrub.value=Math.round(t*1000);render();if(t<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+scrub.addEventListener('input',()=>{cancelAnimationFrame(raf);t=scrub.value/1000;render()});
+function apply(k,v){
+  state[k]=v;root.dataset[k]=v;
+  document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  if(k==='intro'){document.getElementById('scrubrow').hidden=v!=='interactive';requestAnimationFrame(play)}
+  else if(k==='accent'||k==='type')render();
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.k,b.dataset.v)));
+document.getElementById('replay').addEventListener('click',play);
+Object.keys(state).forEach(k=>{state[k]&&(root.dataset[k]=state[k]);document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state[k])))});
+const ro=new ResizeObserver(()=>{if(t>=1||state.intro==='static')render()});
+ro.observe(fig);
+play();
+}
+</script>

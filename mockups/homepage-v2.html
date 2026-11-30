@@ -1,0 +1,413 @@
+<title>Homepage Mockup v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3-hierarchy@3.1.2/dist/d3-hierarchy.min.js"></script>
+<style>
+/* VOICE  work: an editorial publication from an independent studio of information design
+   IDEA   The Annotated Page: figure numbers, captions, and a few handwritten asides in John's voice
+   PICTURE Fig. 1, 148 dots moving from complexity to clarity, now a compact companion to the headline
+   COLOUR Warm (paper, ink, editor's red) or Coast (paper, navy ink, coral; drawn from Beachscape)
+   TYPE   Newsreader + Libre Franklin + IBM Plex Mono, Caveat for handwritten notes
+   LAYOUT headline left with Fig. 1 beside it, featured work starting within the first screen */
+:root{color-scheme:light;--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
+--paper:#F4EFE6;--paper-2:#E9E2D5;--paper-3:#EFE9DE;--ink:#1E1D1B;--ink-2:#5F594F;--rule:#D3CABA;--accent:#B5402A;--neutral:#BCB4A7;--c1:#B5402A;--c2:#2A2825;--c3:#8E8474;--c4:#CDBFA6}
+:root[data-pal=coast]{--paper:#F5F3EE;--paper-2:#E5E5E1;--paper-3:#EDECE7;--ink:#1C2633;--ink-2:#56606C;--rule:#D0D2CF;--accent:#B8404F;--neutral:#B7BCC1;--c1:#2D4A73;--c2:#3E9486;--c3:#E06A77;--c4:#74A3DD}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;margin:0;padding-bottom:84px;transition:background .3s}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.mono{font:500 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--ink-2)}
+.fn{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.04}
+h2{font-size:clamp(30px,3.6vw,44px)}
+p{margin:0 0 .9em;max-width:62ch}
+.mast{padding-block:22px;border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.name{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;gap:clamp(16px,3vw,36px);font-size:15px;flex-wrap:wrap}
+nav a{text-decoration:none}
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero .grid{align-items:end}
+.hero h1{font-size:clamp(44px,6.6vw,96px);line-height:.98}
+.lede{margin-top:clamp(20px,2.6vw,32px)}
+.lede .big{font-family:var(--serif);font-size:clamp(21px,1.9vw,26px);line-height:1.3;margin-bottom:.6em;font-style:italic}
+.lede p:last-child{font-size:16px;color:var(--ink-2);max-width:46ch;margin:0}
+.hfig{margin:0}
+.figtop{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ink);padding-top:10px}
+.axis{display:flex;align-items:center;gap:10px;flex:1;margin-left:16px}
+.axis b{font:500 12.5px var(--mono);letter-spacing:.14em;color:var(--ink-2);transition:color .4s}
+.axis b.on{color:var(--ink)}
+.axis i{flex:1;height:1px;background:var(--rule);position:relative}
+.axis i::after{content:"";position:absolute;right:0;top:-3px;border:3.5px solid transparent;border-left:6px solid var(--rule);border-right:0}
+.fig{position:relative;height:clamp(300px,29vw,380px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;align-items:flex-start}
+#scrub{width:100%;accent-color:var(--accent);height:28px}
+.scrubrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.scrubrow .mono{white-space:nowrap}
+.note{color:var(--accent);display:inline-flex;align-items:flex-start;gap:6px}
+.note .arw{width:34px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+:root[data-notes=hand] .note{font:600 24px/1.05 var(--hand);transform:rotate(-2deg)}
+:root[data-notes=type] .note{font:500 13px/1.4 var(--mono)}
+:root[data-notes=type] .note .arw{display:none}
+:root[data-notes=off] .note{display:none}
+:root:not([data-form=beach]) .n-hero{display:none}
+.n-hero{margin-left:auto;flex:none}
+.sechead{align-items:end;margin-bottom:clamp(24px,3.4vw,44px)}
+.sechead p{color:var(--ink-2);font-size:16px;margin:0}
+.ph{position:relative;background:var(--paper-3);border:1px solid var(--rule);display:flex;align-items:flex-end;padding:12px}
+.ph span{font:500 13px/1.4 var(--mono);color:var(--ink-2)}
+.ph span::before{content:"Placeholder · ";opacity:.7}
+.proj h3{font-size:clamp(32px,3.6vw,48px);margin:10px 0 16px}
+.proj .what{font-size:15px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+.stats{display:flex;gap:28px;margin:20px 0 18px;flex-wrap:wrap}
+.stats div{font:500 clamp(32px,3.4vw,44px)/1 var(--serif);letter-spacing:-.02em}
+.stats small{display:block;font:500 13px/1.4 var(--mono);color:var(--ink-2);margin-top:6px;letter-spacing:0}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px;margin-top:18px}
+.feat+.feat{margin-top:clamp(56px,7vw,104px)}
+.strip{margin:14px 0 0}
+.strip img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.strip figcaption{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px}
+.cook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cook .ph{aspect-ratio:1}
+.cook .wide{grid-column:span 3;aspect-ratio:3/1.15}
+.rd{background:var(--paper-3);border-block:1px solid var(--rule)}
+.rd h3{font-size:clamp(24px,2.3vw,30px);margin:10px 0}
+.rd p{font-size:16px;color:var(--ink-2)}
+.rd .ph{background:var(--paper)}
+.tag{display:inline-block;font:500 13px/1 var(--mono);border:1px solid var(--ink-2);color:var(--ink);padding:5px 8px;border-radius:2px}
+.slim{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--rule);padding-top:22px;margin-top:clamp(28px,3.5vw,48px)}
+.slim h3{margin:6px 0 4px}
+.slim p{margin:0}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.ex{display:flex;flex-direction:column;gap:10px}
+.ex .ph{flex:1;min-height:180px}
+.ex h3{font-size:21px;letter-spacing:-.01em}
+.ex .mono{margin:-4px 0 0}
+.vv{grid-column:span 6;grid-row:span 2}
+.vvgrid{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px;background:var(--paper-3);border:1px solid var(--rule);min-height:300px}
+.vvgrid div{border:1px dashed var(--rule);display:flex;align-items:flex-end;justify-content:flex-end;padding:4px;font:500 13px/1 var(--mono);color:var(--ink-2);aspect-ratio:1/.9}
+.e3{grid-column:span 3}
+.vvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.approach .grid>div{border-top:1px solid var(--ink);padding-top:14px}
+.approach h3{font-size:clamp(22px,2.1vw,28px);margin:8px 0}
+.approach p{font-size:16px;color:var(--ink-2)}
+footer{border-top:1px solid var(--ink)}
+footer h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
+.contact{display:flex;flex-direction:column;gap:12px;align-self:end}
+.contact a{font-weight:500}
+.sheet{border-top:2px dashed var(--ink-2);background:#FBF9F5}
+.sheet h2{font-size:28px;margin-bottom:6px}
+.spec{border:1px solid var(--rule);background:var(--paper);padding:22px}
+.spec .hd{font:500 40px/1.02 var(--serif);letter-spacing:-.02em;margin:10px 0}
+.spec .hand{font:600 30px/1.1 var(--hand);color:var(--accent);margin:10px 0}
+.pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:18px}
+.pal{border:1px solid var(--rule);padding:16px;background:var(--p)}
+.pal h3{font-size:20px;margin-bottom:10px;color:var(--i)}
+.pal .row{display:flex;gap:6px;flex-wrap:wrap}
+.pal .row i{display:block;width:52px;height:40px;border:1px solid rgba(0,0,0,.08)}
+.pal p{font:500 13px/1.5 var(--mono);color:var(--i);opacity:.75;margin:10px 0 0}
+.review{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1E1D1B;color:#F4EFE6;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));font:500 13px var(--mono);white-space:nowrap;scrollbar-width:none}
+.review>*,.review button{flex-shrink:0}
+.review .g{display:flex;gap:6px;align-items:center}
+.review .g>span{color:#A79E90;margin-right:4px}
+.review button{font:inherit;color:#F4EFE6;background:transparent;border:1px solid #57514A;padding:8px 11px;border-radius:2px;cursor:pointer;min-height:36px}
+.review button[aria-pressed=true]{background:#F4EFE6;color:#1E1D1B;border-color:#F4EFE6}
+.review .ttl{border-right:1px solid #57514A;padding-right:18px}
+@media(max-width:900px){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.vv{grid-column:span 12;grid-row:auto}.e3{grid-column:span 6}.cook-text{order:-1}.hero .grid{align-items:start}}
+@media(max-width:600px){body{font-size:16px}.e3{grid-column:span 12}.slim{grid-template-columns:1fr}.slim .ph{aspect-ratio:16/7}.vvgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.figcap{flex-direction:column}.fig{height:320px}:root[data-motion=static] .fig{height:400px}}
+</style>
+
+<header class="mast band"><div class="wrap">
+  <a class="name" href="#top">John Blanchette</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#explorations">Visual Explorations</a><a href="#about">About</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero band" aria-labelledby="h1"><div class="wrap grid">
+  <div class="s7">
+    <h1 id="h1">Making complexity clear.</h1>
+    <div class="lede">
+      <p class="big">Turning data into insights, and insights into stories.</p>
+      <p>I'm a strategic analytics and data visualization professional with nearly 18 years in consumer intelligence, voice of customer, research and product analytics.</p>
+    </div>
+  </div>
+  <figure class="s5 hfig">
+    <div class="figtop">
+      <span class="mono fn">Fig. 1</span>
+      <div class="axis" aria-hidden="true"><b id="lc">COMPLEXITY</b><i></i><b id="lr">CLARITY</b></div>
+    </div>
+    <div class="fig" id="dots" role="img" aria-label="148 dots move from a neutral, tangled state to an organized arrangement."></div>
+    <div class="scrubrow" id="scrubrow" hidden><span class="mono">Complexity</span><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Move from complexity to clarity"><span class="mono">Clarity</span></div>
+    <figcaption class="figcap"><span class="mono" id="cap"></span><span class="note n-hero"><svg class="arw" viewBox="0 0 34 26" aria-hidden="true"><path d="M3 4c6 14 16 18 27 17M24 16l6 5-7 3"/></svg>the real one is in Fig. 2</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="work" aria-labelledby="fw" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s7" id="fw">Featured work</h2>
+    <p class="s5">Two independent projects I conceived, researched, built and published.</p>
+  </div>
+
+  <article class="grid feat proj">
+    <div class="s8">
+      <div class="ph" style="aspect-ratio:16/9"><span>Beachscape map view, screenshot of the published StoryMaps site</span></div>
+      <figure class="strip">
+        <img src="assets/beachscape-progression.webp" width="2000" height="499" alt="Four stages of organizing 148 Cape Cod beaches: a neutral circle pack, the same pack coloured by category, a radial tree grouped by town, and a map of Cape Cod with each beach plotted.">
+        <figcaption><span class="mono"><span class="fn">Fig. 2b</span> · 148 beaches: categorized, sorted, then mapped.</span><span class="note"><svg class="arw" viewBox="0 0 34 26" aria-hidden="true" style="transform:scaleY(-1)"><path d="M3 4c6 14 16 18 27 17M24 16l6 5-7 3"/></svg>148 dots became one map.</span></figcaption>
+      </figure>
+    </div>
+    <div class="s4">
+      <span class="mono"><span class="fn">Fig. 2</span> · Flagship project</span>
+      <h3>Cape Cod Beachscape</h3>
+      <p>A data-driven guide to the public saltwater beaches of Cape Cod. It brings research, geography, reviews and practical visitor information into one place, so people can understand and discover beaches rather than scroll another list of recommendations.</p>
+      <div class="stats"><div>148<small>public saltwater beaches</small></div><div>1,100+<small>Google reviews analyzed</small></div></div>
+      <p class="what">GIS and mapping · research and data collection · text analytics and topic modeling · interactive filters · community insight</p>
+      <div class="links"><a href="#">Read the case study →</a><a href="https://capecodbeachscape.com">CapeCodBeachscape.com ↗</a></div>
+    </div>
+  </article>
+
+  <article class="grid feat proj">
+    <div class="s4 cook-text">
+      <span class="mono"><span class="fn">Fig. 3</span> · Community project</span>
+      <h3>Worcester Cookoff</h3>
+      <p>A community food-discovery project built around an Instagram presence, food guides, photography and maps. It's about curation: finding what's worth knowing and presenting it in a way that's easy and enjoyable to use.</p>
+      <p class="what">Photography · curation · food guides · maps · community engagement</p>
+      <div class="links"><a href="#">Read the story →</a><a href="#">Instagram ↗ <span class="mono">(link to add)</span></a></div>
+    </div>
+    <div class="s8 cook">
+      <div class="ph"><span>Photo 1</span></div>
+      <div class="ph"><span>Photo 2</span></div>
+      <div class="ph"><span>Photo 3</span></div>
+      <div class="ph wide"><span>Cookoff food map or guide spread</span></div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band rd" aria-labelledby="rdh"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s5" id="rdh">Research &amp; design</h2>
+    <p class="s7">Three projects from the final courses of my master's program. Each started with secondary research and a dataset I collected, moved through analysis and visualization, and ended in a different kind of design.</p>
+  </div>
+  <div class="grid">
+    <article class="s7">
+      <div class="ph" style="aspect-ratio:16/9"><span>Composite: six billboards in front of a beach photo</span></div>
+      <p class="mono" style="margin-top:12px"><span class="fn">Fig. 4</span> · <span class="tag">Six billboard designs</span></p>
+      <h3>Shark Attack Billboards</h3>
+      <p>A billboard campaign concept that turns shark attack data into six designs for the roadside. A finished design concept, not a real campaign.</p>
+    </article>
+    <article class="s5">
+      <div class="ph" style="aspect-ratio:4/3.3"><span>Prototype screens</span></div>
+      <p class="mono" style="margin-top:12px"><span class="fn">Fig. 5</span> · <span class="tag">Figma prototype</span></p>
+      <h3>Heart-Healthy Food Swaps</h3>
+      <p>An interactive prototype that makes healthier food alternatives easy to compare at a glance.</p>
+    </article>
+  </div>
+  <article class="slim">
+    <div class="ph" style="aspect-ratio:4/3;padding:6px"><span>Thumb</span></div>
+    <div><p class="mono"><span class="fn">Fig. 6</span> · <span class="tag">Tableau Public dashboard</span></p><h3>Meet Your Local Power Plants</h3><p>Researching local power generation and making an unfamiliar subject readable.</p></div>
+    <a href="#" style="font-weight:500;font-size:15px">View on Tableau Public ↗</a>
+  </article>
+</div></section>
+
+<section class="band" id="explorations" aria-labelledby="exh"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s6" id="exh">Visual Explorations</h2>
+    <p class="s6">Single charts, sketches and experiments: different ways of showing information, made out of curiosity.</p>
+  </div>
+  <div class="mosaic">
+    <div class="ex vv">
+      <div class="vvgrid" id="vv"></div>
+      <div class="vvhead"><h3>The Visual Vocabulary of Data</h3><span class="note"><svg class="arw" viewBox="0 0 34 26" aria-hidden="true" style="transform:scale(-1,-1)"><path d="M3 4c6 14 16 18 27 17M24 16l6 5-7 3"/></svg>same data, thirty ways</span></div>
+      <p class="mono"><span class="fn">Fig. 7</span> · One dataset, about thirty hand-drawn charts · placeholder grid</p>
+    </div>
+    <div class="ex e3"><div class="ph"><span>Photo: dominoes, LEGO, Bananagrams</span></div><h3>Data Beyond the Screen</h3><p class="mono"><span class="fn">Fig. 8</span> · Physical visualizations</p></div>
+    <div class="ex e3"><div class="ph"><span>Country outlier box plot</span></div><h3>The Global Language of Strengths</h3><p class="mono"><span class="fn">Fig. 9</span> · CliftonStrengths charts</p></div>
+    <div class="ex e3"><div class="ph"><span>Interactive design</span></div><h3>Waterfalls: interactive</h3><p class="mono"><span class="fn">Fig. 10</span> · Design experiment</p></div>
+    <div class="ex e3"><div class="ph"><span>Report charts</span></div><h3>Waterfalls: report charts</h3><p class="mono"><span class="fn">Fig. 11</span> · Static charts</p></div>
+  </div>
+  <p class="links" style="margin-top:28px"><a href="#">See all Visual Explorations →</a></p>
+</div></section>
+
+<section class="band approach" aria-labelledby="aph" style="padding-top:0"><div class="wrap">
+  <h2 id="aph" class="mono" style="font:500 13px var(--mono);color:var(--ink-2);margin-bottom:18px">How I work</h2>
+  <div class="grid">
+    <div class="s4"><h3>Ask the right questions.</h3><p>Knowing what to ask matters more than knowing every tool.</p></div>
+    <div class="s4"><h3>Find what matters.</h3><p>Connect disparate sources and look for the pattern underneath.</p></div>
+    <div class="s4"><h3>Make it understandable.</h3><p>Shape the finding into a story and a picture that people can use.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="about"><div class="wrap grid">
+  <div class="s7">
+    <h2>I find the story behind the numbers.</h2>
+    <p>Senior Product Data Scientist in GM's Vehicle Analytics &amp; Insights organization, studying how customers engage with in-vehicle products. Previously Bose and Hasbro.</p>
+    <p class="links"><a href="#">More about me →</a></p>
+  </div>
+  <div class="s5 contact">
+    <span class="mono">Get in touch</span>
+    <a href="#">Email <span class="mono">(address to add)</span></a>
+    <a href="#">LinkedIn ↗ <span class="mono">(link to add)</span></a>
+    <span class="mono" style="margin-top:18px">© 2026 John Blanchette · johnblanchette.co</span>
+  </div>
+</div></footer>
+
+<section class="band sheet" aria-labelledby="dsh"><div class="wrap">
+  <h2 id="dsh">Design sheet</h2>
+  <p class="mono" style="margin-bottom:22px">For review only, not part of the homepage.</p>
+  <div class="grid">
+    <div class="spec s7"><span class="mono">Type A, chosen · Newsreader, Libre Franklin, IBM Plex Mono</span><div class="hd">Making complexity clear.</div><p style="margin:0;color:var(--ink-2)">Body text in Libre Franklin. Labels and figure numbers in Plex Mono.</p></div>
+    <div class="spec s5"><span class="mono">Notes · Caveat, a stand-in for your handwriting</span><div class="hand">the real one is in Fig. 2</div><p style="margin:0;color:var(--ink-2);font-size:15px">Ideally this becomes your own hand, scanned from your chart sketches.</p></div>
+  </div>
+  <div class="pals">
+    <div class="pal" style="--p:#F4EFE6;--i:#1E1D1B"><h3>Warm</h3><div class="row"><i style="background:#F4EFE6"></i><i style="background:#1E1D1B"></i><i style="background:#5F594F"></i><i style="background:#B5402A"></i><i style="background:#8E8474"></i><i style="background:#CDBFA6"></i></div><p>Paper #F4EFE6 · ink #1E1D1B · red #B5402A. A frame that stays out of the way of any work.</p></div>
+    <div class="pal" style="--p:#F5F3EE;--i:#1C2633"><h3>Coast</h3><div class="row"><i style="background:#F5F3EE"></i><i style="background:#1C2633"></i><i style="background:#56606C"></i><i style="background:#B8404F"></i><i style="background:#2D4A73"></i><i style="background:#3E9486"></i><i style="background:#E06A77"></i><i style="background:#74A3DD"></i></div><p>Paper #F5F3EE · navy ink #1C2633 · coral #B8404F. Chart colours taken from Beachscape.</p></div>
+  </div>
+</div></section>
+
+<div class="review" role="toolbar" aria-label="Mockup review controls">
+  <span class="ttl">Mockup v2</span>
+  <div class="g"><span>Palette</span><button data-k="pal" data-v="warm">Warm</button><button data-k="pal" data-v="coast">Coast</button></div>
+  <div class="g"><span>Fig. 1</span><button data-k="form" data-v="beach">Beachscape</button><button data-k="form" data-v="line">Line</button><button data-k="form" data-v="cols">Columns</button></div>
+  <div class="g"><span>Motion</span><button data-k="motion" data-v="animated">Animated</button><button data-k="motion" data-v="static">Static</button><button data-k="motion" data-v="interactive">Interactive</button><button id="replay">Replay ↻</button></div>
+  <div class="g"><span>Notes</span><button data-k="notes" data-v="hand">Handwritten</button><button data-k="notes" data-v="type">Typed</button><button data-k="notes" data-v="off">Off</button></div>
+</div>
+
+<script>
+{
+const root=document.documentElement;
+const state={pal:'warm',form:'beach',motion:'animated',notes:'hand'};
+const fig=document.getElementById('dots'),scrub=document.getElementById('scrub'),cap=document.getElementById('cap');
+const lc=document.getElementById('lc'),lr=document.getElementById('lr');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CAPS={beach:'148 dots, categorized, grouped and organized into a tree. Illustrative.',line:'148 dots, coloured and sorted until a single line appears. Illustrative.',cols:'148 dots, from scattered to structured. Illustrative.'};
+document.getElementById('vv').innerHTML=Array.from({length:30},(_,i)=>`<div>${String(i+1).padStart(2,'0')}</div>`).join('');
+
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const counts=[44,40,36,28],N=148;
+const dots=[];
+counts.forEach((n,c)=>{for(let i=0;i<n;i++)dots.push({c,i,u:rnd(),v:rnd(),j:rnd(),s:Math.pow(rnd(),2.2),br:Math.floor(rnd()*(c<2?4:3))})});
+const perm=dots.map((_,k)=>k).sort(()=>rnd()-.5);perm.forEach((k,r)=>dots[k].rank=r);
+const hex=h=>{h=h.trim().replace('#','');return[0,2,4].map(k=>parseInt(h.slice(k,k+2),16))};
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+const lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+
+function scatter(b,r){const pad=r*2+2;return dots.map(d=>[b.x+pad+d.u*(b.w-2*pad),b.y+pad+d.v*(b.h-2*pad)])}
+
+const FORMS={
+beach(b){
+  const H=window.d3;const cx=b.x+b.w/2,cy=b.y+b.h/2,R0=Math.min(b.w,b.h)/2-3;
+  if(!H||!H.packSiblings)return FORMS.cols(b);
+  const all=dots.map(d=>({r:2+10*d.s}));H.packSiblings(all);const e=H.packEnclose(all),s=R0/e.r;
+  const A=all.map(c=>[cx+(c.x-e.x)*s,cy+(c.y-e.y)*s]),rA=all.map(c=>Math.max(.8,c.r*s-.5));
+  const groups=counts.map((_,c)=>dots.map((d,k)=>k).filter(k=>dots[k].c===c));
+  const packs=groups.map(g=>{const cs=g.map(k=>({k,r:2+10*dots[k].s}));H.packSiblings(cs);return{cs,e:H.packEnclose(cs)}});
+  const maxR=Math.max(...packs.map(p=>p.e.r));
+  const wide=b.w>b.h*1.7;
+  const cell=wide?Math.min(b.w/4,b.h):Math.min(b.w/2,b.h/2);
+  const sB=(cell/2-4)/maxR;
+  const B=[],rB=[];
+  packs.forEach((p,c)=>{const px=wide?b.x+(c+.5)*b.w/4:cx+(c%2?.5:-.5)*b.w/2*.92,py=wide?cy:cy+(c<2?-.5:.5)*b.h/2*.98;
+    p.cs.forEach(o=>{B[o.k]=[px+(o.x-p.e.x)*sB,py+(o.y-p.e.y)*sB];rB[o.k]=Math.max(.8,o.r*sB-.4)})});
+  const order=dots.map((d,k)=>k).sort((a,z)=>dots[a].c-dots[z].c||dots[a].br-dots[z].br||dots[z].s-dots[a].s);
+  let slot=0;const slots=[];order.forEach((k,n)=>{const p=order[n-1];if(n){slot+=dots[p].c!==dots[k].c?4:dots[p].br!==dots[k].br?1.4:1}slots[k]=slot});
+  const tot=slot+4,Rr=R0-5,ang=k=>-Math.PI/2+2*Math.PI*slots[k]/tot;
+  const C=dots.map((d,k)=>[cx+Rr*Math.cos(ang(k)),cy+Rr*Math.sin(ang(k))]);
+  const rC=dots.map(d=>Math.max(1,Math.min(4.2,(1+d.s*3.4)*R0/160)));
+  const br={};dots.forEach((d,k)=>{const key=d.c+'-'+d.br;(br[key]=br[key]||[]).push(k)});
+  const under=o=>{if(o<=0)return'';let s='';Object.values(br).forEach(ks=>{const m=ks.reduce((a,k)=>a+ang(k),0)/ks.length,nx=cx+Rr*.38*Math.cos(m),ny=cy+Rr*.38*Math.sin(m);
+    s+=`<path d="M${cx},${cy}L${nx.toFixed(1)},${ny.toFixed(1)}"/>`;
+    ks.forEach(k=>{const a=ang(k),qx=cx+Rr*.72*Math.cos(m),qy=cy+Rr*.72*Math.sin(m);s+=`<path d="M${nx.toFixed(1)},${ny.toFixed(1)}Q${qx.toFixed(1)},${qy.toFixed(1)} ${C[k][0].toFixed(1)},${C[k][1].toFixed(1)}"/>`})});
+    return`<g fill="none" stroke="var(--ink-2)" stroke-width=".6" opacity="${(o*.4).toFixed(2)}">${s}</g>`};
+  return{A,B,C,rA,rB,rC,under,over:()=>'' ,col:d=>d.c};
+},
+line(b){
+  const r=Math.max(2,Math.min(3.6,b.w/150)),pad=r*2+8,A=scatter(b,r);
+  const f=x=>1/(1+Math.exp(-7*(x-.55)));const f0=f(0),f1=f(1);
+  const pt=x=>[b.x+pad+x*(b.w-2*pad),b.y+b.h-pad-((f(x)-f0)/(f1-f0))*(b.h-2*pad)];
+  const C=dots.map(d=>pt(d.rank/(N-1)));
+  const B=dots.map(d=>{const p=pt(d.rank/(N-1));return[p[0]+(d.u-.5)*b.w*.12,p[1]+(d.v-.5)*b.h*.42]});
+  const rr=dots.map(()=>r);
+  const pts=Array.from({length:61},(_,i)=>pt(i/60));
+  const under=o=>o<=0?'':`<path d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="1.6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1-o).toFixed(3)}"/>`;
+  const e=pt(1);
+  const over=o=>o<=0?'':`<circle cx="${e[0]}" cy="${e[1]}" r="${r+3}" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="${o}"/>`;
+  return{A,B,C,rA:rr,rB:rr,rC:dots.map(()=>r*.62),under,over,col:d=>Math.min(3,Math.floor(d.rank/37))};
+},
+cols(b){
+  const r=Math.max(2.2,Math.min(4.4,b.w/110)),sp=r*2+Math.max(1.8,r*.75),cols=6;
+  const A=scatter(b,r);
+  const cx=[.14,.38,.62,.86],cy=[.44,.58,.4,.56];
+  const rows=Math.ceil(counts[0]/cols),base=b.y+b.h/2+rows*sp/2;
+  const B=dots.map(d=>{const s=sp*.6,rr=s*Math.sqrt(d.i+.5),a=d.i*2.39996+d.c;return[b.x+cx[d.c]*b.w+rr*Math.cos(a),b.y+cy[d.c]*b.h+rr*Math.sin(a)]});
+  const C=dots.map(d=>[b.x+cx[d.c]*b.w-(cols-1)*sp/2+(d.i%cols)*sp,base-sp/2-Math.floor(d.i/cols)*sp]);
+  const rr=dots.map(()=>r);
+  const under=o=>o<=0?'':`<line x1="${b.x+b.w*.04}" x2="${b.x+b.w*.96}" y1="${base+sp*.15}" y2="${base+sp*.15}" stroke="var(--ink)" opacity="${o}"/>`;
+  return{A,B,C,rA:rr,rB:rr,rC:rr,under,over:()=>'',col:d=>d.c};
+}};
+
+function scene(b,L,cols,neutral,st){
+  let s='',o;
+  const parts=dots.map((d,k)=>{
+    let kc,m1,m2;
+    if(st){[kc,m1,m2]=st}else{const t=st0;kc=clamp((t-.06-d.j*.14)/.2);m1=ease(clamp((t-.3-d.j*.06)/.3));m2=ease(clamp((t-.63-d.j*.06)/.3))}
+    const p=lerp(lerp(L.A[k],L.B[k],m1),L.C[k],m2);
+    const r1=L.rA[k]+(L.rB[k]-L.rA[k])*m1,r=r1+(L.rC[k]-r1)*m2;
+    return`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(2)}" fill="${mix(neutral,cols[L.col(d)],kc)}"/>`;
+  }).join('');
+  o=st?st[3]:ease(clamp((t-.82)/.18));
+  return L.under(o)+parts+L.over(o);
+}
+let t=1,st0=1,raf=0;
+function palette(){const cs=getComputedStyle(root);return{cols:['--c1','--c2','--c3','--c4'].map(v=>hex(cs.getPropertyValue(v))),neutral:hex(cs.getPropertyValue('--neutral'))}}
+function render(){
+  const W=fig.clientWidth,H=fig.clientHeight,P=palette();let s='';
+  if(state.motion==='static'){
+    const pw=W/2,ph=H/2,caps=['Complexity','Meaning','Structure','Clarity'],stages=[[0,0,0,0],[1,0,0,0],[1,1,0,0],[1,1,1,1]];
+    stages.forEach((sg,k)=>{const bx=(k%2)*pw,by=Math.floor(k/2)*ph,b={x:bx+8,y:by+8,w:pw-16,h:ph-36};
+      s+=scene(b,FORMS[state.form](b),P.cols,P.neutral,sg);
+      s+=`<text x="${bx+8}" y="${by+ph-10}" font-family="IBM Plex Mono,monospace" font-size="12.5" fill="${k==3?'var(--ink)':'var(--ink-2)'}">${k+1} · ${caps[k]}</text>`});
+    s+=`<line x1="${pw}" x2="${pw}" y1="6" y2="${H-6}" stroke="var(--rule)"/><line x1="4" x2="${W-4}" y1="${ph}" y2="${ph}" stroke="var(--rule)"/>`;
+    lc.classList.remove('on');lr.classList.add('on');
+  }else{
+    const b={x:0,y:6,w:W,h:H-12};st0=t;
+    s=scene(b,FORMS[state.form](b),P.cols,P.neutral,null);
+    lc.classList.toggle('on',t<.6);lr.classList.toggle('on',t>=.6);
+  }
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+function play(){
+  cancelAnimationFrame(raf);
+  if(state.motion==='static'||reduced){t=1;scrub.value=1000;render();return}
+  const dur=3000,start=performance.now()+450;t=0;render();
+  const step=now=>{t=clamp((now-start)/dur);scrub.value=Math.round(t*1000);render();if(t<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+scrub.addEventListener('input',()=>{cancelAnimationFrame(raf);t=scrub.value/1000;render()});
+function apply(k,v,silent){
+  state[k]=v;root.dataset[k]=v;
+  document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  cap.textContent=CAPS[state.form];
+  if(silent)return;
+  if(k==='motion'){document.getElementById('scrubrow').hidden=v!=='interactive';requestAnimationFrame(play)}
+  else if(k==='form')requestAnimationFrame(play);
+  else if(k==='pal')render();
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.k,b.dataset.v)));
+document.getElementById('replay').addEventListener('click',play);
+Object.keys(state).forEach(k=>apply(k,state[k],true));
+const ro=new ResizeObserver(()=>{if(t>=1||state.motion==='static')render()});
+ro.observe(fig);
+play();
+}
+</script>

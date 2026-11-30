@@ -289,7 +289,7 @@ footer h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
 </div></section>
 
 <div class="review" role="toolbar" aria-label="Mockup review controls">
-  <span class="ttl">Mockup v7</span>
+  <span class="ttl">Mockup v7.1</span>
   <div class="g"><span>Palette</span><button data-k="pal" data-v="warm">Warm</button><button data-k="pal" data-v="coast">Coast</button></div>
   <div class="g"><span>Sky</span><button data-k="sky" data-v="night">Night plate</button><button data-k="sky" data-v="paper">Paper</button></div>
   <div class="g"><span>Lines</span><button data-k="lines" data-v="all">Together</button><button data-k="lines" data-v="seq">One by one</button></div>
@@ -371,7 +371,7 @@ function render(){
     labc.style.left=midx+'px';labc.style.top=(Math.min(...ys)-44)+'px';labc.style.opacity=(1-.7*r.ka).toFixed(2);
     labk.style.left=((r.D[1][0]+r.D[2][0])/2)+'px';labk.style.top=(Math.max(r.D[1][1],r.D[2][1])+26)+'px';labk.style.opacity=kk.toFixed(2);
     labp.style.left=midx+'px';labp.style.top=(Math.max(...ys)+44)+'px';
-    const kf=ease(clamp(ms/T.fieldIn)),kc=1-r.ka,kq=ease(clamp((ms-kStart())/T.kDur));
+    const kf=ease(clamp(ms/T.fieldIn)),kq=ease(clamp((ms-kStart())/T.kDur)),kc=1-kq;
     const L=LABC[state.sky],rgb=c=>`rgb(${c.map(Math.round)})`;
     labp.style.opacity=kf.toFixed(2);labp.style.color=rgb(L.gray);
     pc.style.color=rgb(L.gray.map((v,i)=>v+(L.on[i]-v)*kc));pc.style.textShadow=kc>.05?`0 0 14px rgba(${L.on},${(.45*kc).toFixed(2)}),0 0 3px var(--night)`:'';

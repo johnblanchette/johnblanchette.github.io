@@ -1,0 +1,305 @@
+<meta charset="utf-8">
+<title>Homepage Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a portfolio that leads with the work: eye-catching, polished, Framer-level finish
+   IDEA   three homepage directions on one page, each keeping the Big Dipper animation
+   PICTURE the work itself: a wall, a bento, a moving collage, all real pieces
+   COLOUR Signature: paper, John's navy, John's red; night plate navy
+   TYPE   A and C: Newsreader + Libre Franklin + Plex Mono. B: Instrument Sans + Instrument Serif italics
+   LAYOUT tabs switch concepts; each concept shows its first screen plus the start of the scroll */
+:root{color-scheme:light;--paper:#F6F4EF;--paper-2:#ECEAE4;--ink:#1F2E45;--ink-2:#566274;--rule:#D9D9D3;--red:#C21F2A;--night:#18263A;
+--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.mono{font:500 13px/1.4 var(--mono);color:var(--ink-2)}
+
+/* concept switcher (review chrome, not part of the site) */
+.switch{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#111;color:#eee;display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-left,0px));font:500 13px var(--mono);white-space:nowrap;scrollbar-width:none}
+.switch>*{flex-shrink:0}
+.switch .t{color:#9a9a9a;margin-right:8px}
+.switch a{color:#eee;text-decoration:none;border:1px solid #444;padding:8px 12px;border-radius:999px}
+.switch a[aria-current=true]{background:#eee;color:#111;border-color:#eee}
+.switch button{font:inherit;color:#eee;background:none;border:1px solid #444;padding:8px 12px;border-radius:999px;cursor:pointer;margin-left:auto}
+.brief{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;padding-block:14px;background:#EFEDE6;border-bottom:1px solid var(--rule)}
+.brief p{margin:0;max-width:78ch;font-size:15px;color:var(--ink-2)}
+.brief b{color:var(--ink)}
+
+/* shared nav */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;flex-wrap:wrap}
+.nav .nm{font:500 21px var(--serif);letter-spacing:-.01em;text-decoration:none}
+.nav nav{display:flex;gap:clamp(14px,2.6vw,32px);font-size:15px;flex-wrap:wrap}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--red)}
+
+/* star plate */
+.sky{position:relative;background:var(--night);overflow:hidden}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky .lab{position:absolute;transform:translateX(-50%);font:600 clamp(15px,1.7vw,24px)/1 var(--mono);letter-spacing:.12em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--night),0 0 10px var(--night)}
+
+/* ---------- Concept A: the wall ---------- */
+.a-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end;padding-block:clamp(16px,3vw,40px) clamp(28px,4vw,56px)}
+.a-hero h1{font:500 clamp(46px,6.4vw,100px)/.96 var(--serif);letter-spacing:-.025em;margin:0 0 22px}
+.a-hero .lede{font:italic 400 clamp(20px,1.8vw,26px)/1.3 var(--serif);margin:0 0 12px;max-width:30ch}
+.a-hero .sub{color:var(--ink-2);margin:0;max-width:46ch}
+.a-hero .sky{aspect-ratio:16/11;border-radius:4px}
+.a-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:500 14px var(--sans);color:var(--ink);background:none;border:1px solid var(--rule);padding:8px 14px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:0}
+.wall a{position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#fff}
+.wall a.big{grid-column:span 2;grid-row:span 2}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wall .cap{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(transparent,rgba(24,38,58,.92) 45%);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.wall .cap b{display:block;font:500 17px/1.2 var(--serif)}
+.wall .cap span{font:500 12px/1.4 var(--mono);opacity:.8}
+.wall a:hover img,.wall a:focus-visible img{transform:scale(1.05)}
+.wall a:hover .cap,.wall a:focus-visible .cap{opacity:1;transform:none}
+.wall a.big .cap{opacity:1;transform:none}
+.wall a.big .cap b{font-size:clamp(20px,2vw,28px)}
+.wall a.dim{opacity:.14}
+.wall a{transition:opacity .35s}
+
+/* ---------- Concept B: bento ---------- */
+#b{--sans:'Instrument Sans',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;font-family:var(--sans)}
+#b .nav .nm{font:600 18px var(--sans);letter-spacing:-.01em}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:12px;padding-block:4px 40px}
+.tile{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(31,46,69,.08);display:block;text-decoration:none}
+.tile>img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a.tile:hover>img{transform:scale(1.04)}
+.pill{position:absolute;left:14px;bottom:14px;display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13px/1 var(--sans);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pill i{font-style:normal;color:var(--ink-2)}
+.t-intro{background:var(--paper-2);border:0;padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.t-intro h1{font:600 clamp(40px,4.6vw,70px)/.98 var(--sans);letter-spacing:-.035em;margin:0}
+.t-intro h1 em{font:400 italic 1.08em/0 var(--serif);letter-spacing:-.01em}
+.t-intro p{margin:0;color:var(--ink-2);font-size:17px;max-width:40ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:500 15px var(--sans);text-decoration:none;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.t-sky{background:var(--night);border:0}
+.t-sky .sky{position:absolute;inset:0}
+.t-strip{background:#FBF8F2;padding:16px;display:flex;flex-direction:column;gap:12px}
+.t-strip .row{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.t-strip .row img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.t-strip .pill{position:static;align-self:flex-start}
+.t-about{background:var(--ink);color:var(--paper);border:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.t-about b{font:400 italic 30px/1.05 var(--serif)}
+.t-about span{font-size:14px;opacity:.8}
+.big-num{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+.big-num span{background:var(--ink);color:#fff;border-radius:999px;padding:6px 11px;font:500 12px var(--sans)}
+
+/* ---------- Concept C: night sky ---------- */
+.c-hero{position:relative;background:var(--night);color:#F6F1E6;min-height:min(88svh,820px);display:flex;flex-direction:column}
+.c-hero .sky{position:absolute;inset:0}
+.c-hero .nav{position:relative;z-index:2}
+.c-hero .nav nav a:hover{color:#FFB24A}
+.c-copy{position:relative;z-index:2;margin-top:auto;padding-bottom:clamp(36px,6vw,80px);max-width:min(620px,52%)}
+.c-copy h1{font:500 clamp(46px,6.6vw,104px)/.95 var(--serif);letter-spacing:-.025em;margin:0 0 20px}
+.c-copy p{font:italic 400 clamp(19px,1.8vw,26px)/1.3 var(--serif);margin:0;color:#D8D2C4;max-width:30ch}
+.c-scroll{position:absolute;z-index:2;right:max(4vw,16px);bottom:clamp(24px,4vw,40px);font:500 13px var(--mono);color:#9AA6B7}
+.marquee{overflow:hidden;padding-block:clamp(28px,4vw,56px) 0;display:flex;flex-direction:column;gap:14px}
+.mrow{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite}
+.mrow.rev{animation-direction:reverse;animation-duration:80s}
+.marquee:hover .mrow{animation-play-state:paused}
+.mrow img{height:clamp(150px,17vw,230px);width:auto;border-radius:12px;border:1px solid var(--rule);background:#fff}
+@keyframes slide{to{transform:translateX(-50%)}}
+.c-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);padding-block:clamp(40px,6vw,88px) 40px}
+.c-feat h2{grid-column:1/-1;font:500 clamp(30px,3.4vw,46px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.card .im{aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:1px solid var(--rule);background:#fff}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .im img{transform:scale(1.04)}
+.card h3{font:500 clamp(24px,2.4vw,34px)/1.05 var(--serif);letter-spacing:-.015em;margin:0}
+.card p{margin:0;color:var(--ink-2);max-width:52ch}
+.card .mono b{color:var(--red);font-weight:500}
+
+@media(max-width:900px){.a-hero{grid-template-columns:1fr}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.c-copy{max-width:none}.c-feat{grid-template-columns:1fr}}
+@media(min-width:901px){
+.b1{grid-column:1/3;grid-row:1/3}.b2{grid-column:3/5;grid-row:1/3}
+.b3{grid-column:1/3;grid-row:3/5}.b4{grid-column:3/4;grid-row:3/5}.b5{grid-column:4/5;grid-row:3/4}.b6{grid-column:4/5;grid-row:4/5}
+.b7{grid-column:1/3;grid-row:5/6}.b8{grid-column:3/4;grid-row:5/7}.b9{grid-column:4/5;grid-row:5/6}
+.b10{grid-column:1/3;grid-row:6/7}.b11{grid-column:4/5;grid-row:6/7}}
+@media(max-width:900px){.b1,.b2,.b3,.b7,.b10{grid-column:span 2}.b2{min-height:320px}.b3{min-height:300px}.b4,.b8{grid-row:span 2}}
+@media(max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .cap{opacity:1;transform:none;padding:10px}.wall .cap b{font-size:14px}.wall .cap span{display:none}.c-hero{min-height:640px}.c-scroll{display:none}.c-copy h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.mrow{animation:none}.marquee{overflow-x:auto}}
+</style>
+
+<div class="switch" role="navigation" aria-label="Choose a concept">
+  <span class="t">Homepage concepts</span>
+  <a href="#a" data-c="a">A · The wall</a>
+  <a href="#b" data-c="b">B · Bento</a>
+  <a href="#c" data-c="c">C · Night sky</a>
+  <button id="replay" type="button">Replay stars ↻</button>
+</div>
+
+<!-- ================= A ================= -->
+<section id="ca" class="concept" aria-label="Concept A, the wall">
+  <div class="brief pad"><p><b>A · The wall.</b> Borrowed from Visual Cinnamon: a short intro, then every piece of work as one edge-to-edge collage you see straight away. Size shows hierarchy (the two featured projects are big tiles). Hover a tile for its title; filters narrow it by type.</p></div>
+  <header class="nav pad"><a class="nm" href="#a">John Blanchette</a><nav aria-label="Main"><a href="#a">Work</a><a href="#a">Visual Explorations</a><a href="#a">About</a></nav></header>
+  <div class="a-hero pad">
+    <div><h1>Making complexity clear.</h1><p class="lede">Turning data into insights, and insights into stories.</p><p class="sub">Strategic analytics and data visualization, nearly 18 years across consumer intelligence, voice of customer, research and product analytics.</p></div>
+    <div class="sky" data-sky="a" role="img" aria-label="The Big Dipper emerges from a field of real stars."></div>
+  </div>
+  <div class="a-bar pad"><div class="chips" role="group" aria-label="Filter work"><button data-f="all" aria-pressed="true">All work</button><button data-f="feat">Featured</button><button data-f="rd">Research &amp; design</button><button data-f="ex">Visual explorations</button></div><span class="mono">30 pieces</span></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<!-- ================= B ================= -->
+<section id="cb" class="concept" aria-label="Concept B, bento" hidden>
+  <div class="brief pad"><p><b>B · Bento.</b> The Framer look: rounded tiles of different sizes, everything above the fold on a laptop. The intro, the stars and the work share one grid, so the page feels like a single designed object. Modern sans type with serif italics for warmth.</p></div>
+  <header class="nav pad"><a class="nm" href="#b">John Blanchette</a><nav aria-label="Main"><a href="#b">Work</a><a href="#b">Visual Explorations</a><a href="#b">About</a></nav></header>
+  <div class="bento pad">
+    <div class="tile t-intro b1"><h1>Making <em>complexity</em> clear.</h1><div><p>Turning data into insights, and insights into stories. Nearly 18 years in strategic analytics and data visualization.</p><div class="btns" style="margin-top:18px"><a class="btn solid" href="#b">See the work ↓</a><a class="btn" href="#b">About me</a></div></div></div>
+    <div class="tile t-sky b2"><div class="sky" data-sky="b" role="img" aria-label="The Big Dipper emerges from a field of real stars."></div></div>
+    <a class="tile b3" href="#b"><img src="assets/beachscape-coast-with-the-most.webp" alt="Cape Cod Beachscape map, The Coast with the Most."><div class="big-num"><span>148 beaches</span><span>1,100+ reviews</span></div><span class="pill">Cape Cod Beachscape <i>Featured</i></span></a>
+    <a class="tile b4" href="#b"><img src="assets/thumbs/cookoff-cider-donuts.webp" alt="Worcester Cookoff cider donut rankings." style="object-position:top"><span class="pill">Worcester Cookoff <i>Featured</i></span></a>
+    <a class="tile b5" href="#b"><img src="assets/thumbs/sharks-billboards.webp" alt="Shark Attack Billboards on a beach."><span class="pill">Shark Attack Billboards</span></a>
+    <a class="tile b6" href="#b"><img src="assets/thumbs/foodswaps-heart-petals.webp" alt="Heart-Healthy Food Swaps heart petal chart."><span class="pill">Food Swaps</span></a>
+    <a class="tile t-strip b7" href="#b"><div class="row"><img src="assets/thumbs/sketch-04.webp" alt=""><img src="assets/thumbs/sketch-13.webp" alt=""><img src="assets/thumbs/sketch-08.webp" alt=""><img src="assets/thumbs/sketch-26.webp" alt=""><img src="assets/thumbs/sketch-23.webp" alt=""></div><span class="pill">The Visual Vocabulary of Data <i>30 hand-drawn charts</i></span></a>
+    <a class="tile b8" href="#b"><img src="assets/waterfalls-interactive.webp" alt="Making a Splash, interactive waterfall piece on a phone." style="object-position:top"><span class="pill">Making a Splash</span></a>
+    <a class="tile b9" href="#b"><img src="assets/thumbs/physical-litebrite-by-hour.webp" alt="Lite-Brite line chart."><span class="pill">Data, made physical</span></a>
+    <a class="tile b10" href="#b"><img src="assets/strengths-gender.webp" alt="CliftonStrengths gender comparison chart." style="object-position:0 70%"><span class="pill">The Global Language of Strengths</span></a>
+    <a class="tile t-about b11" href="#b"><b>Bose. Hasbro. General Motors.</b><span>Senior Product Data Scientist. About me →</span></a>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section id="cc" class="concept" aria-label="Concept C, night sky" hidden>
+  <div class="brief pad"><p><b>C · Night sky.</b> The stars become the whole first screen, with the headline set into the sky. Scroll down and the work streams past in two moving rows of real pieces, then the featured projects get big cards. The most cinematic of the three.</p></div>
+  <div class="c-hero">
+    <div class="sky" data-sky="c" role="img" aria-label="The Big Dipper emerges from a field of real stars."></div>
+    <header class="nav pad"><a class="nm" href="#c">John Blanchette</a><nav aria-label="Main"><a href="#c">Work</a><a href="#c">Visual Explorations</a><a href="#c">About</a></nav></header>
+    <div class="c-copy pad"><h1>Making complexity clear.</h1><p>Turning data into insights, and insights into stories.</p></div>
+    <span class="c-scroll">Scroll for the work ↓</span>
+  </div>
+  <div class="marquee" aria-label="A moving collage of work"><div class="mrow" id="m1"></div><div class="mrow rev" id="m2"></div></div>
+  <div class="c-feat pad">
+    <h2>Featured work</h2>
+    <a class="card" href="#c"><div class="im"><img src="assets/beachscape-coast-with-the-most.webp" alt="Cape Cod Beachscape map."></div><span class="mono"><b>01</b> · Published StoryMaps site</span><h3>Cape Cod Beachscape</h3><p>148 public saltwater beaches and more than 1,100 Google reviews, organised into maps, filters and insight so people can discover beaches, not scroll another list.</p></a>
+    <a class="card" href="#c"><div class="im"><img src="assets/cookoff-cider-donuts.webp" alt="Worcester Cookoff cider donut rankings." style="object-position:top"></div><span class="mono"><b>02</b> · Instagram, guides and maps</span><h3>Worcester Cookoff</h3><p>A community food-discovery project: polls, rankings, photography and food guides that turn local opinion into something worth following.</p></a>
+  </div>
+</section>
+
+<script>
+{
+const SKY=[[165.93,61.75,1.8,0],[165.46,56.38,2.3,1],[178.46,53.69,2.4,2],[183.86,57.03,3.3,3],[193.51,55.96,1.8,4],[200.98,54.93,2.2,5],[206.89,49.31,1.9,6]];
+/* the field (real stars around Ursa Major, Hipparcos) is loaded from the same data used in mockup v11 */
+const FIELD=window.FIELD||[];
+const R=Math.PI/180,A0=186*R,D0=56*R;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const proj=s=>{const a=s[0]*R,d=s[1]*R,c=Math.sin(D0)*Math.sin(d)+Math.cos(D0)*Math.cos(d)*Math.cos(a-A0);
+  return{x:-(Math.cos(d)*Math.sin(a-A0))/c,y:-(Math.cos(D0)*Math.sin(d)-Math.sin(D0)*Math.cos(d)*Math.cos(a-A0))/c,m:s[2],k:s.length>3?s[3]:-1}};
+let P=[];const dip=[];
+function prep(data){P=data.map(proj);P.forEach((p,i)=>{if(p.k>=0)dip[p.k]=i})}
+const ORDER=[6,5,4,3,0,1,2,3];
+const T={hi:2200,hiDur:800,line:3400,seg:380,gap:300,kDur:700};
+const kStart=T.line+6*T.gap+T.seg,END=kStart+T.kDur;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>1+2.9*Math.pow(x-1,3)+1.9*Math.pow(x-1,2);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FIELDC=[236,218,172],HI=[255,178,74],CORE=[255,238,200];
+function Sky(host,o){
+  const cv=document.createElement('canvas');host.prepend(cv);
+  const lc=document.createElement('span'),lk=document.createElement('span');
+  lc.className=lk.className='lab';lc.textContent='COMPLEXITY';lk.textContent='CLARITY';host.append(lc,lk);
+  let ms=1e9,raf=0;
+  function frame(){
+    const W=host.clientWidth,H=host.clientHeight;if(!W||!H||!dip.length)return;
+    const dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const dx=dip.map(i=>P[i].x),dy=dip.map(i=>P[i].y),x0=Math.min(...dx),x1=Math.max(...dx),y0=Math.min(...dy),y1=Math.max(...dy);
+    const frac=(o.frac&&W<600)?Math.max(o.frac,.68):o.frac;
+    const sc=(W*frac)/(x1-x0),mx=(x0+x1)/2,my=(y0+y1)/2,hd=(y1-y0)*sc;
+    const th=lc.offsetHeight,gC=Math.max(18,H*.05),gK=Math.max(20,H*.055);
+    const rel=k=>(P[dip[k]].y-my)*sc,top=-hd/2-gC-th,bot=Math.max(hd/2,Math.max(rel(1),rel(2))+gK+th);
+    const cx=W*(W<600?.5:o.cx),cy=o.cy!=null&&W>=600?H*o.cy:H/2-(top+bot)/2;
+    const pos=p=>[cx+(p.x-mx)*sc,cy+(p.y-my)*sc],sf=Math.max(.8,Math.min(1.4,W/600));
+    const kh=clamp((ms-T.hi)/T.hiDur),kp=kh>0?back(kh):0,ka=ease(kh);
+    P.forEach(p=>{if(p.k>=0)return;const[x,y]=pos(p);if(x<-6||y<-6||x>W+6||y>H+6)return;
+      const r=Math.max(.8,Math.min(2.3,.75+(7.2-p.m)*.34))*sf;g.globalAlpha=(.62+.38*clamp((7.2-p.m)/4.2))*(1-.3*ka);g.fillStyle=`rgb(${FIELDC})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+    const D=dip.map(i=>pos(P[i]));
+    const pts=ORDER.map(k=>D[k]),gap=7*sf;g.globalAlpha=1;g.strokeStyle='rgba(255,196,120,.8)';g.lineWidth=Math.max(1.1,1.3*sf);g.lineCap='round';g.beginPath();
+    for(let i=1;i<pts.length;i++){const k=ease(clamp((ms-T.line-(i-1)*T.gap)/T.seg));if(k<=0)continue;
+      const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,l=Math.max(0,d-2*gap)*k;g.moveTo(a[0]+ux*gap,a[1]+uy*gap);g.lineTo(a[0]+ux*(gap+l),a[1]+uy*(gap+l))}
+    g.stroke();
+    dip.forEach((i,n)=>{const p=P[i],[x,y]=D[n],r0=Math.max(.8,Math.min(2.3,.75+(7.2-p.m)*.34))*sf,rH=(4.6+(2.4-p.m)*.5)*sf,r=r0+(rH-r0)*kp;
+      if(ka>0){const Rr=r*7,h=g.createRadialGradient(x,y,0,x,y,Rr);h.addColorStop(0,`rgba(${HI},${(.55*ka).toFixed(3)})`);h.addColorStop(.35,`rgba(${HI},${(.16*ka).toFixed(3)})`);h.addColorStop(1,`rgba(${HI},0)`);g.globalAlpha=1;g.fillStyle=h;g.beginPath();g.arc(x,y,Rr,0,7);g.fill()}
+      g.globalAlpha=1;g.fillStyle=`rgb(${FIELDC.map((v,j)=>Math.round(v+(HI[j]-v)*ka))})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+      if(ka>0){g.globalAlpha=ka;g.fillStyle=`rgb(${CORE})`;g.beginPath();g.arc(x,y,r*.45,0,7);g.fill()}});
+    g.globalAlpha=1;
+    const xs=D.map(d=>d[0]),ys=D.map(d=>d[1]),mid=(Math.min(...xs)+Math.max(...xs))/2;
+    const inside=(el,x)=>Math.min(W-el.offsetWidth/2-12,Math.max(el.offsetWidth/2+12,x))+'px';
+    lc.style.left=inside(lc,mid);lc.style.top=(Math.min(...ys)-gC-th)+'px';lc.style.color='#FFF6DC';
+    const out=ease(clamp((ms-T.hi)/(kStart+T.kDur*.5-T.hi)));lc.style.opacity=(1-out).toFixed(3);
+    lc.style.textShadow=`0 0 16px rgba(255,246,220,.5),0 0 3px var(--night),0 0 10px var(--night)`;
+    const kq=ease(clamp((ms-kStart)/T.kDur));
+    lk.style.left=inside(lk,(D[1][0]+D[2][0])/2);lk.style.top=(Math.max(D[1][1],D[2][1])+gK)+'px';lk.style.color=`rgb(${HI})`;lk.style.opacity=kq.toFixed(2);
+    lk.style.textShadow=`0 0 16px rgba(${HI},${(.5*kq).toFixed(2)}),0 0 3px var(--night),0 0 10px var(--night)`;
+  }
+  function play(){cancelAnimationFrame(raf);if(reduced){ms=1e9;frame();return}
+    const start=performance.now()+300;ms=0;frame();const step=now=>{ms=Math.max(0,now-start);frame();if(ms<END+60)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+  new ResizeObserver(()=>{if(ms>=END)frame()}).observe(host);
+  return{play,frame,set done(v){ms=1e9}};
+}
+const skies={};document.querySelectorAll('[data-sky]').forEach(h=>{skies[h.dataset.sky]=Sky(h,{a:{frac:.62,cx:.5},b:{frac:.6,cx:.5},c:{frac:.36,cx:.7,cy:.5}}[h.dataset.sky])});
+
+/* work data */
+const W=[
+ ['beachscape-coast-with-the-most','Cape Cod Beachscape','Featured · StoryMaps','feat',1],
+ ['cookoff-cider-donuts','Worcester Cookoff','Featured · Instagram guides','feat',1],
+ ['sketch-13','Valentine’s Day heatmap','Hand-drawn chart','ex'],
+ ['sharks-billboards','Shark Attack Billboards','Research & design','rd'],
+ ['beachscape-ratings-distance','Worth the extra drive','Beachscape','feat'],
+ ['physical-litebrite-by-hour','Questions by hour of day','Data made physical','ex'],
+ ['foodswaps-heart-petals','Heart-Healthy Food Swaps','Research & design','rd'],
+ ['sketch-08','Map of her heart','Hand-drawn chart','ex'],
+ ['waterfalls-interactive','Making a Splash','Interactive design','ex'],
+ ['cookoff-italian-subs','Top Italian subs','Worcester Cookoff','feat'],
+ ['strengths-gender','Achiever is top for both genders','Global Language of Strengths','ex'],
+ ['sketch-26','Ranked by gender','Hand-drawn chart','ex'],
+ ['beachscape-sandcastles','Sandcastle amenities','Beachscape','feat'],
+ ['sharks-board-h','Florida vs Hawaii','Shark Attack Billboards','rd'],
+ ['sketch-04','Hearts unit chart','Hand-drawn chart','ex'],
+ ['powerplants-mix','Meet Your Local Power Plants','Research & design','rd'],
+ ['beachscape-shark-detections','Shark detections per day','Beachscape','feat'],
+ ['physical-dominoes-questions','Questions in one day','Data made physical','ex'],
+ ['sketch-14','Mind the gap','Hand-drawn chart','ex'],
+ ['foodswaps-risk-ranks','Diet risk, 1990 to 2019','Food Swaps','rd'],
+ ['waterfalls-height-distribution','Heights of the top 100 falls','Waterfalls report','ex'],
+ ['sketch-23','Bubbles of opinion','Hand-drawn chart','ex'],
+ ['strengths-income','Learner is top by country','Global Language of Strengths','ex'],
+ ['sharks-board-r','More attacks, fewer fatal','Shark Attack Billboards','rd'],
+ ['sketch-12','Treemap','Hand-drawn chart','ex'],
+ ['foodswaps-consumption','Under-consuming good food','Food Swaps','rd'],
+ ['powerplants-hello','Hello, my name is…','Power Plants','rd'],
+ ['sketch-09','Nested circles','Hand-drawn chart','ex'],
+ ['sketch-27','Valentine’s checklist','Hand-drawn chart','ex'],
+ ['sketch-30','What women think','Hand-drawn chart','ex']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('wall').innerHTML=W.map(([f,t,c,k,big])=>`<a href="#a" class="${big?'big':''}" data-k="${k}"><img src="assets/thumbs/${f}.webp" alt="${esc(t)}" loading="lazy"><span class="cap"><b>${esc(t)}</b><span>${esc(c)}</span></span></a>`).join('');
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelectorAll('#wall a').forEach(a=>a.classList.toggle('dim',b.dataset.f!=='all'&&a.dataset.k!==b.dataset.f));
+}));
+const row=list=>{const h=list.map(([f,t])=>`<img src="assets/thumbs/${f}.webp" alt="${esc(t)}" loading="lazy">`).join('');return h+h};
+document.getElementById('m1').innerHTML=row(W.filter((_,i)=>i%2===0));
+document.getElementById('m2').innerHTML=row(W.filter((_,i)=>i%2===1));
+
+/* concept switching */
+function show(){const id=(location.hash||'#a').slice(1);const c=['a','b','c'].includes(id)?id:'a';
+  document.querySelectorAll('.concept').forEach(s=>s.hidden=s.id!=='c'+c);
+  document.querySelectorAll('.switch a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.c===c)));
+  requestAnimationFrame(()=>skies[c]&&skies[c].play());}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+document.getElementById('replay').addEventListener('click',()=>{const c=(location.hash||'#a').slice(1);skies[c]&&skies[c].play()});
+fetch('assets/sky-ursa-major.json').then(r=>r.json()).then(d=>{prep(d);show()}).catch(()=>{prep(SKY);show()});
+}
+</script>

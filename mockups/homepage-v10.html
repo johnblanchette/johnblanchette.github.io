@@ -1,0 +1,426 @@
+<title>Homepage Mockup v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: an editorial publication from an independent studio of information design
+   IDEA   The Annotated Page: figure numbers, captions, and a few handwritten asides in John's voice
+   PICTURE Fig. 1, a plate of the real night sky; three beats: the field, the seven stars, the lines
+   COLOUR Warm (paper, ink, editor's red) or Coast (paper, navy ink, coral; drawn from Beachscape)
+   TYPE   Newsreader + Libre Franklin + IBM Plex Mono, Caveat for handwritten notes
+   LAYOUT headline left with Fig. 1 beside it, featured work starting within the first screen */
+:root{color-scheme:light;--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
+--paper:#F4EFE6;--paper-2:#E9E2D5;--paper-3:#EFE9DE;--ink:#1E1D1B;--ink-2:#5F594F;--rule:#D3CABA;--accent:#B5402A;--neutral:#BCB4A7;--c1:#B5402A;--c2:#2A2825;--c3:#8E8474;--c4:#CDBFA6}
+:root[data-pal=coast]{--paper:#F5F3EE;--paper-2:#E5E5E1;--paper-3:#EDECE7;--ink:#1C2633;--ink-2:#56606C;--rule:#D0D2CF;--accent:#B8404F;--neutral:#B7BCC1;--c1:#2D4A73;--c2:#3E9486;--c3:#E06A77;--c4:#74A3DD}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;margin:0;padding-bottom:84px;transition:background .3s}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.mono{font:500 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--ink-2)}
+.fn{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.04}
+h2{font-size:clamp(30px,3.6vw,44px)}
+p{margin:0 0 .9em;max-width:62ch}
+.mast{padding-block:22px;border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.name{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;gap:clamp(16px,3vw,36px);font-size:15px;flex-wrap:wrap}
+nav a{text-decoration:none}
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero .grid{align-items:end}
+.hero h1{font-size:clamp(44px,6.6vw,96px);line-height:.98}
+.lede{margin-top:clamp(20px,2.6vw,32px)}
+.lede .big{font-family:var(--serif);font-size:clamp(21px,1.9vw,26px);line-height:1.3;margin-bottom:.6em;font-style:italic}
+.lede p:last-child{font-size:16px;color:var(--ink-2);max-width:46ch;margin:0}
+.hfig{margin:0}
+.figtop{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ink);padding-top:10px}
+.axis{display:flex;align-items:center;gap:10px;flex:1;margin-left:16px}
+.axis b{font:500 12.5px var(--mono);letter-spacing:.14em;color:var(--ink-2);transition:color .4s}
+.axis b.on{color:var(--ink)}
+.axis i{flex:1;height:1px;background:var(--rule);position:relative}
+.axis i{background:var(--ink-2)}
+.axis .tk{position:absolute;top:-3px;width:1px;height:7px;background:var(--ink-2)}
+.axis .mk{position:absolute;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--accent);transform:translateX(-50%);box-shadow:0 0 0 3px var(--paper)}
+.fig{position:relative;height:clamp(300px,29vw,380px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;align-items:flex-start}
+#scrub{width:100%;accent-color:var(--accent);height:28px}
+.scrubrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.scrubrow .mono{white-space:nowrap}
+.note{color:var(--accent);display:inline-flex;align-items:flex-start;gap:6px}
+.note .arw{width:34px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+:root[data-notes=hand] .note{font:600 24px/1.05 var(--hand);transform:rotate(-2deg)}
+:root[data-notes=type] .note{font:500 13px/1.4 var(--mono)}
+:root[data-notes=type] .note .arw{display:none}
+:root[data-notes=off] .note{display:none}
+:root:not([data-form=beach]) .n-hero{display:none}
+.n-hero{margin-left:auto;flex:none}
+.sechead{align-items:end;margin-bottom:clamp(24px,3.4vw,44px)}
+.sechead p{color:var(--ink-2);font-size:16px;margin:0}
+.ph{position:relative;background:var(--paper-3);border:1px solid var(--rule);display:flex;align-items:flex-end;padding:12px}
+.ph span{font:500 13px/1.4 var(--mono);color:var(--ink-2)}
+.ph span::before{content:"Placeholder · ";opacity:.7}
+.proj h3{font-size:clamp(32px,3.6vw,48px);margin:10px 0 16px}
+.proj .what{font-size:15px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:4px}
+.stats{display:flex;gap:28px;margin:20px 0 18px;flex-wrap:wrap}
+.stats div{font:500 clamp(32px,3.4vw,44px)/1 var(--serif);letter-spacing:-.02em}
+.stats small{display:block;font:500 13px/1.4 var(--mono);color:var(--ink-2);margin-top:6px;letter-spacing:0}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px;margin-top:18px}
+.feat+.feat{margin-top:clamp(56px,7vw,104px)}
+.strip{margin:14px 0 0}
+.strip img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.strip figcaption{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px}
+.cook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cook .ph{aspect-ratio:1}
+.cook .wide{grid-column:span 3;aspect-ratio:3/1.15}
+.cook2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cook2 figure{margin:0}
+.cook2 img,img.work{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.cook2 figcaption{margin-top:8px}
+@media(max-width:600px){.cook2{grid-template-columns:1fr}}
+.rd{background:var(--paper-3);border-block:1px solid var(--rule)}
+.rd h3{font-size:clamp(24px,2.3vw,30px);margin:10px 0}
+.rd p{font-size:16px;color:var(--ink-2)}
+.rd .ph{background:var(--paper)}
+.tag{display:inline-block;font:500 13px/1 var(--mono);border:1px solid var(--ink-2);color:var(--ink);padding:5px 8px;border-radius:2px}
+.slim{display:grid;grid-template-columns:240px minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--rule);padding-top:22px;margin-top:clamp(28px,3.5vw,48px)}
+.slim h3{margin:6px 0 4px}
+.slim p{margin:0}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.ex{display:flex;flex-direction:column;gap:10px}
+.ex .ph{flex:1;min-height:180px}
+.ex h3{font-size:21px;letter-spacing:-.01em}
+.ex .mono{margin:-4px 0 0}
+.vv{grid-column:span 6;grid-row:span 2}
+.vvgrid{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px;background:var(--paper-3);border:1px solid var(--rule);min-height:300px}
+.vvgrid div{border:1px dashed var(--rule);display:flex;align-items:flex-end;justify-content:flex-end;padding:4px;font:500 13px/1 var(--mono);color:var(--ink-2);aspect-ratio:1/.9}
+.e3{grid-column:span 3}
+.vvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.approach .grid>div{border-top:1px solid var(--ink);padding-top:14px}
+.approach h3{font-size:clamp(22px,2.1vw,28px);margin:8px 0}
+.approach p{font-size:16px;color:var(--ink-2)}
+footer{border-top:1px solid var(--ink)}
+footer h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
+.contact{display:flex;flex-direction:column;gap:12px;align-self:end}
+.contact a{font-weight:500}
+.sheet{border-top:2px dashed var(--ink-2);background:#FBF9F5}
+.sheet h2{font-size:28px;margin-bottom:6px}
+.spec{border:1px solid var(--rule);background:var(--paper);padding:22px}
+.spec .hd{font:500 40px/1.02 var(--serif);letter-spacing:-.02em;margin:10px 0}
+.spec .hand{font:600 30px/1.1 var(--hand);color:var(--accent);margin:10px 0}
+.pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:18px}
+.pal{border:1px solid var(--rule);padding:16px;background:var(--p)}
+.pal h3{font-size:20px;margin-bottom:10px;color:var(--i)}
+.pal .row{display:flex;gap:6px;flex-wrap:wrap}
+.pal .row i{display:block;width:52px;height:40px;border:1px solid rgba(0,0,0,.08)}
+.pal p{font:500 13px/1.5 var(--mono);color:var(--i);opacity:.75;margin:10px 0 0}
+.review{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1E1D1B;color:#F4EFE6;display:flex;gap:22px;align-items:center;overflow-x:auto;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));font:500 13px var(--mono);white-space:nowrap;scrollbar-width:none}
+.review>*,.review button{flex-shrink:0}
+.review .g{display:flex;gap:6px;align-items:center}
+.review .g>span{color:#A79E90;margin-right:4px}
+.review button{font:inherit;color:#F4EFE6;background:transparent;border:1px solid #57514A;padding:8px 11px;border-radius:2px;cursor:pointer;min-height:36px}
+.review button[aria-pressed=true]{background:#F4EFE6;color:#1E1D1B;border-color:#F4EFE6}
+.review .ttl{border-right:1px solid #57514A;padding-right:18px}
+@media(max-width:900px){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.vv{grid-column:span 12;grid-row:auto}.e3{grid-column:span 6}.cook-text{order:-1}.hero .grid{align-items:start}}
+@media(max-width:600px){body{font-size:16px}.e3{grid-column:span 12}.slim{grid-template-columns:1fr}.slim .ph{aspect-ratio:16/7}.vvgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.figcap{flex-direction:column}.fig{height:320px}:root[data-motion=static] .fig{height:400px}}
+.plate{position:relative;aspect-ratio:5/4;background:var(--night);overflow:hidden}
+.plate.solo{aspect-ratio:16/8}
+:root[data-sky=paper] .plate{background:var(--paper-3);border:1px solid var(--rule)}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%}
+.lab{position:absolute;font:600 clamp(20px,2.3vw,30px)/1 var(--mono);letter-spacing:.12em;color:var(--starlab);white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+.lab{text-shadow:0 0 3px var(--night),0 0 8px var(--night),0 0 14px var(--night)}
+:root[data-sky=paper] .lab{text-shadow:0 0 3px var(--paper-3),0 0 8px var(--paper-3)}
+.lab-p{transition:none}
+.lab-p .arr{margin:0 .55em 0 .45em;letter-spacing:0;font-weight:400}
+.lab-p b{font-weight:600}
+:root{--night:#1C1A17;--starlab:rgba(246,236,214,.95)}
+:root[data-pal=coast]{--night:#13202F}
+:root[data-pal=sig]{--paper:#F6F4EF;--paper-2:#E6E6E2;--paper-3:#EEEDE8;--ink:#1F2E45;--ink-2:#566274;--rule:#D2D4D2;--accent:#C21F2A;--neutral:#B7BCC1;--night:#18263A}
+:root[data-sky=paper]{--starlab:var(--ink-2)}
+:root:not([data-labels=plate]):not([data-labels=fromto]) .lab-c,:root:not([data-labels=plate]):not([data-labels=fromto]) .lab-k,:root:not([data-labels=phrase]) .lab-p{display:none}
+:root:not([data-labels=fromto]) .lab .pre{display:none}
+.lab .pre{font-weight:400}
+:root:not([data-labels=above]) .axisrow{display:none}
+.axisrow{margin-bottom:10px}
+.hfig .figcap{margin-top:10px;border-top:0;padding-top:0}
+@media(max-width:600px){.plate{aspect-ratio:4/3.5}.plate.solo{aspect-ratio:4/3}}
+</style>
+
+<header class="mast band"><div class="wrap">
+  <a class="name" href="#top">John Blanchette</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#explorations">Visual Explorations</a><a href="#about">About</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero band" aria-labelledby="h1"><div class="wrap grid">
+  <div class="s6">
+    <h1 id="h1">Making complexity clear.</h1>
+    <div class="lede">
+      <p class="big">Turning data into insights, and insights into stories.</p>
+      <p>I'm a strategic analytics and data visualization professional with nearly 18 years in consumer intelligence, voice of customer, research and product analytics.</p>
+    </div>
+  </div>
+  <figure class="s6 hfig">
+    <div class="figtop axisrow" aria-hidden="true"><div class="axis" style="margin-left:0"><b id="lc">COMPLEXITY</b><i><span class="tk" style="left:0"></span><span class="tk" style="left:50%"></span><span class="tk" style="left:100%"></span><span class="mk" id="mk"></span></i><b id="lr">CLARITY</b></div></div>
+    <div class="plate" id="sky" role="img" aria-label="A section of the northern night sky around Ursa Major. Hundreds of faint stars warm to gold, then seven brighten and are joined by thin lines into the Big Dipper."><canvas></canvas><span class="lab lab-c" id="labc"><span class="pre">FROM </span><span id="cw">COMPLEXITY</span></span><span class="lab lab-k" id="labk"><span class="pre">TO </span><span id="kw">CLARITY</span></span><span class="lab lab-p" id="labp"><b id="pc">COMPLEXITY</b><span class="arr" aria-hidden="true">→</span><b id="pk">CLARITY</b></span></div>
+    <figcaption class="figcap"><span class="mono"><span class="fn">Fig. 1</span> · Real star positions from the Hipparcos catalogue.</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="work" aria-labelledby="fw" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s7" id="fw">Featured work</h2>
+    <p class="s5">Two independent projects I conceived, researched, built and published.</p>
+  </div>
+
+  <article class="grid feat proj">
+    <div class="s8">
+      <img class="work" src="assets/beachscape-coast-with-the-most.webp" width="1600" height="886" alt="Cape Cod Beachscape map, The Coast with the Most: what makes each Cape Cod coastline stand out according to beachgoers, with themes such as Wildlife, Beautiful Beaches, Sunsets and Water Activities set along each coast in its own colour.">
+      <figure class="strip">
+        <img src="assets/beachscape-progression.webp" width="2000" height="499" alt="Four stages of organizing 148 Cape Cod beaches: a neutral circle pack, the same pack coloured by category, a radial tree grouped by town, and a map of Cape Cod with each beach plotted.">
+        <figcaption><span class="mono"><span class="fn">Fig. 2b</span> · 148 beaches: categorized, sorted, then mapped.</span><span class="note"><svg class="arw" viewBox="0 0 34 26" aria-hidden="true" style="transform:scaleY(-1)"><path d="M3 4c6 14 16 18 27 17M24 16l6 5-7 3"/></svg>148 dots became one map.</span></figcaption>
+      </figure>
+    </div>
+    <div class="s4">
+      <span class="mono"><span class="fn">Fig. 2</span> · Flagship project</span>
+      <h3>Cape Cod Beachscape</h3>
+      <p>A data-driven guide to the public saltwater beaches of Cape Cod. It brings research, geography, reviews and practical visitor information into one place, so people can understand and discover beaches rather than scroll another list of recommendations.</p>
+      <div class="stats"><div>148<small>public saltwater beaches</small></div><div>1,100+<small>Google reviews analyzed</small></div></div>
+      <p class="what">GIS and mapping · research and data collection · text analytics and topic modeling · interactive filters · community insight</p>
+      <div class="links"><a href="#">Read the case study →</a><a href="https://capecodbeachscape.com">CapeCodBeachscape.com ↗</a></div>
+    </div>
+  </article>
+
+  <article class="grid feat proj">
+    <div class="s4 cook-text">
+      <span class="mono"><span class="fn">Fig. 3</span> · Community project</span>
+      <h3>Worcester Cookoff</h3>
+      <p>A community food-discovery project built around an Instagram presence, food guides, photography and maps. It's about curation: finding what's worth knowing and presenting it in a way that's easy and enjoyable to use.</p>
+      <p class="what">Photography · curation · food guides · maps · community engagement</p>
+      <div class="links"><a href="#">Read the story →</a><a href="#">Instagram ↗ <span class="mono">(link to add)</span></a></div>
+    </div>
+    <div class="s8 cook2">
+      <figure><img src="assets/cookoff-cider-donuts.webp" width="900" height="1123" alt="Worcester Cookoff graphic: top recommended cider donuts in Central Mass, a ranked bar chart of 25 orchards, farm stands, bakeries and donut shops by share of votes, with photos."><figcaption class="mono">Cider donuts · 174 votes from a Cookoff poll, 2021</figcaption></figure>
+      <figure><img src="assets/cookoff-italian-subs.webp" width="900" height="1108" alt="Worcester Cookoff graphic: top recommended Italian subs in Central Mass, a ranked bar chart by share of votes with expert picks highlighted in green, with photos."><figcaption class="mono">Italian subs · 617 votes from a Cookoff poll, 2022</figcaption></figure>
+    </div>
+  </article>
+</div></section>
+
+<section class="band rd" aria-labelledby="rdh"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s5" id="rdh">Research &amp; design</h2>
+    <p class="s7">Three projects from the final courses of my master's program. Each started with secondary research and a dataset I collected, moved through analysis and visualization, and ended in a different kind of design.</p>
+  </div>
+  <div class="grid">
+    <article class="s7">
+      <img class="work" src="assets/sharks-billboards.webp" width="1600" height="1232" alt="Shark Attack Billboards composite: six navy-topped billboards on wooden posts in beach grass, each with one large letter spelling SHARKS above a chart about shark attacks, with a Cape Cod beach behind.">
+      <p class="mono" style="margin-top:12px"><span class="fn">Fig. 4</span> · <span class="tag">Six billboard designs</span></p>
+      <h3>Shark Attack Billboards</h3>
+      <p>Six data-driven billboards, one letter each, spelling SHARKS at the edge of a beach. They move from national shark attack data to local advice for Cape Cod beaches. A finished design concept, not a real campaign.</p>
+    </article>
+    <article class="s5">
+      <img class="work" src="assets/foodswaps-heart-petals.webp" width="1400" height="878" alt="Heart-Healthy Food Swaps prototype screen: a radial chart of heart-shaped petals for the eight components of cardiovascular health, with Diet highlighted in red at 44.4 out of 100.">
+      <p class="mono" style="margin-top:12px"><span class="fn">Fig. 5</span> · <span class="tag">Figma prototype</span></p>
+      <h3>Heart-Healthy Food Swaps</h3>
+      <p>An interactive prototype that makes healthier food alternatives easy to compare at a glance.</p>
+    </article>
+  </div>
+  <article class="slim">
+    <img class="work" src="assets/powerplants-mix.webp" width="1400" height="921" alt="Meet Your Local Power Plants dashboard: renewable plants are 64% of US power plants but generate 17% of energy, shown as linked circles above paired bar charts by fuel type.">
+    <div><p class="mono"><span class="fn">Fig. 6</span> · <span class="tag">Tableau Public dashboard</span></p><h3>Meet Your Local Power Plants</h3><p>Researching local power generation and making an unfamiliar subject readable.</p></div>
+    <a href="#" style="font-weight:500;font-size:15px">View on Tableau Public ↗</a>
+  </article>
+</div></section>
+
+<section class="band" id="explorations" aria-labelledby="exh"><div class="wrap">
+  <div class="grid sechead">
+    <h2 class="s6" id="exh">Visual Explorations</h2>
+    <p class="s6">Single charts, sketches and experiments: different ways of showing information, made out of curiosity.</p>
+  </div>
+  <div class="mosaic">
+    <div class="ex vv">
+      <div class="vvgrid" id="vv"></div>
+      <div class="vvhead"><h3>The Visual Vocabulary of Data</h3><span class="note"><svg class="arw" viewBox="0 0 34 26" aria-hidden="true" style="transform:scale(-1,-1)"><path d="M3 4c6 14 16 18 27 17M24 16l6 5-7 3"/></svg>same data, thirty ways</span></div>
+      <p class="mono"><span class="fn">Fig. 7</span> · One dataset, about thirty hand-drawn charts · placeholder grid</p>
+    </div>
+    <div class="ex e3"><div class="ph"><span>Photo: dominoes, LEGO, Bananagrams</span></div><h3>Data Beyond the Screen</h3><p class="mono"><span class="fn">Fig. 8</span> · Physical visualizations</p></div>
+    <div class="ex e3"><div class="ph"><span>Country outlier box plot</span></div><h3>The Global Language of Strengths</h3><p class="mono"><span class="fn">Fig. 9</span> · CliftonStrengths charts</p></div>
+    <div class="ex e3"><div class="ph"><span>Interactive design</span></div><h3>Waterfalls: interactive</h3><p class="mono"><span class="fn">Fig. 10</span> · Design experiment</p></div>
+    <div class="ex e3"><img class="work" src="assets/waterfalls-height-distribution.webp" width="1600" height="692" alt="Waterfalls report chart: height distribution of the top 100 waterfalls in feet, a box plot of every waterfall beside a waterfall chart of the height differences between each one, from 0 to about 2,700 feet."><h3>Waterfalls: report charts</h3><p class="mono"><span class="fn">Fig. 11</span> · Static charts</p></div>
+  </div>
+  <p class="links" style="margin-top:28px"><a href="#">See all Visual Explorations →</a></p>
+</div></section>
+
+<section class="band approach" aria-labelledby="aph" style="padding-top:0"><div class="wrap">
+  <h2 id="aph" class="mono" style="font:500 13px var(--mono);color:var(--ink-2);margin-bottom:18px">How I work</h2>
+  <div class="grid">
+    <div class="s4"><h3>Ask the right questions.</h3><p>Knowing what to ask matters more than knowing every tool.</p></div>
+    <div class="s4"><h3>Find what matters.</h3><p>Connect disparate sources and look for the pattern underneath.</p></div>
+    <div class="s4"><h3>Make it understandable.</h3><p>Shape the finding into a story and a picture that people can use.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="about"><div class="wrap grid">
+  <div class="s7">
+    <h2>I find the story behind the numbers.</h2>
+    <p>Senior Product Data Scientist in GM's Vehicle Analytics &amp; Insights organization, studying how customers engage with in-vehicle products. Previously Bose and Hasbro.</p>
+    <p class="links"><a href="#">More about me →</a></p>
+  </div>
+  <div class="s5 contact">
+    <span class="mono">Get in touch</span>
+    <a href="#">Email <span class="mono">(address to add)</span></a>
+    <a href="#">LinkedIn ↗ <span class="mono">(link to add)</span></a>
+    <span class="mono" style="margin-top:18px">© 2026 John Blanchette · johnblanchette.co</span>
+  </div>
+</div></footer>
+
+<section class="band sheet" aria-labelledby="dsh"><div class="wrap">
+  <h2 id="dsh">Design sheet</h2>
+  <p class="mono" style="margin-bottom:22px">For review only, not part of the homepage.</p>
+  <figure style="margin:0 0 28px"><div class="plate solo" id="sky2" role="img" aria-label="Final state of Fig. 1: the Big Dipper picked out in a field of real stars."><canvas></canvas></div><figcaption class="mono" style="margin-top:10px">Fig. 1, final state on its own. This is what visitors see after the animation, or straight away if they have reduced motion turned on. Every star shown is real, down to magnitude 7.2, slightly fainter than the naked eye can see.</figcaption></figure>
+  <div class="grid">
+    <div class="spec s7"><span class="mono">Type A, chosen · Newsreader, Libre Franklin, IBM Plex Mono</span><div class="hd">Making complexity clear.</div><p style="margin:0;color:var(--ink-2)">Body text in Libre Franklin. Labels and figure numbers in Plex Mono.</p></div>
+    <div class="spec s5"><span class="mono">Notes · Caveat, a stand-in for your handwriting</span><div class="hand">the real one is in Fig. 2</div><p style="margin:0;color:var(--ink-2);font-size:15px">Ideally this becomes your own hand, scanned from your chart sketches.</p></div>
+  </div>
+  <div class="pals">
+    <div class="pal" style="--p:#F4EFE6;--i:#1E1D1B"><h3>Warm</h3><div class="row"><i style="background:#F4EFE6"></i><i style="background:#1E1D1B"></i><i style="background:#5F594F"></i><i style="background:#B5402A"></i><i style="background:#8E8474"></i><i style="background:#CDBFA6"></i></div><p>Paper #F4EFE6 · ink #1E1D1B · red #B5402A. A frame that stays out of the way of any work.</p></div>
+    <div class="pal" style="--p:#F5F3EE;--i:#1C2633"><h3>Coast</h3><div class="row"><i style="background:#F5F3EE"></i><i style="background:#1C2633"></i><i style="background:#56606C"></i><i style="background:#B8404F"></i><i style="background:#2D4A73"></i><i style="background:#3E9486"></i><i style="background:#E06A77"></i><i style="background:#74A3DD"></i></div><p>Paper #F5F3EE · navy ink #1C2633 · coral #B8404F. Chart colours taken from Beachscape.</p></div>
+    <div class="pal" style="--p:#F6F4EF;--i:#1F2E45"><h3>Signature</h3><div class="row"><i style="background:#F6F4EF"></i><i style="background:#1F2E45"></i><i style="background:#566274"></i><i style="background:#C21F2A"></i><i style="background:#A9DDE8"></i><i style="background:#7FA3BC"></i></div><p>Paper #F6F4EF · your navy #1F2E45 · your highlight red #C21F2A. Taken from the Food Swaps and Cookoff work.</p></div>
+  </div>
+</div></section>
+
+<div class="review" role="toolbar" aria-label="Mockup review controls">
+  <span class="ttl">Mockup v10</span>
+  <div class="g"><span>Palette</span><button data-k="pal" data-v="warm">Warm</button><button data-k="pal" data-v="coast">Coast</button><button data-k="pal" data-v="sig">Signature</button></div>
+  <div class="g"><span>Sky</span><button data-k="sky" data-v="night">Night plate</button><button data-k="sky" data-v="paper">Paper</button></div>
+  <div class="g"><span>Lines</span><button data-k="lines" data-v="all">Together</button><button data-k="lines" data-v="seq">One by one</button></div>
+  <div class="g"><span>Labels</span><button data-k="labels" data-v="plate">Around the Dipper</button><button data-k="labels" data-v="fromto">From… To…</button><button data-k="labels" data-v="above">Scale above</button><button data-k="labels" data-v="off">Off</button></div>
+  <div class="g"><span>Motion</span><button data-k="motion" data-v="animated">Animated</button><button data-k="motion" data-v="static">Final state</button><button id="replay">Replay ↻</button></div>
+  <div class="g"><span>Notes</span><button data-k="notes" data-v="hand">Handwritten</button><button data-k="notes" data-v="type">Typed</button><button data-k="notes" data-v="off">Off</button></div>
+</div>
+
+<script>
+{
+const SKY=[[23.46,89.02,6.5],[37.95,89.26,2.0],[62.51,86.63,5.8],[82.95,85.94,6.5],[84.31,83.86,7.1],[85.95,85.67,6.7],[90.33,85.18,6.2],[98.27,78.98,6.6],[98.35,78.17,7.1],[98.86,80.57,7.2],[100.07,79.6,6.7],[100.12,78.0,5.8],[101.12,76.59,7.2],[101.13,82.12,6.6],[101.56,79.56,5.4],[102.95,86.68,6.6],[105.02,76.98,4.5],[105.34,70.81,5.7],[105.44,69.65,6.6],[105.89,71.76,7.2],[106.02,75.23,7.2],[106.06,75.41,7.0],[106.47,70.73,6.5],[107.27,71.96,7.0],[108.48,78.75,6.9],[108.49,71.82,6.4],[110.46,75.09,7.0],[110.95,80.63,7.2],[111.34,81.26,6.3],[111.86,66.33,6.5],[112.72,68.47,5.6],[112.77,82.41,4.9],[112.85,66.13,7.2],[112.9,62.5,7],[113.67,80.9,6.5],[114.14,65.1,7.2],[114.62,66.24,7.0],[115.13,87.02,5.0],[115.82,69.34,7.0],[116.61,62.83,6.5],[116.67,65.46,5.9],[116.75,64.05,6.8],[116.77,69.15,7.1],[116.88,70.21,7.1],[116.99,60.3,7.0],[117.15,74.04,7.2],[117.53,60.34,6.8],[118.02,59.5,7.2],[118.88,62.04,7.0],[119.07,80.27,6.5],[119.11,56.5,6.7],[119.32,81.35,7.2],[119.42,77.58,6.9],[119.9,79.86,6.8],[120.05,73.92,5.4],[120.34,59.05,5.8],[120.43,60.32,6.0],[120.57,60.99,6.9],[120.63,63.09,6.1],[120.65,57.27,6.5],[121.2,79.48,5.4],[121.29,57.77,7.1],[121.51,59.25,6.7],[121.86,55.3,7.2],[122.37,55.26,6.8],[122.52,58.25,5.9],[122.59,69.73,6.5],[122.79,53.25,6.8],[122.83,54.54,6.5],[123.2,68.47,5.3],[123.34,56.53,6.8],[123.46,56.45,5.9],[123.93,66.18,7.2],[123.96,60.38,6.4],[124.22,84.06,6.5],[124.24,59.19,6.6],[124.46,59.57,5.6],[124.57,54.14,6.3],[124.62,54.56,6.6],[124.75,56.25,6.8],[124.82,62.51,5.7],[124.88,75.76,5.5],[125.03,53.2,7.2],[125.11,57.74,5.9],[125.12,53.57,6.5],[125.17,72.41,6],[125.2,67.53,7.0],[125.54,74.82,6.4],[125.68,60.63,6.4],[125.95,53.22,5.5],[126.0,68.92,7.1],[126.14,82.43,6.3],[126.22,76.96,7.0],[127.22,53.86,7.1],[127.23,56.67,7.0],[127.44,67.3,5.9],[127.57,60.72,3.4],[127.64,54.12,6.8],[127.68,68.51,7.2],[127.72,78.23,7.1],[127.78,59.91,7.1],[128.14,53.11,6.2],[128.22,69.32,6.3],[128.48,58.61,6.9],[128.62,47.14,6.7],[128.65,65.15,5.5],[128.72,48.53,6.8],[129.17,49.38,7.1],[129.2,74.72,6.3],[129.29,69.7,7.1],[129.59,53.4,5.7],[129.75,52.93,6.3],[129.79,59.94,6.5],[129.8,65.02,5.6],[129.82,52.71,5.9],[129.93,73.63,6.2],[130.05,64.33,4.6],[130.18,51.43,6.9],[130.25,45.83,5.3],[130.35,59.07,7.0],[130.71,73.17,7.0],[130.75,46.9,6.2],[131.59,82.24,6.9],[132.21,66.71,6.2],[132.42,64.26,7.1],[132.69,78.17,6.9],[132.87,70.3,7.1],[132.99,43.73,5.2],[133.05,45.31,6.0],[133.27,59.06,6.3],[133.28,52.39,6.9],[133.34,61.96,5.7],[134.14,45.76,6.8],[134.16,64.6,5.6],[134.21,45.63,5.7],[134.24,56.89,7.0],[134.28,44.41,6.9],[134.35,58.22,6.9],[134.57,70.65,7.1],[134.75,63.43,7.2],[134.77,63.35,7.1],[134.8,48.04,3.1],[134.85,45.74,6.6],[135.02,82.72,7.1],[135.16,41.78,4.0],[135.64,67.63,4.7],[135.68,82.74,7.0],[135.76,49.95,6.9],[135.88,53.11,6.9],[135.91,47.16,3.6],[135.99,71.31,7.1],[136.0,54.28,5.7],[136.33,50.82,6.8],[136.35,48.53,5.5],[136.59,68.45,7.1],[136.68,59.34,6.4],[136.81,51.63,7.2],[137.03,47.42,7.1],[137.1,66.87,5.2],[137.22,51.6,4.5],[137.46,59.15,7.1],[137.6,67.13,4.8],[137.73,63.51,4.7],[137.76,71.36,7.0],[137.8,80.83,6.4],[137.98,50.44,6.7],[138.21,56.94,7.0],[138.45,43.22,5.3],[138.51,71.66,6.5],[138.59,61.42,5.2],[138.74,38.61,6.8],[138.84,84.18,6.3],[138.96,56.74,5.3],[138.97,72.95,5.9],[139.05,54.02,4.8],[139.26,77.07,7.0],[139.38,46.82,6.0],[139.38,69.87,7.1],[139.81,46.94,6.9],[139.98,74.02,6.4],[140.12,52.45,6.5],[140.18,51.27,6.1],[140.25,38.19,6.1],[140.31,39.67,6.7],[140.35,45.37,6.4],[140.36,40.28,7.1],[140.43,56.7,5.8],[140.45,88.57,7.1],[140.63,49.54,6.9],[141.09,36.59,6.7],[141.19,50.28,7.0],[141.23,51.57,6.3],[141.43,63.94,6.2],[141.67,36.46,7.0],[141.97,75.1,6.2],[142.17,45.6,5.4],[142.25,50.03,7.1],[142.34,56.24,6.9],[142.45,55.75,6.5],[142.88,63.06,3.6],[142.88,35.1,5.4],[142.93,36.43,6.9],[143.21,51.68,3.2],[143.28,49.44,6.8],[143.3,45.51,6.5],[143.38,36.49,6.2],[143.56,36.4,4.5],[143.58,54.05,7.2],[143.58,46.9,6.5],[143.62,69.83,4.5],[143.71,52.05,4.5],[143.72,72.21,5.8],[143.77,39.62,4.8],[143.84,39.96,6.8],[143.91,35.81,5.4],[143.96,48.49,7.0],[144.03,74.32,6.5],[144.17,69.64,7.2],[144.18,56.97,7.1],[144.24,82.93,7.0],[144.27,81.33,4.3],[144.41,60.21,6.4],[144.48,73.08,6.4],[144.57,70.27,7.0],[144.59,40.24,5.3],[144.67,75.21,6.6],[144.79,43.14,6.6],[144.87,67.27,6.0],[144.87,35.24,7.1],[144.87,72.75,7.1],[144.99,35.34,6.9],[145.32,55.87,6.5],[145.34,38.95,6.9],[145.45,43.64,7.1],[145.5,39.76,5.6],[145.56,69.24,5.7],[145.6,48.78,7.2],[145.68,35.09,6.1],[145.68,48.43,6.4],[145.68,51.27,7.1],[145.74,72.25,5.2],[145.78,54.36,6.5],[146.03,42.05,6.8],[146.11,74.59,6.8],[146.15,64.98,6.2],[146.38,78.13,6.2],[146.48,63.65,6.5],[146.51,65.63,7.0],[146.63,57.13,5.1],[146.68,45.11,6.8],[146.83,79.14,6.1],[146.88,63.25,6.9],[147.15,46.02,5.1],[147.19,64.89,7.1],[147.21,60.1,7],[147.26,34.09,7.2],[147.37,36.75,6.6],[147.44,52.89,7.1],[147.56,39.63,6.6],[147.59,35.87,7.1],[147.6,65.59,6.3],[147.75,59.04,3.8],[148.03,54.06,4.5],[148.09,37.91,6.7],[148.13,35.52,6.9],[148.4,34.98,6.8],[148.57,59.92,6.8],[148.76,61.12,6.3],[148.93,49.82,5.3],[149.03,52.27,6.6],[149.11,54.24,6.6],[149.13,32.38,6.5],[149.31,57.42,6.0],[149.42,41.06,5.1],[149.46,35.12,7.2],[149.49,45.41,6.3],[149.59,72.88,5.9],[149.64,58.95,6.7],[149.69,50.13,6.7],[149.97,56.81,5.5],[150.25,31.92,5.4],[150.5,74.76,6.9],[150.81,50.11,6.9],[150.85,42.01,7.1],[150.97,38.02,6.8],[151.15,53.89,5.7],[151.29,52.37,6.3],[151.3,67.28,7.1],[151.81,60.92,7.1],[151.86,35.24,4.5],[152.07,31.6,6.2],[152.14,83.92,6.3],[152.28,63.95,6.5],[152.38,68.66,7.1],[152.57,49.51,7.2],[152.59,62.92,7.1],[152.73,36.47,7.2],[152.75,40.66,6.3],[152.8,37.4,5.9],[152.84,49.45,6.6],[153.37,57.99,7.0],[153.43,50.5,6.6],[153.78,31.47,6.5],[153.78,59.99,6.2],[154.01,60.15,6.8],[154.06,29.31,5.5],[154.07,78.95,6.8],[154.12,28.68,6.5],[154.27,42.91,3.5],[154.32,41.47,6.5],[154.46,71.06,6.7],[154.5,73.07,6.5],[154.51,65.11,5.7],[154.64,43.05,6.5],[154.72,44.05,6.7],[154.74,46.76,6.4],[154.75,51.41,6.8],[154.8,72.44,7],[154.86,48.4,6],[155.06,53.78,6.5],[155.13,54.22,6.0],[155.21,30.66,7.1],[155.26,68.75,5.9],[155.27,41.85,6.8],[155.54,41.23,5.7],[155.58,41.5,3.1],[155.77,35.22,7.1],[155.78,33.91,5.9],[155.92,29.62,6.4],[156.03,34.19,7.1],[156.03,65.57,4.9],[156.04,33.72,5.5],[156.09,34.18,7.0],[156.17,82.8,6.8],[156.38,36.2,6.6],[156.44,35.43,6.5],[156.48,33.8,4.7],[156.6,54.41,7.0],[156.87,41.6,6],[156.93,41.24,7.1],[156.94,59.6,6.9],[156.97,36.71,4.2],[157.01,48.96,6.8],[157.02,48.78,6.4],[157.15,45.21,6.4],[157.26,29.73,6.6],[157.42,84.25,5.5],[157.47,28.58,6.9],[157.48,65.63,6.3],[157.52,40.47,7.0],[157.53,38.93,5.8],[157.56,50.57,6.7],[157.61,64.26,6.1],[157.65,36.27,6.8],[157.66,55.98,4.8],[157.77,82.56,5.2],[157.84,73.33,7.0],[157.96,32.38,5.9],[158.29,39.22,7.2],[158.31,40.43,4.7],[158.38,34.99,5.6],[158.43,53.5,6.5],[158.59,49.11,7.1],[158.71,27.96,6.8],[158.77,75.71,4.9],[158.79,41.91,6.9],[158.79,57.08,5.2],[159.01,80.49,6.5],[159.09,36.33,6.3],[159.29,46.55,7.2],[159.34,56.43,6.5],[159.47,34.08,6.4],[159.58,60.12,6.8],[159.68,31.98,4.7],[159.77,53.67,5.5],[159.78,37.91,5.8],[160.09,27.53,7.1],[160.45,68.44,5.7],[160.49,65.72,5.1],[160.55,31.7,6.0],[160.76,26.33,5.5],[160.77,69.08,5.0],[160.87,80.43,6.7],[160.89,46.2,5.2],[160.93,57.2,5.8],[160.99,49.8,7.0],[161.27,67.41,6.0],[161.34,45.57,7.0],[161.35,41.31,7.1],[161.47,30.68,5.4],[161.47,72.29,7],[161.5,56.92,7.1],[161.59,57.37,6.3],[161.85,26.91,7.2],[161.9,65.62,6.9],[162.0,39.74,6.8],[162.01,41.11,7],[162.1,37.57,7.0],[162.21,65.13,6.4],[162.24,29.42,6.2],[162.37,63.81,6.4],[162.47,27.97,6.0],[162.8,56.58,5.7],[162.85,75.99,7.2],[162.85,59.32,5.6],[163.04,50.27,6.6],[163.13,52.57,6.8],[163.13,52.5,6.4],[163.16,52.07,7.0],[163.18,40.17,7.2],[163.33,34.21,3.8],[163.38,69.85,5.9],[163.39,54.59,5.1],[163.4,26.21,7.0],[163.49,43.19,4.7],[163.65,29.63,6.5],[163.68,25.49,6.2],[163.74,34.03,5.7],[163.8,77.09,6.8],[163.9,24.75,4.3],[163.93,33.51,5.0],[164.06,42.01,6.0],[164.11,57.5,6.8],[164.14,25.5,6.4],[164.75,45.2,6.9],[164.76,69.99,7.1],[164.82,51.88,6.2],[164.87,40.43,5.0],[164.89,36.09,6.0],[164.96,58.91,7.1],[164.99,77.77,6.2],[165.06,45.53,5.5],[165.09,42.91,6.0],[165.11,51.5,6.4],[165.18,42.73,6.7],[165.21,39.21,5.1],[165.27,63.42,6.4],[165.34,46.56,7.0],[165.4,52.7,7.1],[165.46,29.87,7.0],[165.46,56.38,2.3,1],[165.57,58.67,6.6],[165.8,28.93,7.1],[165.86,70.03,6.4],[165.93,61.75,1.8,0],[165.94,25.77,7.0],[166.08,38.87,7.1],[166.13,38.24,6.0],[166.44,50.17,7.0],[166.45,38.39,6.9],[166.77,25.54,6.9],[166.92,23.32,6.5],[167.09,71.96,7.1],[167.2,24.66,5.7],[167.24,59.22,7.2],[167.26,30.04,7.1],[167.31,57.88,7.0],[167.32,51.38,6.8],[167.33,36.31,5.7],[167.41,43.21,5.9],[167.42,44.5,3],[167.42,67.21,6.1],[167.45,54.11,6.9],[167.48,32.53,7.2],[167.51,77.79,7.0],[167.73,81.73,7.2],[167.88,54.15,6.7],[167.95,42.83,7.2],[168.05,68.27,6.4],[168.09,34.78,6.9],[168.13,35.81,6.4],[168.18,35.83,7.2],[168.19,54.89,6.6],[168.28,67.32,6.6],[168.33,33.44,6.6],[168.42,41.09,6.3],[168.8,23.1,4.6],[168.84,27.57,7.1],[169.01,64.91,7.0],[169.02,52.77,6.5],[169.04,78.31,6.9],[169.08,59.94,6.9],[169.17,49.48,5.9],[169.36,60.27,6.7],[169.43,27.36,7.0],[169.51,22.18,6.8],[169.55,31.53,3.8],[169.62,42.32,6.9],[169.62,33.09,3.5],[169.69,66.68,7.1],[169.7,35.49,6.7],[169.76,62.18,6.9],[169.78,38.19,4.8],[169.88,32.83,6.6],[170.13,45.0,6.7],[170.22,67.1,6.2],[170.46,57.07,6.4],[170.67,40.18,6.6],[170.71,43.48,5.0],[170.71,64.33,6.0],[170.97,37.23,6.9],[171.14,48.61,6.8],[171.41,29.99,6.9],[171.49,55.85,5.7],[171.61,33.45,6.3],[171.96,45.19,6.7],[171.98,44.57,6.8],[171.99,44.88,6.9],[172.21,42.79,7.2],[172.27,39.34,5.3],[172.27,61.78,5.8],[172.29,67.46,7.1],[172.33,30.42,7.2],[172.43,56.74,6.3],[172.52,29.96,6.9],[172.55,54.36,6.5],[172.57,37.95,7.1],[172.6,46.66,6.3],[172.62,43.58,6.7],[172.63,43.17,5.9],[172.68,56.75,7.1],[172.71,41.29,7.0],[172.72,47.93,6.4],[172.73,28.45,6.7],[172.75,32.32,7.2],[172.79,48.79,6.5],[172.85,69.33,3.8],[172.96,81.13,6.1],[172.97,24.31,7.1],[173.05,36.25,6.6],[173.09,61.08,5.5],[173.48,36.82,6.4],[173.77,54.79,5.6],[174.01,69.32,5.2],[174.07,27.78,5.8],[174.12,25.03,7.0],[174.15,56.14,7.2],[174.4,44.72,6.8],[174.43,77.6,6.5],[174.47,50.62,6.1],[174.52,31.88,7.1],[174.59,43.63,5.6],[174.63,33.63,6.3],[174.64,46.83,6.1],[174.69,45.11,6.3],[174.7,64.35,6.5],[175.04,23.71,6.9],[175.08,62.4,7.1],[175.11,57.97,6.3],[175.2,21.35,5.3],[175.26,34.2,5.3],[175.27,60.84,7.0],[175.39,31.75,5.7],[175.43,55.17,6.3],[175.44,41.24,6.9],[175.52,22.21,6.7],[175.62,66.74,5.3],[175.88,31.76,6.8],[175.9,41.72,6.7],[176.05,25.22,6.0],[176.12,48.52,7.1],[176.18,73.15,7.0],[176.18,28.67,7.0],[176.4,35.89,6.9],[176.51,47.78,3.7],[176.73,55.63,5.3],[176.75,23.72,6.9],[176.78,61.4,6.6],[176.96,49.82,7.1],[177.15,28.8,7.0],[177.42,34.93,5.7],[177.56,54.25,6.7],[177.74,33.6,7.2],[177.79,33.38,6.2],[178.06,49.93,7.1],[178.24,37.72,6.4],[178.43,73.76,6.8],[178.45,33.62,7],[178.46,53.69,2.4,2],[178.46,40.91,6.7],[178.77,46.48,6.5],[178.8,46.47,7.0],[178.81,36.76,6.5],[178.84,38.76,7.0],[178.85,25.52,7.0],[178.99,56.6,5.8],[179.0,35.34,6.7],[179.01,40.65,6.9],[179.07,35.45,6.6],[179.09,26.68,6.8],[179.1,42.01,7.0],[179.16,65.24,6.5],[179.22,61.55,6.2],[179.28,40.29,7.1],[179.31,40.34,6.6],[179.5,67.81,7.0],[179.53,32.27,6.4],[179.59,61.46,6.7],[179.63,47.77,6.9],[179.82,33.17,6.0],[179.99,34.03,6.5],[180.08,80.85,6.2],[180.22,70.24,6.8],[180.35,66.12,7.2],[180.41,36.04,5.6],[180.43,22.09,6.6],[180.53,43.05,5.2],[180.62,43.08,6.6],[180.9,69.02,7],[181.07,21.46,5.9],[181.12,85.59,6.3],[181.31,76.91,5.8],[181.39,51.93,7.1],[181.42,62.93,6.1],[181.51,68.7,7.1],[182.16,26.49,7.0],[182.45,74.66,6.3],[182.45,77.39,6.9],[182.69,27.28,6.0],[182.7,39.89,6.8],[182.75,81.71,6],[182.94,57.05,6.3],[182.94,23.32,6.7],[182.95,77.44,6.8],[182.96,25.87,5.7],[183.0,28.54,6.5],[183.04,20.54,5.6],[183.05,77.62,5.1],[183.07,55.71,7.2],[183.52,66.11,6.7],[183.53,32.78,6.9],[183.65,39.34,7.0],[183.68,53.43,6.2],[183.79,70.2,5.7],[183.83,87.7,6.3],[183.86,57.03,3.3,3],[183.92,72.55,6.3],[184.03,40.66,5.7],[184.09,23.95,4.9],[184.13,33.06,5.0],[184.21,86.44,6.3],[184.37,53.19,5.8],[184.38,28.94,5.7],[184.62,32.75,6.7],[184.63,30.25,6.2],[184.71,75.16,5.5],[184.76,26.01,6.4],[184.78,40.31,7.2],[184.83,23.03,6.3],[184.87,28.16,6.4],[184.95,48.98,5.3],[184.96,28.46,6.6],[185.06,37.9,6.7],[185.07,26.0,6.2],[185.08,26.62,5.5],[185.1,66.39,7.1],[185.17,27.05,6.3],[185.21,57.86,5.5],[185.3,34.69,7.1],[185.48,47.18,6.3],[185.52,61.59,6.7],[185.55,24.77,6.2],[185.63,25.85,4.8],[185.95,42.54,6.0],[186.01,51.56,4.8],[186.01,25.85,6.7],[186.08,26.1,5.2],[186.11,25.58,6.4],[186.24,42.85,7.1],[186.26,56.78,5.8],[186.28,63.8,6.3],[186.31,23.93,6.0],[186.46,39.02,5.0],[186.6,27.27,4.9],[186.6,71.93,6.3],[186.64,55.16,7.0],[186.73,28.27,4.3],[186.75,26.83,5.0],[186.89,28.11,7.0],[186.89,41.36,6.5],[186.9,55.71,5.7],[186.91,25.91,6.7],[187.16,26.23,6.5],[187.16,49.64,7.1],[187.19,25.9,6.6],[187.23,25.91,5.3],[187.35,66.89,7.0],[187.36,24.11,5.5],[187.43,20.9,5.7],[187.49,58.41,5.4],[187.51,51.54,6.2],[187.52,58.77,6.1],[187.53,69.2,5.0],[187.71,53.08,6.2],[187.72,71.3,7.0],[187.74,65.9,6.9],[187.75,24.57,5.5],[187.76,23.77,7.1],[187.77,39.58,6.8],[188.37,69.79,3.9],[188.37,38.07,6.5],[188.39,24.28,6.3],[188.41,33.25,5.4],[188.43,75.21,7.0],[188.44,41.36,4.2],[188.45,33.38,6.2],[188.68,70.02,5.0],[188.71,22.63,4.8],[188.78,21.88,5.9],[189.22,70.18,6.5],[189.33,79.22,7.0],[189.49,54.85,6.9],[189.69,40.87,6.3],[189.76,22.66,6.4],[189.78,21.06,5.5],[189.82,35.95,6.4],[189.89,60.88,7.0],[190.04,34.17,7.0],[190.28,30.44,6.9],[190.37,49.29,6.9],[190.39,62.71,6.0],[190.56,45.88,7.0],[190.57,33.69,6.6],[190.77,61.16,6.4],[190.83,26.13,6.7],[191.04,35.77,7.1],[191.06,51.76,7.0],[191.11,80.62,6.3],[191.11,44.1,6.3],[191.14,43.13,7.0],[191.25,39.28,6.0],[191.28,45.44,5.4],[191.64,24.15,6.8],[191.83,62.78,5.9],[191.89,66.79,5.4],[191.95,50.16,6.8],[192.0,24.1,7.2],[192.06,52.45,6.9],[192.16,60.32,5.8],[192.17,48.47,6.2],[192.2,24.84,6.3],[192.28,83.42,5.9],[192.31,83.41,5.4],[192.32,27.55,5.8],[192.41,48.74,6.5],[192.45,26.43,6.9],[192.5,54.76,7.2],[192.54,37.52,5.9],[192.57,22.86,6.4],[192.92,27.54,4.9],[193.32,21.24,4.9],[193.48,26.78,6.9],[193.51,55.96,1.8,4],[193.56,82.52,7.1],[193.55,33.53,6.2],[193.56,75.41,7.0],[193.67,22.11,7.0],[193.74,47.2,5.8],[193.87,65.44,5.2],[193.91,54.96,6.8],[193.94,32.0,6.8],[194.0,38.31,5.6],[194.01,38.32,2.9],[194.07,54.1,5.8],[194.11,65.99,6.6],[194.16,43.55,7.0],[194.24,67.24,6.5],[194.28,46.18,6.1],[194.58,64.93,6.4],[194.63,61.72,7.1],[194.64,28.32,6.9],[194.7,75.47,6],[194.74,39.84,6.9],[194.77,70.6,7.0],[194.89,28.07,7.2],[194.98,66.6,5.4],[195.07,30.79,4.9],[195.11,31.78,6.7],[195.18,56.37,4.9],[195.4,21.27,7.1],[195.45,63.61,6.0],[195.67,59.72,6.5],[195.75,22.64,6.9],[195.79,23.83,7.0],[195.97,43.01,6.8],[196.21,73.03,6.4],[196.44,35.8,5.2],[196.47,45.27,5.6],[196.54,29.03,6.5],[196.59,21.15,6],[196.59,22.62,5.5],[196.59,22.28,6.8],[196.6,62.04,6.2],[196.79,27.62,4.8],[196.97,27.56,6.2],[197.01,24.83,6.8],[197.39,56.83,7.0],[197.41,37.42,6.0],[197.43,38.53,6.2],[197.46,62.23,6.5],[197.51,38.72,7.2],[197.51,38.5,5.9],[197.69,34.3,6.9],[197.72,21.23,6.8],[197.87,40.79,7.2],[197.88,21.92,6.8],[197.97,27.88,4.2],[198.01,32.09,6.7],[198.03,24.26,6.3],[198.11,80.47,6.2],[198.21,42.63,6.8],[198.25,67.31,7.0],[198.27,38.28,6.8],[198.37,67.29,6.5],[198.38,72.8,6.6],[198.4,36.89,6.5],[198.4,56.71,6.8],[198.43,40.15,4.9],[198.44,32.53,6.7],[198.79,35.45,6.8],[198.88,40.86,5.8],[199.12,68.41,6.2],[199.39,40.57,4.7],[199.55,67.69,7.2],[199.56,49.68,5.1],[199.62,34.1,5.8],[199.76,28.57,7.2],[199.77,35.13,6.0],[199.93,36.08,7.2],[200.08,40.15,5.6],[200.19,69.1,7.2],[200.21,43.99,6.5],[200.28,47.27,7.0],[200.3,37.86,6.9],[200.5,24.88,7.1],[200.52,43.9,6.3],[200.56,30.29,6.8],[200.77,47.0,6.6],[200.97,37.03,6.1],[200.98,54.93,2.2,5],[201.28,23.85,5.8],[201.31,54.99,4.0],[201.5,63.26,6.5],[201.53,72.39,5.8],[201.57,46.03,5.9],[201.74,78.64,5.7],[201.77,64.74,6.6],[201.79,64.72,7.0],[202.0,52.75,6.3],[202.05,50.59,7.0],[202.08,31.15,6.9],[202.11,40.73,6.5],[202.11,59.95,5.4],[202.19,50.72,6.4],[202.26,47.85,7.1],[202.47,64.18,7.0],[202.55,45.74,7.2],[202.82,42.11,6.1],[202.98,47.23,7.1],[203.09,36.82,6.8],[203.2,24.35,6.1],[203.21,34.91,6.8],[203.34,33.66,6.7],[203.44,60.26,7.0],[203.53,55.35,5.6],[203.59,38.79,6.4],[203.61,49.02,4.7],[203.68,76.55,6.5],[203.7,37.18,4.9],[203.8,22.5,6.9],[203.81,44.2,6.8],[204.14,52.69,6.9],[204.17,49.49,6.5],[204.25,24.61,5.7],[204.26,67.04,6.7],[204.3,71.24,5.5],[204.3,52.59,6.7],[204.37,36.29,4.8],[204.43,50.71,6.5],[204.81,51.8,6.5],[204.86,26.68,7.1],[204.88,52.92,5.5],[205.06,31.01,6.2],[205.09,57.21,6.3],[205.1,50.52,6.3],[205.16,28.07,6.2],[205.17,76.84,6.7],[205.18,52.77,6.9],[205.18,54.68,4.6],[205.37,64.82,5.8],[205.42,80.2,7.0],[205.53,65.27,6.6],[205.6,82.75,5.9],[205.62,41.67,6.3],[205.63,55.73,6.9],[205.66,78.06,5.9],[205.68,34.99,6.0],[205.86,45.52,6.7],[205.97,60.15,7.1],[205.98,52.06,6.0],[206.04,27.59,7.1],[206.31,55.88,6.5],[206.56,41.09,5.9],[206.56,30.9,6.5],[206.58,38.5,5.9],[206.65,54.43,5.7],[206.68,25.7,6.0],[206.75,38.54,5.5],[206.88,37.89,7.0],[206.89,49.31,1.9,6],[207.02,42.05,6.6],[207.16,31.19,5.6],[207.18,42.34,7.1],[207.19,27.88,7.2],[207.27,26.98,7.0],[207.44,36.63,6.4],[207.44,61.49,6.0],[207.51,79.0,6.6],[207.53,42.56,7],[207.62,58.54,6.5],[207.75,68.32,6.4],[207.75,53.29,6.9],[207.75,80.77,6.7],[207.77,34.77,6.7],[207.79,34.66,5.9],[207.86,64.72,4.6],[207.95,34.44,4.8],[208.29,40.34,6.5],[208.29,28.65,5.9],[208.33,52.32,6.8],[208.34,42.18,6.9],[208.35,33.79,7.0],[208.46,53.73,5.7],[209.02,28.67,7.0],[209.04,25.92,6.8],[209.04,32.03,6.3],[209.14,27.49,5.0],[209.25,54.59,7.0],[209.38,61.49,6.5],[209.43,53.91,6.9],[209.49,32.6,7.2],[209.62,64.89,7.0],[209.69,46.6,7.0],[209.73,53.11,6.8],[209.77,25.82,7.1],[209.79,64.39,7.1],[210.1,39.03,6.6],[210.29,27.39,6.2],[210.34,31.56,6.9],[210.46,40.42,6.8],[210.46,68.68,6.3],[210.55,45.75,6.3],[210.63,31.66,7.2],[210.75,50.97,6.2],[210.86,27.51,7.2],[211.1,64.38,3.7],[211.19,25.82,7.0],[211.32,56.52,7.1],[211.67,53.31,7.1],[211.67,34.78,7.0],[211.73,28.44,6.9],[211.73,74.59,6.4],[211.84,42.1,7.2],[211.98,43.85,5.1],[211.99,48.21,6.8],[212.07,49.46,5.3],[212.19,59.34,6.5],[212.21,77.55,4.8],[212.5,40.78,7.2],[212.54,68.86,6.5],[212.76,58.55,6.7],[212.81,32.3,6.1],[212.9,42.34,6.9],[213.02,69.43,5.2],[213.37,51.79,6.6],[213.37,51.79,4.5],[213.46,46.33,7.2],[213.48,29.11,6.8],[213.55,35.6,6.9],[213.6,41.52,6.2],[213.82,52.54,6.6],[214.0,56.69,6.7],[214.01,45.57,6.5],[214.04,56.71,7.1],[214.04,51.37,4.8],[214.1,46.09,4.2],[214.1,39.74,6.4],[214.13,55.3,6.9],[214.14,32.21,6.7],[214.27,54.54,7],[214.34,51.31,6.2],[214.44,51.86,7],[214.45,55.43,6.9],[214.46,48.0,6.3],[214.5,35.51,4.8],[214.63,52.03,6.9],[214.72,48.59,7.1],[214.73,38.77,6.9],[214.73,54.86,6.5],[214.74,42.0,7.1],[214.95,38.79,6.3],[214.98,67.78,7.0],[215.04,30.43,6.5],[215.56,29.37,6.5],[215.66,32.5,7.1],[215.9,49.41,7.2],[215.92,40.84,6.7],[216.01,27.41,6.4],[216.3,51.85,4.0],[216.32,53.59,7.1],[216.37,38.39,6.3],[216.86,41.02,6.6],[216.88,75.7,4.2],[217.07,36.2,6.2],[217.14,28.29,7.1],[217.16,49.84,5.6],[217.31,44.26,6.5],[217.34,80.81,6.9],[217.4,41.8,6.4],[217.46,31.79,6.1],[217.69,63.19,6.1],[217.84,43.38,6.7],[217.93,60.23,6.3],[217.96,30.37,3.6],[218.02,38.31,3.0],[218.13,55.4,5.7],[218.32,85.94,7.1],[218.33,36.96,6.4],[218.4,65.4,6.6],[218.41,79.66,6.3],[218.44,43.01,6.8],[218.52,46.79,6.5],[218.55,32.53,6.3],[218.57,57.07,6.5],[218.66,36.63,6.0],[218.67,49.37,5.7],[218.67,29.75,4.5],[219.23,42.83,6.6],[219.29,35.93,7.1],[219.5,51.58,7.0],[219.55,43.64,5.7],[219.56,54.02,5.8],[219.71,44.4,5.4],[219.85,53.44,7.1],[220.08,87.21,6.9],[220.25,57.96,7.0],[220.26,52.24,7.2],[220.51,61.26,6.2],[220.94,40.46,5.7],[221.01,61.1,6.9],[221.12,45.19,6.7],[221.31,32.79,6.3],[221.6,56.62,6.6],[222.28,54.23,7.0],[222.28,37.81,6.2],[222.33,46.12,5.8],[222.38,51.37,6.5],[222.42,48.72,5.7],[222.56,52.41,7.1],[222.59,82.51,5.6],[222.59,65.65,7.0],[222.62,80.75,7.2],[222.62,37.27,5.5],[222.68,74.16,2.1],[222.86,59.29,5.5],[222.92,83.94,7.0],[223.01,46.48,6.8],[223.13,55.75,7.2],[223.18,31.93,6.9],[223.22,32.69,6.9],[223.27,78.18,6.5],[223.57,32.02,7.0],[223.75,74.88,6.9],[223.99,32.3,6.1],[224.0,41.14,7.2],[224.1,49.63,5.6],[224.2,74.9,6.8],[224.4,65.93,4.6],[224.85,39.64,6.7],[224.89,53.86,6.8],[224.9,39.27,5.6],[225.01,65.48,6.9],[225.01,44.59,6.9],[225.1,55.62,7.2],[225.11,71.77,6.6],[225.16,47.28,6.3],[225.25,40.08,7.1],[225.36,60.2,5.9],[225.49,40.39,3.5],[225.62,33.27,7.2],[225.78,35.21,5.5],[225.78,44.64,6.6],[225.84,56.04,6.9],[225.86,60.03,6.7],[225.9,34.57,6.6],[225.95,47.65,4.8],[225.99,65.92,6.2],[226.36,48.15,5.6],[226.57,54.56,5.2],[226.65,36.46,6.3],[226.96,63.12,6.8],[227.08,33.71,6.7],[227.08,65.79,6.6],[227.08,50.05,6.3],[227.18,64.55,7.0],[227.28,69.65,7.1],[227.69,67.78,6.2],[228.18,48.58,7.2],[228.4,38.26,6.2],[228.5,43.05,6.7],[228.54,42.17,6.1],[228.66,67.35,5.2],[228.72,68.95,6.5],[228.74,38.3,7.1],[228.96,50.94,6.5],[229.09,37.07,7.1],[229.27,71.82,5.0],[229.32,62.77,6.8],[229.34,74.05,6.7],[229.56,45.62,6.6],[229.69,58.5,6.9],[229.97,62.47,6.6],[230.01,40.98,6.9],[230.02,51.96,5.7],[230.17,44.43,6.1],[230.18,71.83,3],[230.22,45.66,6.7],[230.66,62.05,6.0],[230.66,39.58,5.6],[230.66,63.34,5.7],[231.02,45.27,6.1],[231.12,37.38,4.3],[231.13,37.35,6.5],[231.15,54.21,6.7],[231.23,58.97,3.3],[231.28,47.06,6.8],[231.5,44.3,7.2],[231.62,52.05,7.1],[231.63,54.02,6.4],[231.68,45.6,7.2],[231.79,84.83,6.9],[231.92,62.28,6.5],[231.96,60.67,5.9],[232.13,38.72,6.7],[232.16,61.73,6.9],[232.19,47.2,6.2],[232.22,57.45,6.9],[232.24,55.19,6.5],[232.3,80.45,6.6],[232.34,62.1,6.3],[232.35,47.71,6.8],[232.46,82.26,6.9],[232.47,80.77,6.9],[232.73,40.83,5.0],[232.73,64.21,5.7],[232.85,77.35,5],[232.95,40.9,5.0],[233.65,67.81,7.0],[233.7,44.07,7.1],[233.79,43.17,6.8],[233.8,49.99,7.0],[233.81,39.01,5.1],[233.82,53.92,6.0],[233.99,54.63,5.8],[234.01,39.8,6.8],[234.02,52.07,6.7],[234.2,80.61,6.9],[234.38,54.51,5.8],[234.41,69.28,5.7],[234.44,71.15,7.0],[234.46,40.35,5.2],[234.57,46.8,5.8],[234.59,43.6,6.8],[234.64,65.79,7.0],[234.64,50.42,5.8],[234.75,46.93,6.8],[234.75,85.29,6.9],[234.79,57.92,6.5],[234.91,79.98,6.9],[235.09,43.85,7.2],[235.66,45.76,7.0],[235.71,52.36,5.5],[236.01,77.79,4.3],[236.15,80.93,6.8],[236.64,55.47,5.9],[236.67,62.6,5.2],[236.88,59.57,6.5],[236.91,55.38,5.8],[236.94,45.73,6.8],[237.18,83.62,7],[237.79,52.91,6.7],[238.07,55.83,5.8],[238.17,42.45,4.6],[238.37,65.29,6.7],[238.4,68.72,6.8],[238.66,43.14,5.3],[238.75,75.57,6.9],[238.88,42.57,5.7],[238.96,58.91,6.3],[239.45,54.75,5.0],[239.77,49.88,6.0],[240.05,44.28,6.8],[240.09,67.63,7.0],[240.24,64.95,7.1],[240.39,47.14,7.2],[240.47,58.57,4.0],[240.52,52.92,5.9],[240.66,47.24,6.5],[240.7,46.04,4.7],[240.79,59.41,6.2],[240.88,76.79,5.7],[240.92,59.09,6.8],[241.0,73.15,6.8],[241.2,70.26,6.8],[241.52,64.69,7.1],[241.58,67.81,5.4],[241.75,47.51,6.7],[242.0,45.38,7.0],[242.26,57.94,6.3],[242.29,50.18,6.9],[242.35,63.41,6.9],[242.36,55.83,6.4],[242.48,59.87,6.8],[242.71,75.88,5.5],[243.11,67.14,6.2],[243.13,75.21,6.4],[243.64,73.39,6.0],[243.95,53.24,7.0],[244.31,59.76,5.4],[244.38,75.76,5.0],[244.54,68.55,6.4],[244.8,49.04,5.9],[244.96,76.14,7.0],[244.97,83.7,7.1],[245.1,52.04,6.6],[245.45,69.11,5.3],[245.95,61.7,5.7],[246.0,61.51,2.7],[246.07,55.33,6.9],[246.11,55.21,5.8],[246.11,52.29,6.8],[246.33,67.07,7.2],[246.37,71.38,7.1],[246.43,78.96,5.5],[247.0,68.77,4.9],[247.09,67.04,6.5],[247.18,51.41,6.3],[247.66,77.45,6.3],[247.82,79.79,7.0],[247.87,72.61,6.3],[248.11,60.82,5.9],[248.48,68.01,7.1],[248.5,52.24,6.8],[248.84,77.76,6.9],[249.05,52.9,5.5],[249.06,52.92,5.1],[249.23,63.07,6.2],[249.47,78.92,6.3],[249.5,56.02,5.3],[249.54,61.17,6.9],[250.18,72.67,7.0],[250.23,64.59,4.8],[250.28,62.31,7.2],[250.49,73.89,6.8],[250.74,55.69,6.2],[250.78,77.51,6.0],[251.32,56.78,4.8],[251.41,55.31,7.0],[251.49,82.04,4.2],[251.77,67.27,7.0],[251.82,63.53,6.8],[251.91,79.5,6.8],[252.0,57.49,7.1],[253.23,75.39,6.8],[253.51,60.36,7.0],[253.62,70.46,7.0],[253.69,62.1,7.1],[253.94,67.48,6.8],[254.01,65.13,4.9],[254.04,77.65,6.7],[254.07,73.13,6.3],[254.08,74.28,7.1],[254.09,62.37,6.9],[254.1,80.86,6.6],[254.11,65.04,6.4],[254.76,69.19,6.4],[254.96,58.46,6.9],[255.02,78.1,7.1],[255.12,75.23,7.0],[255.32,60.65,6.2],[255.42,75.3,6.2],[255.57,64.6,6.1],[257.03,61.16,6.7],[257.2,65.71,3.2],[258.14,62.87,5.5],[258.64,63.35,7.1],[259.06,71.79,6.8],[259.24,89.04,6.3],[259.74,70.79,7.1],[259.9,80.14,5.7],[260.01,69.75,7.1],[260.24,66.56,6.9],[260.81,71.87,7.1],[261.25,67.31,6.4],[262.7,86.97,5.8],[262.99,68.14,5.1],[263.05,86.59,4.3],[263.17,74.23,6.6],[264.17,69.57,6.3],[264.24,68.76,4.8],[264.29,72.46,5.9],[265.07,69.15,7.0],[265.48,72.15,4.6],[265.49,72.16,5.8],[265.55,80.28,7.1],[267.36,76.96,5.0],[267.54,78.31,6.2],[267.85,74.57,6.8],[268.61,75.17,6.4],[268.8,72.01,5.4],[270.01,80.0,6.1],[270.04,80.0,5.7],[270.71,75.79,7.0],[273.87,86.66,6.5],[276.04,79.22,6.5],[276.04,83.18,6.2],[276.04,77.56,7.0],[282.28,83.91,6.9],[283.47,82.37,6.9],[288.78,83.46,6.5]];
+const root=document.documentElement;
+const state={pal:'coast',sky:'night',lines:'seq',labels:'plate',motion:'animated',notes:'hand'};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('vv').innerHTML=Array.from({length:30},(_,i)=>`<div>${String(i+1).padStart(2,'0')}</div>`).join('');
+const R=Math.PI/180,A0=186*R,D0=56*R;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const P=SKY.map(s=>{const a=s[0]*R,d=s[1]*R,c=Math.sin(D0)*Math.sin(d)+Math.cos(D0)*Math.cos(d)*Math.cos(a-A0);
+  return{x:-(Math.cos(d)*Math.sin(a-A0))/c,y:-(Math.cos(D0)*Math.sin(d)-Math.sin(D0)*Math.cos(d)*Math.cos(a-A0))/c,m:s[2],k:s.length>3?s[3]:-1,j:rnd()}});
+const dip=[];P.forEach((p,i)=>{if(p.k>=0)dip[p.k]=i});
+const ORDER=[6,5,4,3,0,1,2,3];
+const dx=dip.map(i=>P[i].x),dy=dip.map(i=>P[i].y);
+const bx0=Math.min(...dx),bx1=Math.max(...dx),by0=Math.min(...dy),by1=Math.max(...dy);
+const COL={night:{field:[236,218,172],hi:[255,178,74],core:[255,238,200],line:'rgba(255,196,120,.8)',glow:true},
+           paper:{field:[160,124,58],hi:[196,96,12],core:[150,70,6],line:'rgba(176,88,14,.75)',glow:false}};
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+/* Three beats, in milliseconds: the field, the seven, the lines */
+const T={fieldIn:1,hiStart:2200,hiDur:800,lineStart:3400,lineDur:1100,segDur:380,segGap:300,kDelay:400,kDur:700};
+/* CLARITY lights once the shape is complete: shortly into the lines if drawn together, after the last line if drawn one by one */
+const kStart=()=>state.lines==='seq'?T.lineStart+6*T.segGap+T.segDur:T.lineStart+T.kDelay;
+const endMs=()=>Math.max(kStart()+T.kDur,T.lineStart+T.lineDur);
+function draw(host,ms,frac,cxF,cyF){
+  const cv=host.querySelector('canvas'),W=host.clientWidth,H=host.clientHeight;if(!W||!H)return null;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const C=COL[state.sky],sc=W*frac/(bx1-bx0),mx=(bx0+bx1)/2,my=(by0+by1)/2,cx=W*cxF,cy=H*cyF;
+  const pos=p=>[cx+(p.x-mx)*sc,cy+(p.y-my)*sc];
+  const sf=Math.max(.8,Math.min(1.4,W/600));
+  const kf=ease(clamp(ms/T.fieldIn));
+  const kh=clamp((ms-T.hiStart)/T.hiDur),kp=kh>0?back(kh):0,ka=ease(kh);
+  const field=p=>{const [x,y]=pos(p);if(x<-6||y<-6||x>W+6||y>H+6)return;
+    const r=Math.max(.8,Math.min(2.3,.75+(7.2-p.m)*.34))*sf;
+    const a=(.62+.38*clamp((7.2-p.m)/4.2))*kf*(1-.3*ka);
+    g.globalAlpha=a;g.fillStyle=`rgb(${C.field})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  P.forEach(p=>{if(p.k<0)field(p)});
+  const D=dip.map(i=>pos(P[i]));
+  /* the seven, before highlight they are drawn like any field star */
+  dip.forEach((i,n)=>{const p=P[i],[x,y]=D[n];
+    const r0=Math.max(.8,Math.min(2.3,.75+(7.2-p.m)*.34))*sf,rH=(4.6+(2.4-p.m)*.5)*sf;
+    const r=r0+(rH-r0)*kp;
+    if(C.glow&&ka>0){const R=r*7,h=g.createRadialGradient(x,y,0,x,y,R);h.addColorStop(0,`rgba(${C.hi},${(.55*ka).toFixed(3)})`);h.addColorStop(.35,`rgba(${C.hi},${(.16*ka).toFixed(3)})`);h.addColorStop(1,`rgba(${C.hi},0)`);g.globalAlpha=1;g.fillStyle=h;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
+    g.globalAlpha=kf;g.fillStyle=`rgb(${C.field.map((v,j)=>Math.round(v+(C.hi[j]-v)*ka))})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+    if(ka>0){g.globalAlpha=ka;g.fillStyle=`rgb(${C.core})`;g.beginPath();g.arc(x,y,r*.45,0,7);g.fill()}
+  });
+  /* the lines */
+  const pts=ORDER.map(k=>D[k]),gap=7*sf;let kl=0;
+  g.globalAlpha=1;g.strokeStyle=C.line;g.lineWidth=Math.max(1.1,1.3*sf);g.lineCap='round';g.beginPath();
+  for(let i=1;i<pts.length;i++){
+    const k=state.lines==='seq'?ease(clamp((ms-T.lineStart-(i-1)*T.segGap)/T.segDur)):ease(clamp((ms-T.lineStart)/T.lineDur));
+    if(i===pts.length-1)kl=k;if(k<=0)continue;
+    const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,l=Math.max(0,d-2*gap)*k;
+    g.moveTo(a[0]+ux*gap,a[1]+uy*gap);g.lineTo(a[0]+ux*(gap+l),a[1]+uy*(gap+l));
+  }
+  g.stroke();g.globalAlpha=1;
+  return{D,ka,kl};
+}
+const LABC={night:{gray:[128,140,154],on:[255,246,220],hi:[255,178,74]},paper:{gray:[150,146,138],on:[28,38,51],hi:[196,96,12]}};
+const sky=document.getElementById('sky'),sky2=document.getElementById('sky2');
+const cw=document.getElementById('cw'),kw=document.getElementById('kw'),labp=document.getElementById('labp'),pc=document.getElementById('pc'),pk=document.getElementById('pk'),mk=document.getElementById('mk'),labc=document.getElementById('labc'),labk=document.getElementById('labk'),lc=document.getElementById('lc'),lr=document.getElementById('lr');
+let ms=99999,raf=0;
+function render(){
+  const narrow=sky.clientWidth<480,mode=state.labels;
+  const frac=narrow?.7:.62,PW=sky.clientWidth,PH=sky.clientHeight,sc=PW*frac/(bx1-bx0),my=(by0+by1)/2,hd=(by1-by0)*sc;
+  /* Frame the whole composition (Dipper plus its labels) so the space above it equals the space below */
+  const rel=k=>(P[dip[k]].y-my)*sc;
+  let top=-hd/2,bot=hd/2,gapC=0,gapK=0,gapT=0;
+  if(mode==='plate'||mode==='fromto'){const th=labc.offsetHeight;gapC=Math.max(22,PH*.055);gapK=Math.max(24,PH*.06);
+    top=-hd/2-gapC-th;bot=Math.max(bot,Math.max(rel(1),rel(2))+gapK+th)}
+  else if(mode==='phrase'){const th=labp.offsetHeight;gapT=Math.max(34,PH*.09);bot=hd/2+gapT+th}
+  const r=draw(sky,ms,frac,.5,(PH/2-(top+bot)/2)/PH);
+  if(!r)return;
+  const xs=r.D.map(d=>d[0]),ys=r.D.map(d=>d[1]),midx=(Math.min(...xs)+Math.max(...xs))/2;
+  /* COMPLEXITY dims as soon as the seven stars light up; CLARITY lights when the shape is complete */
+  const kq=ease(clamp((ms-kStart())/T.kDur)),kc=1-r.ka;
+  const L=LABC[state.sky],rgb=c=>`rgb(${c.map(Math.round)})`,toward=(c,k)=>rgb(L.gray.map((v,i)=>v+(c[i]-v)*k));
+  const glow=(c,k)=>k>.05?`0 0 16px rgba(${c},${(.5*k).toFixed(2)}),0 0 3px var(--night),0 0 10px var(--night)`:'';
+  /* Around the Dipper */
+  labc.style.left=Math.min(PW-labc.offsetWidth/2-12,Math.max(labc.offsetWidth/2+12,midx))+'px';labc.style.top=(Math.min(...ys)-gapC-labc.offsetHeight)+'px';
+  labc.style.color=rgb(L.gray);cw.style.color=toward(L.on,kc);cw.style.textShadow=glow(L.on,kc);
+  const inside=(el,x)=>Math.min(PW-el.offsetWidth/2-12,Math.max(el.offsetWidth/2+12,x))+'px';
+  labk.style.left=inside(labk,(r.D[1][0]+r.D[2][0])/2);labk.style.top=(Math.max(r.D[1][1],r.D[2][1])+gapK)+'px';
+  labk.style.opacity=kq.toFixed(2);labk.style.color=rgb(L.gray);kw.style.color=rgb(L.hi);kw.style.textShadow=glow(L.hi,kq);
+  /* Complexity -> Clarity phrase */
+  labp.style.left=midx+'px';labp.style.top=(Math.max(...ys)+gapT)+'px';labp.style.color=rgb(L.gray);
+  pc.style.color=toward(L.on,kc);pc.style.textShadow=glow(L.on,kc);
+  pk.style.color=toward(L.hi,kq);pk.style.textShadow=glow(L.hi,kq);
+  /* Scale above */
+  const prog=r.kl>0?.5+.5*r.kl:.5*r.ka;mk.style.left=(prog*100).toFixed(1)+'%';
+  lc.classList.toggle('on',prog<.5);lr.classList.toggle('on',prog>.9);
+}
+function renderSolo(){draw(sky2,99999,.42,.5,.5)}
+function play(){
+  cancelAnimationFrame(raf);
+  if(state.motion==='static'||reduced){ms=99999;render();return}
+  const start=performance.now()+250,end=endMs();ms=0;render();
+  const step=now=>{ms=Math.max(0,now-start);render();if(ms<end+50)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+function apply(k,v,silent){
+  state[k]=v;root.dataset[k]=v;
+  document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  if(silent)return;
+  if(k==='motion'||k==='lines')play();else if(k!=='notes'){render();renderSolo()}
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.k,b.dataset.v)));
+document.getElementById('replay').addEventListener('click',play);
+Object.keys(state).forEach(k=>apply(k,state[k],true));
+const ro=new ResizeObserver(()=>{if(ms>=endMs())render();renderSolo()});
+ro.observe(sky);ro.observe(sky2);
+play();
+}
+</script>
+

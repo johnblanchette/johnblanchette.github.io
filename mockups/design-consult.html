@@ -1,0 +1,133 @@
+<meta charset="utf-8">
+<title>Design Consult</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..600,0..100,0..1&family=Instrument+Serif:ital@1&family=Syne:wght@400..700&family=Unbounded:wght@300..500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a creative director's board: options side by side, each with a verdict
+   IDEA   every option shown on the real hero background and real work, not described
+   PICTURE tagline specimens on the night sky, highlight swatches, framed tiles
+   COLOUR Signature: paper, navy, red; night navy; amber or yellow highlight
+   TYPE   Newsreader + Libre Franklin + Plex Mono, plus the candidate tagline faces
+   LAYOUT stacked sections, each a row of comparable cards with a short verdict */
+:root{color-scheme:light;--paper:#F6F4EF;--ink:#1F2E45;--ink-2:#566274;--rule:#D9D9D3;--red:#C21F2A;--night:#18263A;--amber:#FFB24A;--yellow:#FFD45C;
+--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin-inline:auto}
+header.top{padding-block:clamp(32px,5vw,64px) 8px}
+header.top h1{font:500 clamp(36px,4.4vw,60px)/1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+header.top p{margin:0;color:var(--ink-2);max-width:66ch}
+section{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
+section h2{font:500 clamp(26px,2.8vw,36px)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 8px}
+.q{font:500 13px var(--mono);color:var(--red);margin:0 0 6px;letter-spacing:.04em}
+.verdict{margin:0 0 22px;max-width:72ch;color:var(--ink-2)}
+.verdict b{color:var(--ink)}
+.mono{font:500 13px/1.4 var(--mono);color:var(--ink-2)}
+
+/* tagline specimens */
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px}
+.spec{position:relative;background:var(--night);color:#F6F1E6;border-radius:16px;overflow:hidden;padding:28px 26px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:flex-end}
+.spec canvas{position:absolute;inset:0;width:100%;height:100%}
+.spec>*:not(canvas){position:relative}
+.spec .h{font:500 clamp(34px,3.2vw,44px)/.98 var(--serif);letter-spacing:-.02em;margin:0 0 16px}
+.spec .h span{color:var(--amber)}
+.spec .t1{font:300 21px/1.3 var(--sans);color:#E6E1D6}
+.spec .lab{position:absolute;top:16px;left:18px;font:500 12px var(--mono);color:#AEB8C6;letter-spacing:.03em}
+.spec.pick{outline:2px solid var(--amber);outline-offset:-2px}
+.spec .lab b{color:var(--amber);font-weight:500}
+.amp{color:var(--amber)}
+.f-base .t2{font:300 21px/1.3 var(--sans);color:#E6E1D6}
+.f-fraunces .t2{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.15;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 72;color:#F6F1E6}
+.f-instrument .t2{font:italic 400 34px/1.1 'Instrument Serif',serif;color:#F6F1E6}
+.f-syne .t2{font:500 27px/1.15 'Syne',sans-serif;letter-spacing:-.01em;color:#F6F1E6}
+.f-unbounded .t2{font:300 22px/1.25 'Unbounded',sans-serif;letter-spacing:-.01em;color:#F6F1E6}
+.f-allfraunces .t1,.f-allfraunces .t2{font-family:'Fraunces',serif;font-style:italic;font-weight:350;font-size:25px;line-height:1.25;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 48;color:#EDE7DA}
+.f-allfraunces .t2{color:#F6F1E6}
+
+/* periods */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair .spec{min-height:240px}
+
+/* highlight swatches */
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hl .spec{min-height:230px}
+.hl .y span{color:var(--yellow)}
+
+/* frames */
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fr{border-radius:16px;padding:22px 18px 16px;display:flex;flex-direction:column;gap:14px}
+.fr.n{background:var(--night);color:#C9CED6}
+.fr.p{background:var(--paper);border:1px solid var(--rule)}
+.fr .stack{display:flex;flex-direction:column;gap:12px}
+.fr .mono{color:inherit;opacity:.85}
+.bare img{border-radius:0}
+.mat{background:#fff;padding:7px;border-radius:14px;box-shadow:0 0 0 1px rgba(31,46,69,.12)}
+.mat img{border-radius:8px}
+.mat.sh{box-shadow:0 0 0 1px rgba(31,46,69,.08),0 10px 30px -12px rgba(24,38,58,.35)}
+.lit{transition:box-shadow .35s,transform .35s;cursor:pointer}
+.lit:hover{box-shadow:0 0 0 2px var(--amber),0 0 28px -4px rgba(255,178,74,.55);transform:translateY(-2px)}
+.fr.pick{outline:2px solid var(--amber);outline-offset:3px}
+
+@media(max-width:1000px){.frames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pair,.hl,.frames{grid-template-columns:1fr}}
+</style>
+
+<header class="top pad"><div class="wrap"><h1>Design consult</h1><p>Each question with the options shown on your real hero background and your real work. My pick in each row is outlined in amber. These are recommendations to argue with, not decisions.</p></div></header>
+
+<section class="pad"><div class="wrap">
+  <p class="q">THE TAGLINE</p><h2>Plain first line, expressive second line</h2>
+  <p class="verdict"><b>Recommendation: B, Fraunces italic for "& insights into stories", with the ampersand in amber.</b> Keep "Turning data into insights" plain and calm, then let the second line change voice. The type itself then goes from data to story, the same move as complexity to clarity. Fraunces is a soft, slightly quirky serif: warm and storybook-like without being childish, and very different from the crisp headline. D and E feel the most "galactic", but space fonts drift toward sci-fi quickly.</p>
+  <div class="specs">
+    <div class="spec f-base"><canvas></canvas><span class="lab">A · current, all Libre Franklin Light</span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2">&amp; insights into stories</div></div>
+    <div class="spec f-fraunces pick"><canvas></canvas><span class="lab">B · Fraunces italic, soft &amp; wonky <b>· pick</b></span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+    <div class="spec f-instrument"><canvas></canvas><span class="lab">C · Instrument Serif italic, elegant</span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+    <div class="spec f-syne"><canvas></canvas><span class="lab">D · Syne, artsy and wide</span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+    <div class="spec f-unbounded"><canvas></canvas><span class="lab">E · Unbounded Light, space-age</span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+    <div class="spec f-allfraunces"><canvas></canvas><span class="lab">F · both lines in Fraunces italic</span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <p class="q">PERIODS</p><h2>Period on the headline, none on the tagline</h2>
+  <p class="verdict"><b>Recommendation: keep "clear." with its period; drop it from the tagline.</b> The headline is a statement of conviction, and the full stop lights up with the word, like one more star. The tagline is a supporting phrase in a different voice, and it reads lighter and more open without one.</p>
+  <div class="pair">
+    <div class="spec f-fraunces pick"><canvas></canvas><span class="lab">Headline period, tagline open <b>· pick</b></span><p class="h">Making complexity <span>clear.</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+    <div class="spec f-fraunces"><canvas></canvas><span class="lab">No periods anywhere</span><p class="h">Making complexity <span>clear</span></p><div class="t1">Turning data into insights</div><div class="t2"><span class="amp">&amp;</span> insights into stories</div></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <p class="q">HIGHLIGHT COLOUR</p><h2>Amber, not yellow</h2>
+  <p class="verdict"><b>Recommendation: amber (the current orange).</b> Beside a warm-white headline, yellow is too close to white: "clear." stops looking highlighted and just looks slightly off. Amber holds its own against the white and the navy, reads as starlight rather than sci-fi, and sits in the same warm family as your highlight red.</p>
+  <div class="hl">
+    <div class="spec f-fraunces pick"><canvas></canvas><span class="lab">Amber #FFB24A <b>· pick</b></span><p class="h">Making complexity <span>clear.</span></p></div>
+    <div class="spec f-fraunces y"><canvas></canvas><span class="lab">Yellow #FFD45C</span><p class="h">Making complexity <span>clear.</span></p></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <p class="q">FRAMES, CORNERS, SHADOWS</p><h2>Your work as framed prints</h2>
+  <p class="verdict"><b>Recommendation: a white mat with rounded corners on the night background, no drop shadow, and a hover where the frame lights up in amber.</b> Hover over the right-hand examples. The mat separates your light charts from any background, and it's also why rounded corners become safe: the rounding happens on the mat, not on your chart, so nothing is clipped. Skip drop shadows on navy, where they're invisible or muddy. On paper, use only a faint one. The amber hover is yours alone: the piece you point at lights up like one of the seven stars.</p>
+  <div class="frames">
+    <div class="fr n"><span class="mono">1 · Bare, night</span><div class="stack bare"><img src="assets/grid/foodswaps-heart-petals.webp" alt="Heart petal chart"><img src="assets/grid/sharks-board-h.webp" alt="Shark board, Florida vs Hawaii"></div></div>
+    <div class="fr p"><span class="mono">2 · Mat + soft shadow, paper</span><div class="stack"><div class="mat sh lit"><img src="assets/grid/foodswaps-heart-petals.webp" alt="Heart petal chart"></div><div class="mat sh lit"><img src="assets/grid/sharks-board-h.webp" alt="Shark board, Florida vs Hawaii"></div></div></div>
+    <div class="fr n"><span class="mono">3 · Mat, night, no shadow</span><div class="stack"><div class="mat"><img src="assets/grid/foodswaps-heart-petals.webp" alt="Heart petal chart"></div><div class="mat"><img src="assets/grid/sharks-board-h.webp" alt="Shark board, Florida vs Hawaii"></div></div></div>
+    <div class="fr n pick"><span class="mono">4 · Mat + amber hover · pick</span><div class="stack"><div class="mat lit"><img src="assets/grid/foodswaps-heart-petals.webp" alt="Heart petal chart"></div><div class="mat lit"><img src="assets/grid/sharks-board-h.webp" alt="Shark board, Florida vs Hawaii"></div></div></div>
+  </div>
+</div></section>
+
+<script>
+{
+/* decorative star field for the specimens (the real header uses the Hipparcos sky) */
+document.querySelectorAll('.spec canvas').forEach((cv,n)=>{
+  let s=97+n*31;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const draw=()=>{const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;const g=cv.getContext('2d');g.scale(d,d);s=97+n*31;
+    g.fillStyle='rgb(236,218,172)';for(let i=0;i<W*H/1500;i++){const m=rnd();g.globalAlpha=.35+.6*m*m;g.beginPath();g.arc(rnd()*W,rnd()*H,.6+1.5*m*m*m,0,7);g.fill()}};
+  new ResizeObserver(draw).observe(cv);
+});
+}
+</script>

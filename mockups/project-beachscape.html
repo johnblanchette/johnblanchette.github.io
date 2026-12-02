@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cape Cod Beachscape · John Blanchette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Project page sample, after Visual Cinnamon: a hero image the page slides over, the facts, a scroll story, big images */
+:root{color-scheme:light;--paper:#F6F4EF;--panel:#ECEBE6;--ink:#1F2E45;--ink-2:#566274;--rule:#D9D9D3;--red:#C21F2A;--night:#18263A;--hi:#FFB24A;
+--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mono{font:500 13px/1.45 var(--mono);color:var(--ink-2)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* hero: stays put while the page slides up over it */
+.hero{position:sticky;top:0;height:86svh;overflow:hidden;background:#EAF6F7;z-index:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.back{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top,0px));right:max(5vw,16px);background:rgba(255,255,255,.92);border-radius:999px;padding:9px 16px;font:500 14px var(--sans);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.title-card{position:absolute;z-index:2;left:max(5vw,16px);top:max(18px,env(safe-area-inset-top,0px));background:#fff;padding:18px 22px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.title-card h1{font:500 clamp(28px,3.4vw,46px)/1 var(--serif);letter-spacing:-.02em;margin:6px 0 0}
+main{position:relative;z-index:1;background:var(--paper);box-shadow:0 -18px 40px rgba(24,38,58,.12)}
+
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);padding-block:clamp(48px,6vw,88px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-content:start}
+.facts div b{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--red);margin-bottom:6px}
+.facts div{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.facts a{color:var(--ink);font-weight:500}
+.lead{font:400 clamp(21px,1.9vw,27px)/1.45 var(--serif);margin:0 0 18px;letter-spacing:-.005em}
+.intro p{margin:0 0 16px;max-width:62ch}
+.stats{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.stats div{font:500 clamp(34px,4vw,54px)/1 var(--serif);letter-spacing:-.02em}
+.stats small{display:block;font:500 13px/1.4 var(--mono);color:var(--ink-2);margin-top:6px;letter-spacing:0}
+.draft{display:inline-block;font:500 12px/1 var(--mono);border:1px dashed var(--ink-2);color:var(--ink-2);padding:6px 9px;border-radius:999px;margin-bottom:14px}
+
+/* scroll story */
+.story{padding-block:clamp(32px,4vw,56px)}
+.story h2,.gallery h2{font:500 clamp(30px,3.4vw,46px)/1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.story-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+.steps{padding-block:12svh 34svh}
+.step{min-height:60svh;display:flex;align-items:center}
+.step div{border-left:2px solid var(--rule);padding-left:20px;opacity:.35;transition:opacity .4s,border-color .4s}
+.step.on div{opacity:1;border-color:var(--red)}
+.step b{display:block;font:500 clamp(22px,2.2vw,30px)/1.1 var(--serif);margin-bottom:8px}
+.step p{margin:0;color:var(--ink-2);max-width:40ch}
+.stage{position:sticky;top:max(24px,calc(50svh - 300px));height:min(600px,78svh);background:#EEF7F8;border-radius:16px;overflow:hidden;order:2}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:clamp(16px,3vw,40px);opacity:0;transform:scale(.97);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.stage img.on{opacity:1;transform:none}
+.stage .cap{position:absolute;left:16px;bottom:12px;font:italic 400 15px var(--serif);color:var(--ink-2)}
+
+/* gallery panels */
+.gallery{padding-block:clamp(40px,5vw,72px)}
+.panel{background:var(--panel);padding:clamp(16px,3vw,48px);margin-top:clamp(16px,2vw,24px)}
+.panel img{margin:0 auto;box-shadow:0 2px 18px rgba(24,38,58,.1)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.two .panel{display:flex;align-items:center}
+.cap2{margin:10px 0 0}
+.cta{background:var(--night);color:#F6F1E6;padding-block:clamp(48px,6vw,88px);margin-top:clamp(40px,5vw,72px)}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font:500 clamp(28px,3vw,42px)/1.05 var(--serif);margin:0;max-width:22ch}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--hi);color:var(--night);border-radius:999px;padding:13px 22px;font:600 16px var(--sans);text-decoration:none}
+.next{display:flex;justify-content:space-between;gap:16px;padding-block:28px;flex-wrap:wrap}
+.next a{font:500 20px var(--serif);text-decoration:none}
+
+@media(max-width:900px){.intro{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}.stage{order:0;top:10px;height:44svh;z-index:2}.steps{padding-block:4svh 18svh}.step div{background:var(--paper);padding:14px 16px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{height:62svh}.facts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero" aria-label="Cape Cod Beachscape">
+  <img id="heroimg" src="assets/beachscape-coast-with-the-most.webp" alt="The Coast with the Most: what beachgoers say makes each Cape Cod coastline stand out.">
+  <div class="title-card"><span class="mono">Featured project · ArcGIS StoryMap</span><h1>Cape Cod Beachscape</h1></div>
+  <a class="back" href="concepts-v3.html">← All work</a>
+</header>
+
+<main>
+  <section class="wrap pad intro" aria-label="About the project">
+    <div class="facts">
+      <div><b>TYPE</b>Independent project</div>
+      <div><b>LINK</b><a href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce">The live StoryMap ↗</a></div>
+      <div><b>DATA</b>148 public saltwater beaches, 1,100+ Google reviews, official beach information, geographic data, community observations</div>
+      <div><b>METHODS</b>GIS and mapping, research and data collection, text analytics and topic modeling, data visualization, interactive filtering</div>
+    </div>
+    <div>
+      <span class="draft">Draft copy · to be written with John</span>
+      <p class="lead">Cape Cod has roughly 150 public saltwater beaches. That's a lot of choice, and too much choice makes planning a beach day feel overwhelming.</p>
+      <p>Cape Cod Beachscape is a data-driven guide that helps people understand and discover beaches through curated information, maps and insight, rather than another list of recommendations. It brings together research, geography, Google reviews and practical visitor information in one place.</p>
+      <div class="stats"><div>148<small>public saltwater beaches</small></div><div>1,100+<small>Google reviews analyzed</small></div><div>15<small>towns</small></div></div>
+    </div>
+  </section>
+
+  <section class="wrap pad story" aria-labelledby="sh">
+    <h2 id="sh">Connecting the dots</h2>
+    <p class="mono" style="margin:0">Scroll story · the picture stays while the steps move past</p>
+    <div class="story-grid">
+      <div class="steps">
+        <div class="step on" data-i="0"><div><b>A sea of choices</b><p>Every beach starts as a circle, sized by its popularity. All alike in colour, and hard to tell apart.</p></div></div>
+        <div class="step" data-i="1"><div><b>Coloured by region</b><p>Cape Cod divides into four regions: Upper Cape nearest the mainland, then Mid, Lower and Outer Cape.</p></div></div>
+        <div class="step" data-i="2"><div><b>Organized by town</b><p>Cape Cod is made up of 15 towns. Grouping the beaches by town shows where the choices cluster.</p></div></div>
+        <div class="step" data-i="3"><div><b>Back on the map</b><p>Each region becomes a stretch of coastline, from the Cape Cod Canal to Provincetown at the tip.</p></div></div>
+      </div>
+      <div class="stage" aria-live="polite">
+        <img class="on" src="assets/story/beachscape-step1.webp" alt="Cape Cod beaches as navy circles sized by popularity.">
+        <img src="assets/story/beachscape-step2.webp" alt="The same circles coloured by region.">
+        <img src="assets/story/beachscape-step3.webp" alt="Beaches in a radial tree organized by town.">
+        <img src="assets/story/beachscape-step4.webp" alt="Beaches on a map of Cape Cod, coloured by region.">
+        <span class="cap" id="cap">Cape Cod beaches, sized by popularity</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pad gallery" aria-labelledby="gh">
+    <h2 id="gh">What beachgoers say</h2>
+    <div class="panel"><img src="assets/grid/beachscape-coast-with-the-most.webp" alt="The Coast with the Most map."></div>
+    <p class="mono cap2">The Coast with the Most · what makes each coastline stand out, according to more than 1,100 reviews</p>
+    <div class="two">
+      <div><div class="panel"><img src="assets/grid/beachscape-ratings-distance.webp" alt="Beach ratings by town against distance from the mainland."></div><p class="mono cap2">Beach towns worth the extra drive</p></div>
+      <div><div class="panel"><img src="assets/grid/beachscape-shark-detections.webp" alt="Shark detection receivers and detections per day around Cape Cod."></div><p class="mono cap2">Shark detection receivers and detections per day</p></div>
+    </div>
+    <div class="panel"><img src="assets/grid/beachscape-sandcastles.webp" alt="Beach amenities shown as stacked sandcastles."></div>
+    <p class="mono cap2">Beach amenities as sandcastles · a flag means all six amenities are there</p>
+  </section>
+
+  <section class="cta pad"><div class="wrap"><h2>Explore every beach in the live StoryMap.</h2><a class="btn" href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce">Open Cape Cod Beachscape ↗</a></div></section>
+  <nav class="wrap pad next" aria-label="More work"><a href="concepts-v3.html">← All work</a><a href="concepts-v3.html">Next: Worcester Cookoff →</a></nav>
+</main>
+
+<script>
+{
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const img=document.getElementById('heroimg');let t=false;
+addEventListener('scroll',()=>{if(t||reduced)return;t=true;requestAnimationFrame(()=>{t=false;const y=Math.min(scrollY,innerHeight);img.style.transform=`translate3d(0,${(y*-.25).toFixed(1)}px,0) scale(${(1+y/innerHeight*.06).toFixed(3)})`})},{passive:true});
+const caps=['Cape Cod beaches, sized by popularity','Coloured by region','Organized by town','Mapped by region'];
+const imgs=[...document.querySelectorAll('.stage img')],steps=[...document.querySelectorAll('.step')],cap=document.getElementById('cap');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;
+  steps.forEach(s=>s.classList.toggle('on',s===e.target));imgs.forEach((m,j)=>m.classList.toggle('on',j===i));cap.textContent=caps[i]}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

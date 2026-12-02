@@ -1,0 +1,259 @@
+<meta charset="utf-8">
+<title>Homepage Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Libre+Franklin:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@300..400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a portfolio that leads with the work, with one cinematic opening
+   IDEA   the night sky: the Big Dipper emerges and "clear." lights in its colour
+   PICTURE the sky, then the work at its true proportions in a justified grid
+   COLOUR Signature: paper, John's navy and red; night navy; Dipper orange or yellow (A/B)
+   TYPE   Newsreader display, Libre Franklin text, IBM Plex Mono labels
+   LAYOUT sky header (title beside the Dipper on wide screens, above it on narrow), featured cards, all work */
+:root{color-scheme:light;--paper:#F6F4EF;--ink:#1F2E45;--ink-2:#566274;--rule:#D9D9D3;--red:#C21F2A;--night:#18263A;--hi:#FFB24A;
+--serif:'Newsreader',Georgia,serif;--sans:'Libre Franklin',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root[data-hl=yellow]{--hi:#FFD45C}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:64px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.mono{font:500 13px/1.4 var(--mono);color:var(--ink-2)}
+h2{font:500 clamp(30px,3.4vw,46px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+
+/* review bar (not part of the site) */
+.review{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111;color:#eee;display:flex;gap:18px;align-items:center;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));font:500 13px var(--mono);white-space:nowrap;scrollbar-width:none}
+.review>*{flex-shrink:0}
+.review .g{display:flex;gap:6px;align-items:center}
+.review .g>span{color:#9a9a9a;margin-right:4px}
+.review button,.review a{font:inherit;color:#eee;background:none;border:1px solid #444;padding:8px 12px;border-radius:999px;cursor:pointer;text-decoration:none}
+.review button[aria-pressed=true]{background:#eee;color:#111;border-color:#eee}
+
+/* hero */
+:root[data-hero=card] .hero-wrap{padding:10px}
+.hero{position:relative;background:var(--night);color:#F6F1E6;min-height:min(92svh,860px);display:flex;flex-direction:column;overflow:hidden}
+:root[data-hero=card] .hero{border-radius:28px;min-height:min(calc(92svh - 20px),840px)}
+.sky{position:absolute;inset:-8% 0 -8% 0;will-change:transform}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
+.nav .nm{font:500 21px var(--serif);letter-spacing:-.01em;text-decoration:none}
+.nav nav{display:flex;gap:clamp(14px,2.6vw,32px);font-size:15px;flex-wrap:wrap}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--hi)}
+.copy{position:relative;z-index:2;margin-top:auto;padding-bottom:clamp(40px,7vw,96px);max-width:min(660px,54%);will-change:transform,opacity}
+.copy h1{font:500 clamp(48px,6.8vw,108px)/.95 var(--serif);letter-spacing:-.025em;margin:0 0 26px}
+.copy p{font:300 clamp(22px,2.1vw,30px)/1.3 var(--sans);letter-spacing:-.01em;margin:0;color:#E6E1D6}
+.copy p span{display:block}
+:root[data-tag=unbounded] .copy p{font:300 clamp(18px,1.75vw,25px)/1.45 'Unbounded',system-ui,sans-serif;letter-spacing:-.01em}
+.cue{position:absolute;z-index:2;right:max(4vw,16px);bottom:clamp(24px,4vw,40px);font:500 13px var(--mono);color:#9AA6B7}
+
+/* featured */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);padding-block:clamp(48px,6vw,96px) 0}
+.feat h2{grid-column:1/-1}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.card .im{aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:1px solid var(--rule);background:#fff}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .im img{transform:scale(1.035)}
+.card h3{font:500 clamp(24px,2.4vw,34px)/1.05 var(--serif);letter-spacing:-.015em;margin:0}
+.card p{margin:0;color:var(--ink-2);max-width:52ch}
+.card .mono b{color:var(--red);font-weight:500}
+.card .go{font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+
+/* all work: justified rows at true proportions */
+.all{margin-top:clamp(48px,6vw,96px);padding-block:clamp(32px,4vw,56px);transition:background .4s,color .4s}
+:root[data-gridbg=night] .all{background:var(--night);color:#F6F1E6}
+.all-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:500 14px var(--sans);color:inherit;background:none;border:1px solid currentColor;opacity:.75;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{opacity:1;background:currentColor}
+.chips button[aria-pressed=true] span{color:var(--paper)}
+:root[data-gridbg=night] .chips button[aria-pressed=true] span{color:var(--night)}
+.jgrid{display:flex;flex-direction:column;gap:14px}
+.jrow{display:flex;gap:14px}
+/* each piece sits in a white mat like a framed print; hover lights the frame in amber and lifts it */
+.tile{position:relative;flex:none;background:#fff;border:0;padding:7px;border-radius:14px;cursor:pointer;display:block;text-align:left;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .35s}
+.tile:hover,.tile:focus-visible{transform:scale(1.03);z-index:2;box-shadow:0 0 0 2px var(--hi),0 0 34px -4px rgba(255,178,74,.6);outline:none}
+.tile img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.ov{position:absolute;inset:7px;border-radius:8px;background:rgba(24,38,58,.86);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:18px;opacity:0;transition:opacity .3s}
+.ov b{font:500 clamp(18px,1.7vw,26px)/1.15 var(--serif);letter-spacing:-.01em;max-width:22ch}
+.ov span{font:400 14px/1.4 var(--sans);opacity:.85;max-width:30ch}
+.ov i{font:500 12px/1 var(--mono);font-style:normal;color:var(--hi);margin-top:6px;letter-spacing:.04em}
+.tile:hover .ov,.tile:focus-visible .ov{opacity:1}
+.tile.dim{opacity:.12;pointer-events:none}
+@media(hover:none){.ov{display:none}}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92svh;width:auto}
+dialog.lb::backdrop{background:rgba(12,18,28,.86)}
+.lb-in{background:var(--paper);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;max-height:92svh}
+.lb-in img{max-height:72svh;width:auto;max-width:100%;margin:0 auto;object-fit:contain;background:#fff}
+.lb-cap{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.lb-cap h3{font:500 24px/1.1 var(--serif);margin:0 0 4px}
+.lb-cap p{margin:0;color:var(--ink-2)}
+.lb-cap a{font-weight:500;color:var(--red)}
+.lb-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font:500 20px/1 var(--sans);cursor:pointer;color:var(--ink)}
+
+footer{background:var(--night);color:#F6F1E6;padding-block:clamp(40px,5vw,72px)}
+:root[data-gridbg=night] footer{border-top:1px solid rgba(255,255,255,.12)}
+footer .row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer a{color:var(--hi);font-weight:500}
+
+/* narrow screens: the title comes first, the Dipper sits below it */
+@media(max-width:1199px){.hero{min-height:max(760px,92svh)}:root[data-hero=card] .hero{min-height:max(740px,calc(92svh - 20px))}.copy{margin-top:clamp(12px,5vh,56px);max-width:none;padding-bottom:0}.cue{display:none}}
+@media(max-width:999px){.feat{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{min-height:max(700px,92svh)}.copy h1{font-size:clamp(44px,13vw,60px)}.copy p{font-size:21px}}
+</style>
+
+<div class="hero-wrap">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="sky" id="sky" role="img" aria-label="A real night sky around Ursa Major; seven stars brighten and are joined into the Big Dipper."></div>
+  <header class="nav pad"><a class="nm" href="#">John Blanchette</a><nav aria-label="Main"><a href="#work">Work</a><a href="#all">Visual Explorations</a><a href="#about">About</a></nav></header>
+  <div class="copy pad" id="copy"><h1 id="h1">Making complexity <span id="clear">clear.</span></h1><p><span>Turning data into insights</span><span>&amp; insights into stories</span></p></div>
+  <span class="cue">Scroll for the work ↓</span>
+</section>
+</div>
+
+<section class="feat pad" id="work" aria-labelledby="fh">
+  <h2 id="fh">Featured work</h2>
+  <a class="card" href="project-beachscape.html"><div class="im"><img src="assets/beachscape-coast-with-the-most.webp" alt="Cape Cod Beachscape map, The Coast with the Most."></div><span class="mono"><b>01</b> · Published StoryMap</span><h3>Cape Cod Beachscape</h3><p>148 public saltwater beaches and more than 1,100 Google reviews, organized into maps, filters and insight so people can discover beaches, not scroll another list.</p><span class="go">Read the project →</span></a>
+  <a class="card" href="#all"><div class="im"><img src="assets/cookoff-cider-donuts.webp" alt="Worcester Cookoff cider donut rankings." style="object-position:top"></div><span class="mono"><b>02</b> · Instagram, guides and maps</span><h3>Worcester Cookoff</h3><p>A community food-discovery project: polls, rankings, photography and food guides that turn local opinion into something worth following.</p><span class="go">Project page to come</span></a>
+</section>
+
+<section class="all" id="all" aria-labelledby="ah">
+  <div class="pad"><div class="all-head"><h2 id="ah">All work</h2><div class="chips" role="group" aria-label="Filter work"><button data-f="all" aria-pressed="true"><span>All</span></button><button data-f="feat"><span>Featured</span></button><button data-f="rd"><span>Research &amp; design</span></button><button data-f="ex"><span>Explorations</span></button></div></div>
+  <div class="jgrid" id="grid"></div></div>
+</section>
+
+<footer class="pad" id="about"><div class="row"><div><h2 style="color:#F6F1E6">Let's talk.</h2><p style="margin:12px 0 0;color:#C9CED6;max-width:46ch">Senior Product Data Scientist at General Motors. Previously Bose and Hasbro.</p></div><p style="margin:0;display:flex;gap:24px;flex-wrap:wrap"><a href="#about">About me →</a><a href="https://www.linkedin.com/in/johnblanchette/">LinkedIn ↗</a><a href="https://public.tableau.com/app/profile/john.blanchette6406/vizzes">Tableau Public ↗</a></p></div></footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lbt"><div class="lb-in"><img id="lbimg" alt=""><div class="lb-cap"><div><h3 id="lbt"></h3><p id="lbd"></p></div><a id="lbl" href="#" hidden></a></div></div><button class="lb-x" id="lbx" aria-label="Close">×</button></dialog>
+
+<div class="review" role="toolbar" aria-label="Mockup review controls">
+  <span>Night sky v4</span>
+  <div class="g"><span>Tagline</span><button data-k="tag" data-v="unbounded">Unbounded Light</button><button data-k="tag" data-v="franklin">Libre Franklin Light</button></div>
+      <div class="g"><span>Parallax</span><button data-k="par" data-v="on">On</button><button data-k="par" data-v="off">Off</button></div>
+  <button id="replay">Replay stars ↻</button>
+  
+</div>
+
+<script>
+{
+const root=document.documentElement,state={hl:'orange',hero:'card',gridbg:'night',tag:'unbounded',par:'on'};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=Math.PI/180,A0=186*R,D0=56*R;
+/* stereographic projection keeps the star density even right to the edges */
+const proj=s=>{const a=s[0]*R,d=s[1]*R,c=Math.sin(D0)*Math.sin(d)+Math.cos(D0)*Math.cos(d)*Math.cos(a-A0),k=2/(1+c);
+  return{x:-k*Math.cos(d)*Math.sin(a-A0),y:-k*(Math.cos(D0)*Math.sin(d)-Math.sin(D0)*Math.cos(d)*Math.cos(a-A0)),m:s[2],k:s.length>3?s[3]:-1}};
+let P=[];const dip=[];
+const ORDER=[6,5,4,3,0,1,2,3];
+const T={hi:2200,hiDur:800,line:3400,seg:380,gap:300};
+const lastSeg=T.line+6*T.gap,END=lastSeg+T.seg+700;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>1+2.9*Math.pow(x-1,3)+1.9*Math.pow(x-1,2);
+const FIELDC=[236,218,172],WHITE=[246,241,230];
+const HL={orange:{hi:[255,178,74],core:[255,238,200],line:'rgba(255,196,120,.82)'},yellow:{hi:[255,212,92],core:[255,248,220],line:'rgba(255,226,140,.85)'}};
+const hero=document.getElementById('hero'),host=document.getElementById('sky'),copy=document.getElementById('copy'),cv=document.createElement('canvas');host.append(cv);
+const clear=document.getElementById('clear');
+let ms=1e9,raf=0;
+function frame(){
+  const W=host.clientWidth,H=host.clientHeight;if(!W||!H||!dip.length)return;
+  const dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const C=HL[state.hl];
+  const dx=dip.map(i=>P[i].x),dy=dip.map(i=>P[i].y),x0=Math.min(...dx),x1=Math.max(...dx),y0=Math.min(...dy),y1=Math.max(...dy);
+  /* placement: beside the title on wide screens, below it on narrow ones (never above it) */
+  const off=-host.offsetTop,cTop=copy.offsetTop+off,cBot=cTop+copy.offsetHeight,HH=hero.offsetHeight;
+  let sc,cx,cy;
+  if(innerWidth>=1200){
+    /* measure where the headline text actually ends, and keep the Dipper clear of it */
+    const rg=document.createRange();rg.selectNodeContents(copy);const tr=rg.getBoundingClientRect().right-host.getBoundingClientRect().left;
+    const left=tr+64,right=W-Math.max(W*.05,40);sc=Math.min(W*.36,(right-left)*.92)/(x1-x0);cx=(left+right)/2;cy=Math.max(H*.47,cTop+(y1-y0)*sc*.2)}
+  else{const top=cBot+28,bot=off+HH-36,avail=Math.max(140,bot-top);
+    sc=Math.min(Math.min(W*.66,(W-56)*.9)/(x1-x0),avail*.82/(y1-y0));cx=W/2;cy=top+avail/2}
+  const mx=(x0+x1)/2,my=(y0+y1)/2,pos=p=>[cx+(p.x-mx)*sc,cy+(p.y-my)*sc],sf=Math.max(.85,Math.min(1.4,W/900));
+  const kh=clamp((ms-T.hi)/T.hiDur),kp=kh>0?back(kh):0,ka=ease(kh);
+  g.fillStyle=`rgb(${FIELDC})`;
+  for(const p of P){if(p.k>=0)continue;const[x,y]=pos(p);if(x<-4||y<-4||x>W+4||y>H+4)continue;
+    g.globalAlpha=(.6+.4*clamp((6.9-p.m)/4.2))*(1-.28*ka);g.beginPath();g.arc(x,y,Math.max(.8,Math.min(2.4,.78+(6.9-p.m)*.36))*sf,0,7);g.fill()}
+  const D=dip.map(i=>pos(P[i])),pts=ORDER.map(k=>D[k]),gap=7*sf;
+  g.globalAlpha=1;g.strokeStyle=C.line;g.lineWidth=Math.max(1.1,1.3*sf);g.lineCap='round';g.beginPath();
+  for(let i=1;i<pts.length;i++){const k=ease(clamp((ms-T.line-(i-1)*T.gap)/T.seg));if(k<=0)continue;
+    const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,l=Math.max(0,d-2*gap)*k;g.moveTo(a[0]+ux*gap,a[1]+uy*gap);g.lineTo(a[0]+ux*(gap+l),a[1]+uy*(gap+l))}
+  g.stroke();
+  dip.forEach((i,n)=>{const p=P[i],[x,y]=D[n],r0=Math.max(.8,Math.min(2.4,.78+(6.9-p.m)*.36))*sf,rH=(4.6+(2.4-p.m)*.5)*sf,r=r0+(rH-r0)*kp;
+    if(ka>0){const Rr=r*7,h=g.createRadialGradient(x,y,0,x,y,Rr);h.addColorStop(0,`rgba(${C.hi},${(.55*ka).toFixed(3)})`);h.addColorStop(.35,`rgba(${C.hi},${(.16*ka).toFixed(3)})`);h.addColorStop(1,`rgba(${C.hi},0)`);g.globalAlpha=1;g.fillStyle=h;g.beginPath();g.arc(x,y,Rr,0,7);g.fill()}
+    g.globalAlpha=1;g.fillStyle=`rgb(${FIELDC.map((v,j)=>Math.round(v+(C.hi[j]-v)*ka))})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+    if(ka>0){g.globalAlpha=ka;g.fillStyle=`rgb(${C.core})`;g.beginPath();g.arc(x,y,r*.45,0,7);g.fill()}});
+  g.globalAlpha=1;
+  /* "clear." lights while the final line is being drawn, finishing just after it connects */
+  const kq=ease(clamp((ms-lastSeg)/(T.seg+300)));
+  clear.style.color=`rgb(${WHITE.map((v,j)=>Math.round(v+(C.hi[j]-v)*kq))})`;
+  clear.style.textShadow=kq>.02?`0 0 28px rgba(${C.hi},${(.45*kq).toFixed(2)})`:'';
+}
+function play(){cancelAnimationFrame(raf);if(reduced){ms=1e9;frame();return}
+  const start=performance.now()+300;ms=0;frame();const step=now=>{ms=Math.max(0,now-start);frame();if(ms<END)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+new ResizeObserver(()=>{if(ms>=END)frame()}).observe(host);
+
+/* parallax: the sky drifts slower than the page; the title lifts and fades */
+let ticking=false;
+function parallax(){ticking=false;const y=scrollY,h=hero.offsetHeight;
+  if(state.par!=='on'||reduced||y>h){host.style.transform='';copy.style.transform='';copy.style.opacity='';return}
+  host.style.transform=`translate3d(0,${(y*.42).toFixed(1)}px,0)`;copy.style.transform=`translate3d(0,${(-y*.12).toFixed(1)}px,0)`;copy.style.opacity=(1-clamp(y/(h*.75))).toFixed(3)}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(parallax)}},{passive:true});
+
+/* all work, digital pieces only, at their own proportions [file, w, h, title, description, group, page or extra link] */
+const TAB='https://public.tableau.com/app/profile/john.blanchette6406/vizzes',SM='https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce';
+const WORK=[
+ ['beachscape-coast-with-the-most',1100,609,'Cape Cod Beachscape','What beachgoers say makes each coastline stand out','feat','project-beachscape.html'],
+ ['cookoff-cider-donuts',882,1100,'Worcester Cookoff','Top cider donuts in Central Mass, from 174 poll votes','feat'],
+ ['sharks-billboards',1100,847,'Shark Attack Billboards','Six data-driven billboards that spell SHARKS','rd'],
+ ['foodswaps-heart-petals',1100,690,'Heart-Healthy Food Swaps','Diet scores lowest of the eight parts of heart health','rd'],
+ ['waterfalls-interactive',532,1100,'Making a Splash','Where in the world are the 100 top-rated waterfalls?','ex'],
+ ['beachscape-ratings-distance',1100,622,'Worth the extra drive','Beach ratings by town against distance from the mainland','feat','project-beachscape.html'],
+ ['strengths-gender',1100,619,'Achiever is top for both genders','CliftonStrengths themes compared by gender','ex'],
+ ['sharks-board-h',539,581,'Florida vs Hawaii','Shark attacks per 1,000 miles of shoreline','rd'],
+ ['cookoff-italian-subs',894,1100,'Top Italian subs','617 votes from a Worcester Cookoff poll','feat'],
+ ['powerplants-mix',1100,724,'Meet Your Local Power Plants','Renewables are 64% of plants but 17% of the energy','rd',TAB],
+ ['beachscape-sandcastles',1100,420,'Sandcastle amenities','Each beach’s amenities, built up as a sandcastle','feat','project-beachscape.html'],
+ ['foodswaps-risk-ranks',1100,690,'Diet risk, 1990 to 2019','Red meat, processed meat and sodium climb the rankings','rd'],
+ ['sharks-board-r',537,581,'More attacks, fewer fatal','Fifty years of shark attacks and fatality rates','rd'],
+ ['beachscape-shark-detections',1100,676,'Shark detections per day','Receivers against detections around the Cape','feat','project-beachscape.html'],
+ ['strengths-income',1100,611,'Learner is top by country','CliftonStrengths themes compared by country income','ex'],
+ ['waterfalls-height-distribution',1100,476,'Heights of the top 100 waterfalls','A box plot beside the step-by-step differences','ex'],
+ ['foodswaps-consumption',1100,691,'Under-consuming good food','Who meets the dietary guidelines, and who doesn’t','rd'],
+ ['powerplants-hello',1100,724,'Hello, my name is…','Meet the power plants nearest to you','rd',TAB]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');let filter='all';
+function layout(){
+  const W=grid.clientWidth,gap=14,mat=14,target=W<600?150:W<1000?210:280,items=WORK.map((w,i)=>({w,i,a:w[1]/w[2]}));
+  let html='',row=[],sum=0;
+  const flush=last=>{if(!row.length)return;let h=(W-gap*(row.length-1)-mat*row.length)/sum;if(last)h=Math.min(h,target*1.15);
+    html+='<div class="jrow">'+row.map(o=>{const[f,,,t,d,k,link]=o.w,page=link&&!link.startsWith('http');
+      return`<button class="tile${filter!=='all'&&k!==filter?' dim':''}" data-i="${o.i}" style="width:${(o.a*h+mat).toFixed(1)}px;height:${(h+mat).toFixed(1)}px" aria-label="${esc(t)}"><img src="assets/grid/${f}.webp" alt="" loading="lazy"><span class="ov"><b>${esc(t)}</b><span>${esc(d)}</span><i>${page?'VIEW PROJECT →':'ENLARGE ⤢'}</i></span></button>`}).join('')+'</div>';row=[];sum=0};
+  for(const o of items){row.push(o);sum+=o.a;if((W-gap*(row.length-1)-mat*row.length)/sum<=target)flush(false)}
+  flush(true);grid.innerHTML=html;
+}
+new ResizeObserver(layout).observe(grid);
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));layout()}));
+
+/* click: project page if there is one, otherwise an enlarged view */
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbl=document.getElementById('lbl');
+grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const[f,,,title,desc,,link]=WORK[+t.dataset.i];
+  if(link&&!link.startsWith('http')){location.href=link;return}
+  lbimg.src=`assets/grid/${f}.webp`;lbimg.alt=title;document.getElementById('lbt').textContent=title;document.getElementById('lbd').textContent=desc;
+  lbl.hidden=!link;if(link){lbl.href=link;lbl.textContent='See it on Tableau Public ↗'}
+  if(lb.showModal)lb.showModal()});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+/* review controls */
+function apply(k,v){state[k]=v;root.dataset[k]=v;document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  if(k==='par')parallax();if(k==='hero'||k==='hl')requestAnimationFrame(frame)}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.k,b.dataset.v)));
+Object.keys(state).forEach(k=>apply(k,state[k]));
+document.getElementById('replay').addEventListener('click',()=>{scrollTo({top:0});play()});
+fetch('assets/sky-ursa-major-wide.json').then(r=>r.json()).then(d=>{P=d.map(proj);P.forEach((p,i)=>{if(p.k>=0)dip[p.k]=i});play()});
+}
+</script>

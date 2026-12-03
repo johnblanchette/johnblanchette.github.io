@@ -44,6 +44,8 @@ The full brief is in `CLAUDE.md`. Mockups are in `mockups/`; the current homepag
 - Worcester Cookoff polls: cider donuts 174 votes (2021), Italian subs 617 votes (2022).
 - Links: LinkedIn https://www.linkedin.com/in/johnblanchette/ · Tableau Public https://public.tableau.com/app/profile/john.blanchette6406/vizzes · Beachscape StoryMap https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce · Instagram https://www.instagram.com/worcestercookoff/ and https://www.instagram.com/capecodbeachscape/
 - About page: use the "Recent Cape Explorer. Longtime Cataloger, Categorizer." thread (Cookoff led to Beachscape).
+- Power Plants (Tableau Public): published title "Connecting the Community: Meet Your Neighborhood Power Plants"; MVP titled "Knowledge is Power". Goal: community awareness of energy production; audience: US homeowners who pay the electric bill, energy-conscious. Data: Global Power Plant Database (WRI), 2019; 9,659 active US plants; renewables are 64% of plants but 17% of energy. Tools: R, Tableau. Key iteration: dark MVP to bright final (approachable, renewable emphasis); user testing added tooltips and narrative. Name-tag ("Hello, my name is") idea for local plants. Personas: Retiree Robert, Multi-Tasking Melinda.
+- Proofreading note: Power Plants write-up says "an even further to a local level" (should be "and even further").
 
 ## Open items
 

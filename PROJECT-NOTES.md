@@ -47,6 +47,15 @@ The full brief is in `CLAUDE.md`. Mockups are in `mockups/`; the current homepag
 - Power Plants (Tableau Public): published title "Connecting the Community: Meet Your Neighborhood Power Plants" (use on its page; short name "Meet Your Neighborhood Power Plants" in the grid); MVP titled "Knowledge is Power". Goal: community awareness of energy production; audience: US homeowners who pay the electric bill, energy-conscious. Data: Global Power Plant Database (WRI), 2019; 9,659 active US plants; renewables are 64% of plants but 17% of energy. Tools: R, Tableau. Key iteration: dark MVP to bright final (approachable, renewable emphasis); user testing added tooltips and narrative. Name-tag ("Hello, my name is") idea for local plants. Personas: Retiree Robert, Multi-Tasking Melinda.
 - Proofreading note: Power Plants write-up says "an even further to a local level" (should be "and even further").
 
+## Positioning
+
+- Target roles: insights & intelligence leadership, with a focus on data storytelling.
+- Site descriptor: "Strategic analytics & insights leadership, grounded in data storytelling." (Alternative: "Strategic analytics · Insights & intelligence · Data storytelling".) Keep "customer & product intelligence" in the About page and page metadata.
+- Lead with identity; employers are proof. Running text order: Bose, General Motors, Hasbro ("nearly 18 years across..."). Job title appears only in the About page experience list (newest first).
+- Leadership is by influence, no direct reports: say "leadership", not "leader". Proof points: led GM's Visualization Community of Practice; mentored at GM (formally) and Bose (informally); directed offshore consultants' work.
+- Naming GM is fine (also on LinkedIn); describe the role generally, never show GM work, no implied endorsement. John to check GM's policy.
+- Align LinkedIn and Tableau Public bios with the descriptor.
+
 ## Open items
 
 - **Adobe Stock photos:** likely licensed through the school's plan, so probably not usable on the portfolio. Don't use them until confirmed. Prefer John's own photos or a new personal license.

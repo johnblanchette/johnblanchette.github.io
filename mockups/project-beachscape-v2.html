@@ -53,7 +53,8 @@ p{margin:0 0 14px;max-width:64ch}
 
 /* title with the logo */
 .brand{display:flex;flex-direction:column;gap:0;margin-bottom:6px}
-@media(min-width:900px){.title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:end}.title .eyebrow{grid-column:1/-1}.title .brand{margin-bottom:0}.intro{padding-bottom:3%}}
+.brandlogo{width:min(480px,100%);margin:10px auto 0}
+@media(min-width:900px){.title{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:center}.brandlogo{margin:0}.title .eyebrow{grid-column:1/-1}.title .brand{margin-bottom:0}.intro{padding-bottom:3%}}
 .brand .cc{font:500 clamp(26px,3vw,40px)/1 var(--serif);letter-spacing:-.015em;color:var(--ink-2);margin-left:.08em}
 .brand img{width:min(520px,100%);margin:-2% 0 -3% -1.2%}
 .btn.big{padding:14px 24px;font-size:16px;box-shadow:0 6px 18px -6px rgba(255,178,74,.8)}
@@ -223,11 +224,12 @@ p{margin:0 0 14px;max-width:64ch}
 
 <header class="wrap title">
   <div class="eyebrow">FEATURED PROJECT · PUBLISHED GUIDE</div>
-  <h1 class="brand"><span class="cc">Cape Cod</span><img src="assets/bs/logo.webp" width="900" height="478" alt="Beachscape"></h1>
   <div class="intro">
+  <h1>Cape Cod Beachscape</h1>
   <p class="lead">Cape Cod has roughly 150 public saltwater beaches, and almost no way to compare them. I built a data-driven guide that turns thousands of scattered facts and reviews into a short list that fits your trip.</p>
   <div class="links" style="margin-top:22px"><a class="btn amber big" href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce">Explore the live StoryMap ↗</a><a class="btn" href="https://www.instagram.com/capecodbeachscape/">Instagram ↗</a></div>
   </div>
+  <img class="brandlogo" src="assets/bs/logo.webp" width="900" height="478" alt="" aria-hidden="true">
 </header>
 
 <section class="glance" aria-labelledby="gl">

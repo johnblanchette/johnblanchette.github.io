@@ -42,7 +42,7 @@ p{margin:0 0 14px;max-width:64ch}
 .title{padding-block:clamp(24px,4vw,56px) clamp(28px,4vw,48px)}
 .eyebrow{font:500 13px var(--mono);color:var(--red);letter-spacing:.04em;margin-bottom:14px}
 .title h1{font-size:clamp(46px,6.4vw,92px);line-height:.98;margin-bottom:22px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin-top:34px;padding-top:24px;border-top:1px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin-top:clamp(28px,4vw,48px)}
 .facts b{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--red);margin-bottom:6px}
 .facts div{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .facts a{color:var(--ink);font-weight:500;text-decoration-color:var(--red);text-underline-offset:3px}
@@ -51,6 +51,28 @@ p{margin:0 0 14px;max-width:64ch}
 .btn.solid{background:var(--ink);color:var(--paper)}
 .btn.amber{background:var(--amber);border-color:var(--amber);color:var(--night);font-weight:600}
 
+/* title with the logo */
+.brand{display:flex;flex-direction:column;gap:0;margin-bottom:6px}
+@media(min-width:900px){.title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:end}.title .eyebrow{grid-column:1/-1}.title .brand{margin-bottom:0}.intro{padding-bottom:3%}}
+.brand .cc{font:500 clamp(26px,3vw,40px)/1 var(--serif);letter-spacing:-.015em;color:var(--ink-2);margin-left:.08em}
+.brand img{width:min(520px,100%);margin:-2% 0 -3% -1.2%}
+.btn.big{padding:14px 24px;font-size:16px;box-shadow:0 6px 18px -6px rgba(255,178,74,.8)}
+.btn.amber:hover{filter:brightness(1.05)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* at-a-glance collage */
+.glance{background:var(--night);padding-block:clamp(28px,4vw,56px)}
+.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,auto));gap:14px}
+.ctile{position:relative;display:block;background:#fff;padding:7px;border-radius:14px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.ctile img{width:100%;height:100%;object-fit:contain;border-radius:8px;background:var(--aqua);aspect-ratio:16/9}
+.ctile.t-dark img{object-fit:cover}
+.ctile:hover,.ctile:focus-visible{transform:scale(1.025);box-shadow:0 0 0 2px var(--amber),0 0 34px -4px rgba(255,178,74,.6);outline:none;z-index:2}
+.ctile .pill{position:absolute;left:16px;bottom:16px;background:rgba(24,38,58,.9);color:#fff;border-radius:999px;padding:7px 13px;font:500 13.5px var(--sans);display:inline-flex;gap:8px;align-items:center}
+.ctile .pill i{font-style:normal;color:var(--amber)}
+.t-coast{grid-column:1/5;grid-row:1/3}.t-coast img{aspect-ratio:auto;height:100%}
+.t-star{grid-column:5/7;grid-row:1/2}.t-castle{grid-column:5/7;grid-row:2/3}
+.t-shark{grid-column:1/3;grid-row:3/4}.t-hike{grid-column:3/5;grid-row:3/4}.t-sun{grid-column:5/7;grid-row:3/4}
+.glance .stats div{color:#F6F1E6}.glance .stats small{color:#AEB8C6}
+.title{padding-top:clamp(16px,2.5vw,36px);padding-bottom:clamp(24px,3vw,40px)}
 /* hero */
 .hero{background:var(--aqua);color:var(--ink);padding-block:clamp(36px,5vw,72px);position:relative;overflow:hidden}
 .hero .logo{width:min(520px,80%);margin:0 auto clamp(20px,3vw,36px)}
@@ -138,6 +160,8 @@ p{margin:0 0 14px;max-width:64ch}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .legend-btn{border:1px dashed var(--ink-2);background:none;border-radius:999px;padding:9px 15px;font:500 14px var(--sans);cursor:pointer}
 .legend-btn[aria-pressed=true]{background:var(--amber);border:1px solid var(--amber);color:var(--night)}
+.tabs .legend-btn{border:1px dashed var(--ink-2);background:none}
+.tabs .legend-btn[aria-pressed=true]{background:var(--amber);border:1px solid var(--amber);color:var(--night)}
 
 /* compare slider */
 .compare .frame{cursor:ew-resize}
@@ -171,8 +195,8 @@ p{margin:0 0 14px;max-width:64ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .ch.night .btn{border-color:#F6F1E6;color:#F6F1E6}
 .ch.night .btn.amber{color:var(--night);border-color:var(--amber)}
-.next{display:flex;justify-content:space-between;gap:16px;padding-block:30px;flex-wrap:wrap;border-top:1px solid var(--rule)}
-.next a{font:500 21px var(--serif);text-decoration:none}
+.pnext{display:flex;justify-content:space-between;gap:16px;padding-block:30px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.pnext a{font:500 21px var(--serif);text-decoration:none}
 
 /* constellation rail */
 .rail{position:fixed;left:26px;top:50%;transform:translateY(-50%);z-index:20;display:none}
@@ -186,6 +210,7 @@ p{margin:0 0 14px;max-width:64ch}
 
 @media(max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.two{grid-template-columns:1fr}.princ{grid-template-columns:repeat(2,minmax(0,1fr))}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
 .scrolly{display:flex;flex-direction:column}.stage{order:-1;top:8px;height:min(46svh,420px);z-index:3;flex:none}.beats{padding-block:4svh 18svh}.beat{min-height:56svh}.beat div{background:var(--paper);padding:14px 16px;border-radius:0 10px 10px 0}}
+@media(max-width:820px){.collage{grid-template-columns:repeat(2,minmax(0,1fr))}.t-coast{grid-column:1/3;grid-row:auto}.t-coast img{aspect-ratio:16/9}.t-star,.t-castle,.t-shark,.t-hike{grid-column:auto;grid-row:auto}.t-sun{grid-column:1/3;grid-row:auto}.ctile .pill{left:10px;bottom:10px;font-size:12.5px;padding:5px 10px}}
 @media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.pair{grid-template-columns:1fr;gap:4px}.pair span{text-align:left}.facts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img,.viewer .frame img{transition:none}}
 </style>
@@ -198,8 +223,29 @@ p{margin:0 0 14px;max-width:64ch}
 
 <header class="wrap title">
   <div class="eyebrow">FEATURED PROJECT · PUBLISHED GUIDE</div>
-  <h1>Cape Cod Beachscape</h1>
+  <h1 class="brand"><span class="cc">Cape Cod</span><img src="assets/bs/logo.webp" width="900" height="478" alt="Beachscape"></h1>
+  <div class="intro">
   <p class="lead">Cape Cod has roughly 150 public saltwater beaches, and almost no way to compare them. I built a data-driven guide that turns thousands of scattered facts and reviews into a short list that fits your trip.</p>
+  <div class="links" style="margin-top:22px"><a class="btn amber big" href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce">Explore the live StoryMap ↗</a><a class="btn" href="https://www.instagram.com/capecodbeachscape/">Instagram ↗</a></div>
+  </div>
+</header>
+
+<section class="glance" aria-labelledby="gl">
+  <div class="wrap">
+    <h2 id="gl" class="sr">The project at a glance</h2>
+    <div class="collage">
+      <a class="ctile t-coast" href="#c5"><img class="on" src="assets/bs/seaside-superlatives-02.webp" alt="The Coast with the Most: distinctive words along each coastline."><span class="pill">The Coast with the Most <i>→</i></span></a>
+      <a class="ctile t-star" href="#c6"><img src="assets/bs/beach-towns-10.webp" alt="Starfish scatterplot of beach ratings by town, with the towns worth the extra drive circled."><span class="pill">Worth the extra drive <i>→</i></span></a>
+      <a class="ctile t-castle" href="#c8"><img src="assets/bs/amenity-sandcastles-04.webp" alt="Amenity sandcastles for the 15 most popular beaches."><span class="pill">Beach building blocks <i>→</i></span></a>
+      <a class="ctile t-shark" href="#c7"><img src="assets/bs/shark-sightings-02.webp" alt="Shark detections per day around Cape Cod."><span class="pill">Shark signals <i>→</i></span></a>
+      <a class="ctile t-dark t-hike" href="#c9"><img src="assets/bs/list-hiking.webp" alt="Map of 15 beach hikes."><span class="pill">Trails to tides <i>→</i></span></a>
+      <a class="ctile t-dark t-sun" href="#c9"><img src="assets/bs/list-sunsets.webp" alt="Map of 20 sunset beaches."><span class="pill">West Coast sunsets <i>→</i></span></a>
+    </div>
+    <div class="stats"><div>147<small>public saltwater beaches</small></div><div>15<small>towns</small></div><div>1,119<small>Google reviews analyzed</small></div><div>4<small>distinct coastlines</small></div></div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Project facts">
   <div class="facts">
     <div><b>ROLE</b>Independent project. Research, data collection, analysis, design and build</div>
     <div><b>DATA</b>147 beaches, 1,119 Google reviews, town, state and National Park Service sites, shark monitoring data</div>
@@ -207,16 +253,9 @@ p{margin:0 0 14px;max-width:64ch}
     <div><b>TOOLS &amp; LINKS</b>Python, Google Places API, ArcGIS StoryMaps<br><a href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce">Live StoryMap ↗</a> · <a href="https://www.instagram.com/capecodbeachscape/">Instagram ↗</a></div>
   </div>
   <p class="mono" style="margin-top:22px">Capstone project, master's program · 2025</p>
-</header>
-
-<section class="hero" aria-label="Project overview">
-  <div class="wrap">
-    <img class="logo" src="assets/bs/logo.webp" width="900" height="478" alt="Beachscape logo">
-    <div class="mat shadow"><img src="assets/bs/seaside-superlatives-02.webp" width="1600" height="900" alt="The Coast with the Most: what makes each Cape Cod coastline stand out according to beachgoers, words set along each coast."></div>
-    <div class="stats"><div>147<small>public saltwater beaches</small></div><div>15<small>towns</small></div><div>1,119<small>Google reviews analyzed</small></div><div>4<small>distinct coastlines</small></div></div>
-    <p class="note">Placeholder: a hero photo or short video loop from John's own Cape footage can replace the image above.</p>
-  </div>
 </section>
+
+
 
 <main>
 <section class="ch" id="c1" data-star="The problem" aria-labelledby="h1x">
@@ -295,14 +334,14 @@ p{margin:0 0 14px;max-width:64ch}
     <p style="margin-top:8px;color:var(--ink-2)">Not the most-mentioned words, but the ones said more often on one coast than the others. Pick a coast to dig in.</p>
     <div class="viewer" id="coasts">
       <div class="mat shadow"><div class="frame">
-        <img class="on" src="assets/bs/seaside-superlatives-01.webp" alt="Cape Cod with its four bodies of water labelled.">
-        <img src="assets/bs/seaside-superlatives-02.webp" alt="The Coast with the Most: distinctive words along each coastline.">
+        <img src="assets/bs/seaside-superlatives-01.webp" alt="Cape Cod with its four bodies of water labelled.">
+        <img class="on" src="assets/bs/seaside-superlatives-02.webp" alt="The Coast with the Most: distinctive words along each coastline.">
         <img src="assets/bs/seaside-superlatives-03.webp" alt="Atlantic Coast topics compared to other shores: seals, beautiful beaches, dunes, safety concerns, waves." loading="lazy">
         <img src="assets/bs/seaside-superlatives-04.webp" alt="Cape Cod Bay topics compared to other shores: low tide, sunsets, beach walks, calm water." loading="lazy">
         <img src="assets/bs/seaside-superlatives-05.webp" alt="Nantucket and Vineyard Sound topics: relaxed vibe, beach walks, beachcombing, seaweed." loading="lazy">
         <img src="assets/bs/seaside-superlatives-06.webp" alt="Buzzards Bay topics: water activities, sunsets, scenic views, small beaches." loading="lazy">
       </div></div>
-      <div class="tabs" role="group" aria-label="Choose a coastline"><button data-i="1" aria-pressed="true">All four coasts</button><button data-i="2">Atlantic Coast</button><button data-i="3">Cape Cod Bay</button><button data-i="4">Nantucket / Vineyard Sound</button><button data-i="5">Buzzards Bay</button></div>
+      <div class="tabs" role="group" aria-label="Choose a coastline"><button class="legend-btn" data-i="0" aria-pressed="false">Name the coastlines</button><button data-i="1" aria-pressed="true">All four coasts</button><button data-i="2">Atlantic Coast</button><button data-i="3">Cape Cod Bay</button><button data-i="4">Nantucket / Vineyard Sound</button><button data-i="5">Buzzards Bay</button></div>
       <p class="cap2" aria-live="polite" style="margin-top:14px"></p>
     </div>
   </div>
@@ -333,8 +372,7 @@ p{margin:0 0 14px;max-width:64ch}
       <div class="mat"><div class="frame">
         <img src="assets/bs/shark-sightings-01.webp" alt="Shark detection receivers around Cape Cod.">
         <img class="top-img" src="assets/bs/shark-sightings-02.webp" alt="Shark detections per day at each receiver, highest along the Atlantic coast.">
-        <span class="tag" style="left:12px">Receivers</span><span class="tag" style="right:12px">Detections per day</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare receivers and detections per day">
+                <input type="range" min="0" max="100" value="50" aria-label="Compare receivers and detections per day">
         <div class="handle"></div>
       </div></div>
       <p class="cap2" style="margin-top:16px">Sharks are monitored on every coast, but activity is highest along the open Atlantic, where seals draw their predators. Buzzards Bay and the Sounds see negligible activity.</p>
@@ -423,7 +461,7 @@ p{margin:0 0 14px;max-width:64ch}
 </section>
 </main>
 
-<nav class="wrap next" aria-label="More work"><a href="concepts-v4.html#all">← All work</a><a href="concepts-v4.html#work">Next: Worcester Cookoff →</a></nav>
+<nav class="wrap pnext" aria-label="More work"><a href="concepts-v4.html#all">← All work</a><a href="concepts-v4.html#work">Next: Worcester Cookoff →</a></nav>
 
 <div class="rail" id="rail" aria-label="Chapters"></div>
 
@@ -488,14 +526,12 @@ document.querySelectorAll('.stepper').forEach(stepper);
 
 /* ---------- coast tabs: the map builds once, then each coast opens its own chart ---------- */
 {const root=document.getElementById('coasts'),imgs=[...root.querySelectorAll('.frame img')],btns=[...root.querySelectorAll('.tabs button')],cap=root.querySelector('.cap2');
- const C={1:'Cape Cod is surrounded by four bodies of water, each with its own character. These are the words beachgoers use more on one coast than on the others.',
+ const C={0:'Cape Cod is surrounded by four bodies of water: Cape Cod Bay to the north, the Atlantic Ocean to the east, Nantucket and Vineyard Sound to the south, and Buzzards Bay to the west.',1:'Cape Cod is surrounded by four bodies of water, each with its own character. These are the words beachgoers use more on one coast than on the others.',
   2:'The Atlantic Coast is famous for dunes, natural beauty, seals and sharks.',3:'Cape Cod Bay has the largest tidal flats in North America, perfect for exploring at low tide.',
   4:'Nantucket and Vineyard Sound are known for shell collecting and a relaxed vibe.',5:'Buzzards Bay is noted for swimming, sunsets, boat watching and small beaches.'};
  const pick=n=>{show(imgs,n);btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===n)));cap.textContent=C[n]};
  btns.forEach(b=>b.onclick=()=>pick(+b.dataset.i));
- /* the first time it scrolls into view, the coasts appear, then the words build onto them */
- if(reduced){pick(1)}else{cap.textContent='Cape Cod’s four coastlines.';
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>pick(1),1300)}},{threshold:.6});io.observe(root.querySelector('.frame'))}}
+ pick(1)}
 
 /* ---------- before/after slider ---------- */
 {const root=document.getElementById('shark'),fr=root.querySelector('.frame'),r=root.querySelector('input');

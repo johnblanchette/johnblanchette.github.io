@@ -55,9 +55,12 @@ h2{font:500 clamp(30px,3.4vw,46px)/1 var(--serif);letter-spacing:-.02em;margin:0
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);padding-block:clamp(48px,6vw,96px) 0}
 .feat h2{grid-column:1/-1}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.card .im.coast{background:#EEF9FA}
+.card .im.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff}
 .card .im{aspect-ratio:16/10;overflow:hidden;border-radius:14px;border:1px solid var(--rule);background:#fff;box-shadow:0 1px 2px rgba(24,38,58,.06),0 14px 34px -16px rgba(24,38,58,.3)}
-.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .im img{transform:scale(1.035)}
+.card .im img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card .im{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.card:hover .im{transform:translateY(-3px);box-shadow:0 0 0 2px var(--hi),0 18px 40px -16px rgba(24,38,58,.4)}
 .card h3{font:500 clamp(24px,2.4vw,34px)/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .card p{margin:0;color:var(--ink-2);max-width:52ch}
 .card .mono b{color:var(--red);font-weight:500}
@@ -117,7 +120,7 @@ footer a{color:var(--hi);font-weight:500}
 <div class="hero-wrap">
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="sky" id="sky" role="img" aria-label="A real night sky around Ursa Major; seven stars brighten and are joined into the Big Dipper."></div>
-  <header class="nav pad"><a class="nm" href="#">John Blanchette</a><nav aria-label="Main"><a href="#work">Work</a><a href="#all">All work</a><a href="#about">About</a></nav></header>
+  <header class="nav pad"><a class="nm" href="#">John Blanchette</a><nav aria-label="Main"><a href="#work">Featured</a><a href="#all">All work</a><a href="#about">About</a></nav></header>
   <div class="copy pad" id="copy"><h1 id="h1">Making complexity <span id="clear">clear.</span></h1><p><span>Turning data into insights</span><span>&amp; insights into stories</span></p></div>
   <span class="cue">Scroll for the work ↓</span>
 </section>
@@ -125,8 +128,8 @@ footer a{color:var(--hi);font-weight:500}
 
 <section class="feat pad" id="work" aria-labelledby="fh">
   <h2 id="fh">Featured work</h2>
-  <a class="card" href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce" target="_blank" rel="noopener"><div class="im"><img src="assets/img/beachscape-coast-1600.webp" srcset="assets/img/beachscape-coast-800.webp 800w, assets/img/beachscape-coast-1600.webp 1600w" sizes="(max-width:999px) 92vw, 46vw" width="1600" height="900" alt="The Coast with the Most: what beachgoers say makes each Cape Cod coastline stand out."></div><span class="mono"><b>01</b> · Published ArcGIS StoryMap</span><h3>Cape Cod Beachscape</h3><p>147 public saltwater beaches and 1,119 Google reviews, organized into maps, filters and insight so people can discover beaches, not scroll another list.</p><span class="go">Explore the StoryMap ↗</span></a>
-  <a class="card" href="https://www.instagram.com/worcestercookoff/" target="_blank" rel="noopener"><div class="im"><img src="assets/img/cookoff-cider-donuts-1600.webp" srcset="assets/img/cookoff-cider-donuts-800.webp 800w, assets/img/cookoff-cider-donuts-1600.webp 1600w" sizes="(max-width:999px) 92vw, 46vw" width="1280" height="1600" alt="Worcester Cookoff: top recommended cider donuts in Central Mass, ranked by share of 174 poll votes." style="object-position:top"></div><span class="mono"><b>02</b> · Instagram, guides and maps</span><h3>Worcester Cookoff</h3><p>A community food-discovery project: polls, rankings, photography and food guides that turn local opinion into something worth following.</p><span class="go">Follow on Instagram ↗</span></a>
+  <a class="card" href="https://storymaps.arcgis.com/stories/ea06169c9fd945e0955f4553db8631ce" target="_blank" rel="noopener"><div class="im coast"><img src="assets/img/beachscape-coast-1600.webp" srcset="assets/img/beachscape-coast-800.webp 800w, assets/img/beachscape-coast-1600.webp 1600w" sizes="(max-width:999px) 92vw, 46vw" width="1600" height="900" alt="The Coast with the Most: what beachgoers say makes each Cape Cod coastline stand out."></div><span class="mono"><b>01</b> · Published ArcGIS StoryMap</span><h3>Cape Cod Beachscape</h3><p>147 public saltwater beaches and 1,119 Google reviews, organized into maps, filters and insight so people can discover beaches, not scroll another list.</p><span class="go">Explore the StoryMap ↗</span></a>
+  <a class="card" href="https://www.instagram.com/worcestercookoff/" target="_blank" rel="noopener"><div class="im pair"><img src="assets/img/cookoff-cider-donuts-800.webp" srcset="assets/img/cookoff-cider-donuts-800.webp 800w, assets/img/cookoff-cider-donuts-1600.webp 1600w" sizes="(max-width:999px) 46vw, 23vw" width="1280" height="1600" alt="Worcester Cookoff: top recommended cider donuts in Central Mass, ranked by share of 174 poll votes."><img src="assets/img/cookoff-italian-subs-800.webp" srcset="assets/img/cookoff-italian-subs-800.webp 800w, assets/img/cookoff-italian-subs-1600.webp 1600w" sizes="(max-width:999px) 46vw, 23vw" width="1280" height="1600" alt="Worcester Cookoff: top recommended Italian subs in Central Mass, ranked by share of 617 poll votes."></div><span class="mono"><b>02</b> · Instagram, guides and maps</span><h3>Worcester Cookoff</h3><p>A community food-discovery project: polls, rankings, photography and food guides that turn local opinion into something worth following.</p><span class="go">Follow on Instagram ↗</span></a>
 </section>
 
 <section class="all" id="all" aria-labelledby="ah">

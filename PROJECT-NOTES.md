@@ -56,6 +56,14 @@ The full brief is in `CLAUDE.md`. Mockups are in `mockups/`; the current homepag
 - Naming GM is fine (also on LinkedIn); describe the role generally, never show GM work, no implied endorsement. John to check GM's policy.
 - Align LinkedIn and Tableau Public bios with the descriptor.
 
+## Status (December 2026)
+
+- **Live:** johnblanchette.co serves `index.html` from the `main` branch (GitHub Pages, Namecheap DNS, CNAME file). Only site files go on main: `index.html`, `assets/`, `.nojekyll`, `CNAME`. Mockups and notes stay on the working branch.
+- Homepage links point to hosted versions for now: Beachscape → StoryMap (fireworks → Beachscape Instagram), Cookoff → Instagram, Food Swaps → Figma, Making a Splash → Figma, Power Plants → Tableau dashboard. Pieces without a hosted version open enlarged.
+- To add a work piece: add a line to the `WORK` list in `index.html` and 800px/1600px images to `assets/img/`. Rows rebalance automatically so every row stays full.
+- **In progress:** Beachscape project page (`mockups/project-beachscape-v3.html`). When ready, publish it and point the Beachscape links at it.
+- **Open:** Adobe Stock license answer from the school; "What I learned" text for Beachscape; walkthrough video; Cookoff project page; About page; self-host fonts; flat export of Making a Splash.
+
 ## Open items
 
 - **Adobe Stock photos:** likely licensed through the school's plan, so probably not usable on the portfolio. Don't use them until confirmed. Prefer John's own photos or a new personal license.
